@@ -1,0 +1,119 @@
+.pill {
+  --target: 44px;
+  --py: max(0.5em, (var(--target) - 1lh) / 2);
+  --px: 1em;
+  --radius: calc(var(--py) + 0.5lh);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.45;
+  padding: var(--py) var(--px);
+  gap: max(var(--py), var(--px) - (1lh - 1cap) / 2);
+  border-radius: var(--radius);
+  white-space: nowrap;
+
+  /* The round end removes 1 − π/4 of the space beside a flat label. */
+  > :is(span, ui-select-value) {
+    --edge: calc(var(--radius) * (1 - pi / 4));
+  }
+
+  > :is(svg, .theme-icon, .access-symbol, .saved-symbol) {
+    --edge: calc(var(--py) - var(--px));
+    inline-size: 1lh;
+    block-size: 1lh;
+    flex: none;
+  }
+
+  > :first-child { margin-inline-start: var(--edge); }
+  > :last-child { margin-inline-end: var(--edge); }
+}
+
+@media (width <= 1030px) {
+  header nav .pill {
+    --px: 0.35em;
+
+    > svg, > .saved-symbol { display: none; }
+    > span { margin-inline: var(--edge); }
+  }
+
+  header nav .agents {
+    gap: 0.12em;
+
+    > span { margin-inline-end: 0; }
+    > svg:last-child {
+      display: block;
+      inline-size: 1.2cap;
+      block-size: 1.2cap;
+      stroke-width: 2.1;
+      margin-inline-end: calc(var(--radius) * (1 - pi / 4));
+    }
+  }
+
+  .preferences .pill {
+    --px: var(--py);
+
+    > ui-select-value, > svg:last-child { display: none; }
+  }
+}
+
+@media (width < 1190px) {
+  #layout .pill {
+    --px: var(--py);
+
+    > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+}
+
+@media (width <= 960px) {
+  .toolbar ui-select-trigger .pill {
+    --px: var(--py);
+
+    > svg:first-child { display: none; }
+  }
+}
+
+@media (width <= 760px) {
+  .toolbar ui-select-trigger .pill {
+    --px: 0.7em;
+    --target: 44px;
+    padding-inline-end: var(--py);
+    gap: 0.2em;
+
+    > svg:last-child { margin-inline-end: 0; }
+  }
+}
+
+@media (width <= 500px) {
+  header nav .pill { --px: 0.12em; }
+}
+
+@media (width < 460px) {
+  header nav .records-link {
+    width: 44px;
+
+    > svg { display: block; margin: 0; }
+    > span { display: none; }
+  }
+
+  header nav .agents {
+    position: relative;
+    width: 44px;
+
+    > svg:first-child { display: block; margin: 0; }
+    > span { display: none; }
+    > svg:last-child { position: absolute; top: 5px; right: 3px; margin: 0; }
+  }
+}
+
+@media (width < 380px) {
+  header nav .pill:not(.agents, .records-link) {
+    width: 44px;
+
+    > svg, > .saved-symbol { display: grid; margin: 0; }
+    > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+}
+
+@media (width < 350px) {
+  .toolbar ui-select-trigger .pill { --px: 0.5em; }
+}

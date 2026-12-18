@@ -1,0 +1,15 @@
+---
+import type { Skill } from "../lib/schema";
+import Icon from "./Icon.astro";
+
+interface Props {
+  access: Exclude<Skill["access"], "Public">;
+  size?: number;
+}
+
+const { access, size = 15 } = Astro.props;
+---
+<span class="access-icon" data-access={access} title={`${access} skill`}>
+  <Icon name={access === "Paid" ? "gem" : "lock"} size={size} />
+  <span class="sr-only">{access}</span>
+</span>

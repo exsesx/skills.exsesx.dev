@@ -1,0 +1,129 @@
+---
+import inter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import mono from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
+import { base, siteRoot } from "../lib/urls";
+import "../styles/base.css";
+import Header from "./Header.astro";
+import Install from "./Install.astro";
+import SavedTools from "./SavedTools.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  slug?: string;
+  missing?: boolean;
+}
+
+const { title, description, slug, missing } = Astro.props;
+const root = siteRoot(Astro.url);
+const records = Astro.url.pathname === `${base}decisions/`;
+const canonical = new URL(Astro.url.pathname, root);
+const image = new URL(`og/${slug ?? "catalog"}.jpg`, root);
+const structured = {
+  "@context": "https://schema.org",
+  "@type": slug ? "WebPage" : "CollectionPage",
+  name: title,
+  description,
+  url: canonical,
+  image,
+  author: { "@type": "Person", name: "Oleh Vanin" },
+  isPartOf: { "@type": "WebSite", name: "Keepfile", url: root },
+};
+---
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#eeeef7" />
+    <meta name="theme-color" data-scheme="dark" media="(prefers-color-scheme: dark)" content="#0e0e16" />
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={mono} as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <script is:inline>
+      const root = document.documentElement;
+
+      try {
+        const theme = localStorage.getItem("atlas.theme");
+        const view = localStorage.getItem("atlas.view");
+
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+        if (["grid", "list", "tree", "compact"].includes(view)) root.dataset.preferred = view;
+      } catch {}
+
+      const syncThemeColor = () => {
+        const theme = root.dataset.theme;
+
+        for (const tag of document.querySelectorAll('meta[name="theme-color"]')) {
+          const scheme = tag.dataset.scheme;
+
+          if (theme === "light" || theme === "dark") {
+            tag.media = theme === scheme ? "all" : "not all";
+          } else {
+            tag.media = `(prefers-color-scheme: ${scheme})`;
+          }
+        }
+      };
+
+      syncThemeColor();
+      new MutationObserver(syncThemeColor).observe(root, { attributeFilter: ["data-theme"] });
+
+      const mobile = matchMedia("(width <= 760px)").matches;
+      const preferred = root.dataset.preferred;
+      root.dataset.view = mobile && (!preferred || preferred === "compact")
+        ? "list"
+        : preferred ?? "grid";
+    </script>
+    <meta name="robots" content={missing ? "noindex" : "index, follow, max-image-preview:large"} />
+    <link rel="icon" type="image/svg+xml" href={`${base}mark.svg`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${base}apple-touch-icon.png`} />
+    <link rel="alternate" type="application/rss+xml" href={`${base}decisions/rss.xml`} title="Keepfile decision records" />
+    {!records && <link rel="alternate" type="text/markdown" href={slug ? `${base}skills/${slug}.md` : `${base}llms-full.txt`} />}
+    <link rel="alternate" type="application/json" href={`${base}${records ? "decisions" : "skills"}.json`} title={records ? "Decision records" : "Skill catalog"} />
+    <link rel="sitemap" href={`${base}sitemap.xml`} />
+    {!missing && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:site_name" content="Keepfile" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={title} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={image} />
+        <meta name="twitter:image:alt" content={title} />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(structured).replaceAll("<", "\\u003c")} />
+      </>
+    )}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header library={!slug && !missing && !records} records={records} />
+    <main id="main" class="frame">
+      <slot />
+    </main>
+    <footer class="frame">
+      <nav aria-label="Machine-readable catalog">
+        <a href={`${base}llms.txt`}>llms.txt</a>
+        <a href={`${base}llms-full.txt`}>llms-full.txt</a>
+        <a href={`${base}skills.json`}>skills.json</a>
+      </nav>
+    </footer>
+    <div class="page-tools interactive">
+      <slot name="tools" />
+      <SavedTools />
+    </div>
+    <Install />
+  </body>
+</html>

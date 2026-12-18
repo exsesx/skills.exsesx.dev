@@ -1,0 +1,17 @@
+---
+import Library from "../../components/Library.astro";
+import { categories, type Skill } from "../../lib/schema";
+import { categorySlug } from "../../lib/urls";
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { slug: categorySlug(category) },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: Skill["category"];
+}
+---
+<Library category={Astro.props.category} />

@@ -1,0 +1,33 @@
+---
+import type { ComponentProps } from "astro/types";
+import Icon from "./Icon.astro";
+
+interface Props {
+  id: string;
+  label: string;
+  options: [string, string, ComponentProps<typeof Icon>["name"]?][];
+  selected?: string | undefined;
+}
+
+const { id, label, options, selected } = Astro.props;
+const [initial, caption] = options.find(([value]) => value === selected) ?? options[0]!;
+---
+<ui-select modal="false" id={id} default-value={initial} class="picker interactive">
+  <ui-select-label class="sr-only">{label}</ui-select-label>
+  <ui-select-trigger>
+    <button class="pill" type="button" aria-label={label}>
+      <slot />
+      <ui-select-value data-initial={caption}></ui-select-value>
+      <Icon name="down" size={16} />
+    </button>
+  </ui-select-trigger>
+  <ui-select-content hidden side-offset="6">
+    {options.map(([value, text, icon]) => (
+      <ui-select-item value={value}>
+        {icon && <Icon name={icon} />}
+        {text}
+        <Icon name="check" size={16} />
+      </ui-select-item>
+    ))}
+  </ui-select-content>
+</ui-select>

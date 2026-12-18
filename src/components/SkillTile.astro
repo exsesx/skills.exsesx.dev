@@ -1,0 +1,12 @@
+---
+import type { Skill } from "../lib/schema";
+import Icon from "./Icon.astro";
+
+interface Props {
+  skill: Skill;
+}
+
+const { skill } = Astro.props;
+const icon = skill.id === "rex" ? "terminal" : skill.category;
+---
+<span class="tile" data-icon={icon}><Icon name={icon} size={23} /></span>

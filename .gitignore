@@ -1,0 +1,12 @@
+node_modules/
+.astro/
+dist/
+.cloudflare/
+.wrangler/
+.env*
+.dev.vars*
+.DS_Store
+test-results/
+playwright-report/
+.agents/
+.private/

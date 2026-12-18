@@ -1,0 +1,138 @@
+export interface Decision {
+  id: `ADR-${string}`;
+  date: string;
+  change: "Added" | "Updated" | "Removed" | "Trial";
+  scope: "Skill" | "Source";
+  title: string;
+  reason: string;
+  publisher: string;
+  skills: string[];
+  related?: Decision["id"];
+}
+
+export const decisions: Decision[] = [
+  {
+    id: "ADR-010",
+    date: "2026-12-17",
+    change: "Updated",
+    scope: "Skill",
+    title: "Switch to the paid UI research skill",
+    reason: "AI for UI now includes emil-ui-research. I removed the free version so I only have one copy to maintain.",
+    publisher: "Emil Kowalski",
+    skills: ["ui-research", "emil-ui-research"],
+    related: "ADR-008",
+  },
+  {
+    id: "ADR-009",
+    date: "2026-12-17",
+    change: "Added",
+    scope: "Skill",
+    title: "Keep Git worktrees under manual control",
+    reason: "A separate checkout lets me review a change without disturbing work in progress. Worktrunk handles the checkout. I decide when to create it and clean it up myself.",
+    publisher: "max-sixty/worktrunk",
+    skills: ["worktrunk"],
+  },
+  {
+    id: "ADR-008",
+    date: "2026-12-17",
+    change: "Added",
+    scope: "Skill",
+    title: "Fill a gap in AI for UI",
+    reason: "I wanted to compare working interfaces before building my own. I added the free ui-research skill until the paid collection covered that task.",
+    publisher: "emilkowalski/skills",
+    skills: ["ui-research"],
+    related: "ADR-010",
+  },
+  {
+    id: "ADR-007",
+    date: "2026-12-17",
+    change: "Added",
+    scope: "Skill",
+    title: "Include Chrome Web Store releases",
+    reason: "I added the skill I use to check extension reviews and publish releases. My publishing setup stays private.",
+    publisher: "Private",
+    skills: ["chrome-web-store-publishing"],
+  },
+  {
+    id: "ADR-006",
+    date: "2026-12-17",
+    change: "Added",
+    scope: "Skill",
+    title: "Find decisions in Superwhisper meetings",
+    reason: "I use Superwhisper to check what we agreed on during a call. The meeting search depends on my own setup.",
+    publisher: "Private",
+    skills: ["superwhisper-meetings"],
+  },
+  {
+    id: "ADR-005",
+    date: "2026-12-17",
+    change: "Updated",
+    scope: "Source",
+    title: "Switch to Emil Kowalski’s paid collection",
+    reason: "I replaced my earlier set with 46 skills from AI for UI. Each listing describes the task and keeps the paid material private.",
+    publisher: "Emil Kowalski",
+    skills: [
+      "emil-animate", "emil-animate-expo", "emil-animation-vocabulary", "emil-apple-design",
+      "emil-ask-emil", "emil-ask-lapse", "emil-ask-sonner", "emil-borrow-a-brain",
+      "emil-break-ui", "emil-build-a-tool", "emil-choreograph", "emil-color",
+      "emil-component-design", "emil-design-eng", "emil-design-foundations",
+      "emil-design-system-review", "emil-design-system-setup", "emil-design-vocabulary",
+      "emil-engineering-vocabulary", "emil-find-animation-opportunities",
+      "emil-fix-layout-shift", "emil-forms-and-inputs", "emil-gestures", "emil-get-creative",
+      "emil-improve-animations", "emil-interaction-details", "emil-interrupt-ui",
+      "emil-kitchen-sink", "emil-learn-taste", "emil-mobile-native", "emil-package-my-work",
+      "emil-performance", "emil-pick-ui-library", "emil-prep-for-prod", "emil-product-thinking",
+      "emil-prototype", "emil-remove-animations", "emil-review-animations", "emil-surfaces",
+      "emil-touch-and-accessibility", "emil-typography", "emil-ui-polish", "emil-ui-review",
+      "emil-unslop-design", "emil-unslop-writing", "emil-writing-skills",
+    ],
+  },
+  {
+    id: "ADR-004",
+    date: "2026-12-16",
+    change: "Removed",
+    scope: "Source",
+    title: "End the Archify trial",
+    reason: "Removing the GitHub star prompt from Archify’s viewer guide and stories took a local patch. I didn’t want to reapply it after every update.",
+    publisher: "tt-a1i/archify",
+    skills: ["archify", "archify-pr"],
+    related: "ADR-003",
+  },
+  {
+    id: "ADR-003",
+    date: "2026-12-16",
+    change: "Trial",
+    scope: "Source",
+    title: "Try Archify on pull requests",
+    reason: "I tried both Archify skills to see whether interactive diagrams made it easier to trace a request through a codebase and review a pull request.",
+    publisher: "tt-a1i/archify",
+    skills: ["archify", "archify-pr"],
+    related: "ADR-004",
+  },
+  {
+    id: "ADR-002",
+    date: "2026-12-15",
+    change: "Removed",
+    scope: "Skill",
+    title: "Remove i-have-adhd",
+    reason: "I wasn’t using this skill, so I removed it from my global setup.",
+    publisher: "ayghri/i-have-adhd",
+    skills: ["i-have-adhd"],
+  },
+  {
+    id: "ADR-001",
+    date: "2026-12-15",
+    change: "Removed",
+    scope: "Source",
+    title: "Remove Superpowers",
+    reason: "I removed all 15 Superpowers skills from my global setup. They were already opt-in. If I bring one back, I’ll record that decision separately.",
+    publisher: "obra/superpowers",
+    skills: [
+      "brainstorming", "diagnosing-superpowers", "dispatching-parallel-agents",
+      "executing-plans", "finishing-a-development-branch", "receiving-code-review",
+      "requesting-code-review", "subagent-driven-development", "systematic-debugging",
+      "test-driven-development", "using-git-worktrees", "using-superpowers",
+      "verification-before-completion", "writing-plans", "writing-skills",
+    ],
+  },
+];

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 292" fill="none">
+  <defs>
+    <linearGradient id="glass">
+      <stop stop-color="#f6f2ff"/><stop offset=".025" stop-color="#d8ceff"/><stop offset=".12" stop-color="#6654d9"/>
+      <stop offset=".42" stop-color="#4241ac"/><stop offset=".49" stop-color="#bcbdff"/><stop offset=".53" stop-color="#6d6dee"/>
+      <stop offset=".78" stop-color="#242475"/><stop offset=".94" stop-color="#4e4cb4"/><stop offset="1" stop-color="#bcbaff"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" x2="1" y1="1" y2="0">
+      <stop stop-color="#7ba7ff"/><stop offset=".35" stop-color="#8275ff"/><stop offset=".53" stop-color="#a094ff"/>
+      <stop offset=".68" stop-color="#b8afff"/><stop offset=".86" stop-color="#ded4ff"/><stop offset="1" stop-color="#fff1ff"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#f2edff"/><stop offset=".065" stop-color="#acb8ff"/><stop offset=".35" stop-color="#5961e3"/>
+      <stop offset=".48" stop-color="#eae6ff"/><stop offset=".58" stop-color="#6a56dc"/><stop offset=".91" stop-color="#9776fe"/><stop offset="1" stop-color="#f8e9ff"/>
+    </linearGradient>
+    <linearGradient id="shine" x1=".2" y1="0" x2=".6" y2="1">
+      <stop stop-color="white" stop-opacity=".85"/><stop offset=".34" stop-color="white" stop-opacity="0"/>
+      <stop offset=".82" stop-color="#e4deff" stop-opacity=".06"/><stop offset="1" stop-color="white" stop-opacity=".64"/>
+    </linearGradient>
+    <radialGradient id="face">
+      <stop stop-color="#0d092b"/><stop offset=".65" stop-color="#221766"/><stop offset=".9" stop-color="#5750d3"/><stop offset="1" stop-color="#b4ceff"/>
+    </radialGradient>
+    <linearGradient id="logo" x1=".4" y1="0" x2=".55" y2="1">
+      <stop stop-color="#29225c"/><stop offset=".6" stop-color="#181047"/><stop offset="1" stop-color="#0f0b2f"/>
+    </linearGradient>
+    <path id="plate" d="M56 84 146 32Q180 13 214 32L304 84Q337 104 304 123L214 175Q180 194 146 175L56 123Q23 104 56 84Z"/>
+    <path id="edge" d="M39.5 104Q39 115 56 123L146 175Q180 194 214 175L304 123Q321 114 320.5 104V120Q321 132 304 141L214 193Q180 212 146 193L56 141Q39 131 39.5 120Z"/>
+    <filter id="soft" x="-35%" y="-70%" width="170%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+    <g id="layer">
+      <use xlink:href="#edge" fill="url(#glass)" stroke="#9eabff" stroke-width=".8"/>
+      <use xlink:href="#plate" fill="url(#face)" stroke="#e1ddff" stroke-width="1.25"/>
+      <use xlink:href="#plate" fill="#0e0b42" opacity=".8" transform="translate(0 -10)" filter="url(#soft)"/>
+      <use xlink:href="#edge" fill="url(#shine)" stroke="#cac9ff" stroke-width=".7"/>
+    </g>
+    <path id="glyph" transform="skewX(-9)" d="M-39-45H-16V-8L15-45H43L7-4L42 45H14L-9 12L-16 20V45H-39Z"/>
+  </defs>
+  <g transform="rotate(-8 180 145)">
+    <use xlink:href="#plate" transform="translate(0 95)" fill="#08051d" opacity=".65" filter="url(#soft)"/>
+    <use xlink:href="#layer" y="72"/>
+    <use xlink:href="#layer" y="36"/>
+    <use xlink:href="#edge" fill="url(#rim)" stroke="#d9d2ff" stroke-width="1"/>
+    <use xlink:href="#edge" fill="url(#shine)"/>
+    <use xlink:href="#plate" fill="url(#cap)" stroke="#f9f7ff" stroke-width="1.6"/>
+    <use xlink:href="#plate" fill="url(#shine)"/>
+    <use xlink:href="#plate" transform="translate(4 2) scale(.978)" stroke="#fff" stroke-opacity=".46"/>
+    <g transform="matrix(.96 .55 -.96 .55 183 104)">
+      <use xlink:href="#glyph" y="2" x="2" fill="#eee9ff" opacity=".45"/>
+      <use xlink:href="#glyph" fill="url(#logo)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+---
+import { base } from "../lib/urls";
+import type { Skill } from "../lib/schema";
+import AccessIcon from "./AccessIcon.astro";
+import Icon from "./Icon.astro";
+import SkillTile from "./SkillTile.astro";
+
+interface Props {
+  skill: Skill;
+}
+
+const { skill } = Astro.props;
+const { id, category, access, summary } = skill;
+---
+<li class="card" data-id={id} data-access={access} data-category={category}>
+  <div class="card-body">
+    <SkillTile skill={skill} />
+    <div class="identity">
+      <h2>{id}</h2>
+      <span class="category">
+        {category}
+        {access !== "Public" && <AccessIcon access={access} />}
+        <span class="saved-check" aria-hidden="true"><Icon name="check" size={16} /></span>
+      </span>
+    </div>
+    <p>{summary}</p>
+  </div>
+  <a class="summary-link" href={`${base}skills/${id}/`} aria-label={`Summary for ${id}`} title="View summary">
+    <Icon name="info" size={18} />
+  </a>
+</li>

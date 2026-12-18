@@ -1,0 +1,55 @@
+---
+const paths = {
+  library: "M3 4v16M7 4v16M12 5l5-1 3 15-5 1z",
+  terminal: "m5 5 7 7-7 7m8 0h6",
+  device: "M3 4h18v13H3z M12 17v3m-5 0h10",
+  moon: "M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z",
+  sun: "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1",
+  guide: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01",
+  info: "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M12 11v5m0-9v.3",
+  history: "M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2",
+  dice: "M7 4 15 2.5Q19 2 20 6l1.5 9Q22 19 18 20L9 21.5Q5 22 4 18L2.5 9Q2 5 7 4z M7 9h.5m4.5 3h.5m4.5 3h.5",
+  compact: "M3 4h7v3H3zM14 4h7v3h-7zM3 11h7v3H3zM14 11h7v3h-7zM3 18h7v3H3zM14 18h7v3h-7z",
+  sources: "M3 3v13h8M3 7h8m0-3h10v6H11zM11 14h10v6H11z",
+  filter: "M3 4h18l-7 8v8l-4-2v-6z",
+  check: "m5 12 4 4L19 6",
+  close: "M6 6l12 12M6 18 18 6",
+  trash: "M3 6h18M9 6V3h6v3M5 6l1 14q0 1 1 1h10q1 0 1-1l1-14M10 10v7m4-7v7",
+  "All skills": "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  "Agent workflows": "M3 3h6v6H3z M15 15h6v6h-6z M6 9v6q0 3 3 3h6 M15 6h6m-3-3v6",
+  "Code quality": "M12 2 3 6v5c0 5 5 9 9 11 4-2 9-6 9-11V6z M8 12l3 3 5-6",
+  Design: "M12 3l10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5",
+  Engineering: "M7 7l-5 5 5 5 M17 7l5 5-5 5 M14 4l-4 16",
+  Learning: "M12 7Q7 3 2 5v14q5-2 10 2 5-4 10-2V5q-5-2-10 2v14",
+  Planning: "M4 6l2 2 3-4m3 2h8 M4 13l2 2 3-4m3 2h8 M4 20h16",
+  Tools: "M14 6 3 17v4h4L18 10 M13 7a6 6 0 0 1 7-5l-4 4 2 2 4-4a6 6 0 0 1-6 8",
+  "Version control": "M6 3v12m0 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6 M18 9a3 3 0 1 0 0-6 3 3 0 1 0 0 6 M18 9q0 9-9 9",
+  Writing: "m4 16 13-13q1-1 2 0l2 2q1 1 0 2L8 20l-6 2z M14 6l4 4",
+  search: "M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M16 16l5 5",
+  saved: "M6 3h12q1 0 1 1v17l-7-5-7 5V4q0-1 1-1Z",
+  list: "M4 6h1m4 0h11 M4 12h1m4 0h11 M4 18h1m4 0h11",
+  lock: "M7 10V7a5 5 0 0 1 10 0v3 M5 10h14v11H5z M12 14v3",
+  key: "M21 8a5 5 0 1 0-9.8 1.4L3 17.6V21h4v-3h3v-3h2l2.3-2.3A5 5 0 0 0 21 8Z M17 7h.01",
+  globe: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M3 12h18 M12 3q-8 9 0 18 8-9 0-18Z",
+  gem: "M2 9l5-6h10l5 6-10 12Z M2 9h20 M12 21 8 9l4-6 4 6-4 12",
+  northeast: "M5 19 19 5M6 5h13v13",
+  download: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
+  copy: "M9 9h12v12H9z M15 5V3H3v12h2",
+  sort: "M3 5h12M3 10h9M3 15h5M17 10v10l-4-4m4 4 4-4",
+  up: "M12 20V4l-7 7m7-7 7 7",
+  back: "M20 12H4l7-7m-7 7 7 7",
+  external: "M14 4h6v6m0-6L10 14 M10 5H4v15h15v-6",
+  agent: "M8 4H6v5l-3 3 3 3v5h2 M16 4h2v5l3 3-3 3v5h-2 M12 12h.1",
+  down: "M6 9l6 6 6-6",
+};
+
+interface Props {
+  name: keyof typeof paths;
+  size?: number;
+}
+
+const { name, size = 18 } = Astro.props;
+---
+<svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d={paths[name]} />
+</svg>

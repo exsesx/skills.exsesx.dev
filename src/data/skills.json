@@ -1,0 +1,749 @@
+[
+  {
+    "id": "api-design",
+    "category": "Engineering",
+    "summary": "Reviews API boundaries through real examples of calling code.",
+    "access": "Public",
+    "link": "https://skills.kitlangton.com/skills/api-design/SKILL.md"
+  },
+  {
+    "id": "ask-matt",
+    "category": "Learning",
+    "summary": "Recommends a path through Matt Pocock’s engineering skills.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md"
+  },
+  {
+    "id": "avoid-ai-writing",
+    "category": "Writing",
+    "summary": "Audits formulaic writing while protecting meaning and voice.",
+    "access": "Public",
+    "link": "https://github.com/conorbronsdon/avoid-ai-writing/blob/main/SKILL.md"
+  },
+  {
+    "id": "catch-up",
+    "category": "Agent workflows",
+    "summary": "Condenses parallel work into a short status update by goal.",
+    "access": "Public",
+    "link": "https://skills.kitlangton.com/skills/catch-up/SKILL.md"
+  },
+  {
+    "id": "chrome-web-store-publishing",
+    "category": "Tools",
+    "summary": "Checks review status and publishes Chrome extensions.",
+    "access": "Private"
+  },
+  {
+    "id": "code-review",
+    "category": "Code quality",
+    "summary": "Checks a diff against both the spec and the repo’s rules.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md"
+  },
+  {
+    "id": "codebase-design",
+    "category": "Engineering",
+    "summary": "Finds module boundaries that hide complexity from callers.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md"
+  },
+  {
+    "id": "cua-driver",
+    "category": "Tools",
+    "summary": "Drives native apps and checks what actually happens on screen.",
+    "access": "Public",
+    "link": "https://cua.ai/docs/cua-driver"
+  },
+  {
+    "id": "decisions",
+    "category": "Planning",
+    "summary": "Presents one open decision at a time with a recommendation.",
+    "access": "Public",
+    "link": "https://skills.kitlangton.com/skills/decisions/SKILL.md"
+  },
+  {
+    "id": "diagnosing-bugs",
+    "category": "Code quality",
+    "summary": "Turns a tricky bug into a reproducible case and a regression test.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md"
+  },
+  {
+    "id": "diagram",
+    "category": "Design",
+    "summary": "Builds editable diagrams from a structured definition and renders them as SVG.",
+    "access": "Public",
+    "link": "https://github.com/backnotprop/plannotator/blob/main/apps/skills/core/diagram/SKILL.md"
+  },
+  {
+    "id": "domain-modeling",
+    "category": "Engineering",
+    "summary": "Records shared vocabulary and architecture decisions.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md"
+  },
+  {
+    "id": "emil-animate",
+    "category": "Design",
+    "summary": "Designs a new animation from purpose through timing and implementation.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-animate-expo",
+    "category": "Design",
+    "summary": "Builds motion for React Native apps using Expo.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-animation-vocabulary",
+    "category": "Design",
+    "summary": "Finds the technical name for a motion effect you can describe.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-apple-design",
+    "category": "Design",
+    "summary": "Applies Apple-style gesture and motion principles to web interfaces.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-ask-emil",
+    "category": "Design",
+    "summary": "Picks a design or motion skill for the UI problem at hand.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-ask-lapse",
+    "category": "Tools",
+    "summary": "Explains how to inspect animations in Lapse.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-ask-sonner",
+    "category": "Engineering",
+    "summary": "Answers implementation questions about Sonner toasts.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-borrow-a-brain",
+    "category": "Learning",
+    "summary": "Builds a review perspective from someone’s published work.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-break-ui",
+    "category": "Design",
+    "summary": "Stress-tests layouts with extreme content and missing data.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-build-a-tool",
+    "category": "Planning",
+    "summary": "Helps choose a tool for a specific job.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-choreograph",
+    "category": "Design",
+    "summary": "Coordinates the order and overlap of motion across a group of elements.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-color",
+    "category": "Design",
+    "summary": "Chooses colors for text, controls and themes.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-component-design",
+    "category": "Engineering",
+    "summary": "Plans how callers compose and customize a UI component.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-design-eng",
+    "category": "Design",
+    "summary": "Reviews component details, interaction states and motion.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-design-foundations",
+    "category": "Design",
+    "summary": "Revisits spacing and visual hierarchy.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-design-system-review",
+    "category": "Design",
+    "summary": "Finds inconsistencies across a component library.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-design-system-setup",
+    "category": "Design",
+    "summary": "Sets up shared styles and components for a project.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-design-vocabulary",
+    "category": "Learning",
+    "summary": "Puts a name to a visual detail.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-engineering-vocabulary",
+    "category": "Learning",
+    "summary": "Identifies a frontend technique from its behavior.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-find-animation-opportunities",
+    "category": "Design",
+    "summary": "Identifies interactions that could benefit from motion.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-fix-layout-shift",
+    "category": "Design",
+    "summary": "Finds and fixes jumps caused by late content, fonts and resizing.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-forms-and-inputs",
+    "category": "Design",
+    "summary": "Reviews form fields, validation and error recovery.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-gestures",
+    "category": "Design",
+    "summary": "Builds swipes, drags and sheets that follow the finger.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-get-creative",
+    "category": "Design",
+    "summary": "Suggests different visual directions for a page.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-improve-animations",
+    "category": "Design",
+    "summary": "Prioritizes motion problems across a codebase and plans fixes.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-interaction-details",
+    "category": "Design",
+    "summary": "Checks how controls respond to input.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-interrupt-ui",
+    "category": "Design",
+    "summary": "Tests what happens when someone interrupts an animation halfway through.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-kitchen-sink",
+    "category": "Design",
+    "summary": "Shows a design system’s components together on one page.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-learn-taste",
+    "category": "Design",
+    "summary": "Turns approved design feedback into reusable project rules.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-mobile-native",
+    "category": "Design",
+    "summary": "Fixes mobile web details like sticky headers, taps and safe areas.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-package-my-work",
+    "category": "Design",
+    "summary": "Makes short demos of interface changes.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-performance",
+    "category": "Engineering",
+    "summary": "Tracks down slow rendering and input lag.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-pick-ui-library",
+    "category": "Design",
+    "summary": "Matches frontend needs to a curated list of libraries.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-prep-for-prod",
+    "category": "Design",
+    "summary": "Checks a finished interface for launch issues.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-product-thinking",
+    "category": "Planning",
+    "summary": "Narrows a product idea to a first version.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-prototype",
+    "category": "Design",
+    "summary": "Builds working UI variants and lets you compare them in a live picker.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-remove-animations",
+    "category": "Design",
+    "summary": "Trims motion that slows frequent actions or distracts from data.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-review-animations",
+    "category": "Design",
+    "summary": "Audits existing motion for timing, responsiveness and accessibility.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-surfaces",
+    "category": "Design",
+    "summary": "Adjusts how panels, menus and other layers meet.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-touch-and-accessibility",
+    "category": "Design",
+    "summary": "Checks whether people can reach and operate each control.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-typography",
+    "category": "Design",
+    "summary": "Tunes type size, spacing and line breaks.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-ui-polish",
+    "category": "Design",
+    "summary": "Fixes small distractions in working interfaces.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-ui-research",
+    "category": "Design",
+    "summary": "Compares how real products handle the same UI decision before you build it.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-ui-review",
+    "category": "Design",
+    "summary": "Reviews a UI change before it ships.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-unslop-design",
+    "category": "Design",
+    "summary": "Reworks generic layouts around the actual content.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-unslop-writing",
+    "category": "Writing",
+    "summary": "Cuts filler and makes vague claims specific.",
+    "access": "Paid"
+  },
+  {
+    "id": "emil-writing-skills",
+    "category": "Agent workflows",
+    "summary": "Turns recurring instructions into an agent skill.",
+    "access": "Paid"
+  },
+  {
+    "id": "extract-taste",
+    "category": "Design",
+    "summary": "Turns visual references into a working palette and component study.",
+    "access": "Public",
+    "link": "https://github.com/ibelick/skills/blob/main/skills/extract-taste/SKILL.md"
+  },
+  {
+    "id": "first-principles",
+    "category": "Engineering",
+    "summary": "Tests whether a reported tool or library limitation is real.",
+    "access": "Public",
+    "link": "https://skills.kitlangton.com/skills/first-principles/SKILL.md"
+  },
+  {
+    "id": "gh-stack",
+    "category": "Version control",
+    "summary": "Splits dependent changes into a stack of reviewable GitHub PRs.",
+    "access": "Public",
+    "link": "https://github.com/github/gh-stack/blob/main/skills/gh-stack/SKILL.md"
+  },
+  {
+    "id": "grill-me",
+    "category": "Planning",
+    "summary": "Starts a design interview by calling the grilling skill.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md"
+  },
+  {
+    "id": "grill-with-docs",
+    "category": "Planning",
+    "summary": "Pairs a design interview with glossary and decision updates.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md"
+  },
+  {
+    "id": "grilling",
+    "category": "Planning",
+    "summary": "Stress-tests an idea through rounds of dependent questions.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md"
+  },
+  {
+    "id": "handoff",
+    "category": "Agent workflows",
+    "summary": "Writes a compact brief for the next agent or session.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md"
+  },
+  {
+    "id": "herdr",
+    "category": "Tools",
+    "summary": "Controls sessions and coding agents inside the Herdr multiplexer.",
+    "access": "Public",
+    "link": "https://github.com/herdrdev/herdr/blob/master/skills/herdr/SKILL.md"
+  },
+  {
+    "id": "hex",
+    "category": "Tools",
+    "summary": "Searches Hex transcripts and manages dictation settings.",
+    "access": "Public",
+    "link": "https://anoma.ly/hex/skill.md"
+  },
+  {
+    "id": "humanizer",
+    "category": "Writing",
+    "summary": "Rewrites stiff prose while keeping the writer’s meaning.",
+    "access": "Public",
+    "link": "https://github.com/blader/humanizer/blob/main/SKILL.md"
+  },
+  {
+    "id": "hunk-review",
+    "category": "Version control",
+    "summary": "Navigates a live Hunk diff and annotates exact lines.",
+    "access": "Public",
+    "link": "https://github.com/modem-dev/hunk/blob/main/.agents/skills/hunk-review/SKILL.md"
+  },
+  {
+    "id": "implement",
+    "category": "Agent workflows",
+    "summary": "Builds from a ticket, runs checks and commits the result.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md"
+  },
+  {
+    "id": "implement-spec",
+    "category": "Agent workflows",
+    "summary": "Coordinates implementation across a graph of dependent tickets.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md"
+  },
+  {
+    "id": "improve",
+    "category": "Code quality",
+    "summary": "Surveys a codebase and produces a prioritized improvement plan.",
+    "access": "Public",
+    "link": "https://github.com/shadcn/improve/blob/main/skills/improve/SKILL.md"
+  },
+  {
+    "id": "improve-codebase-architecture",
+    "category": "Engineering",
+    "summary": "Maps architectural weak spots in a visual report.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md"
+  },
+  {
+    "id": "improve-react",
+    "category": "Engineering",
+    "summary": "Turns React Doctor findings into a prioritized engineering plan.",
+    "access": "Public",
+    "link": "https://github.com/millionco/react-doctor/blob/main/skills/improve-react/SKILL.md"
+  },
+  {
+    "id": "my-voice",
+    "category": "Writing",
+    "summary": "Rewrites text in your personal voice for a chosen audience.",
+    "access": "Public",
+    "link": "https://github.com/exsesx/skills/blob/main/my-voice/SKILL.md"
+  },
+  {
+    "id": "no-comments",
+    "category": "Code quality",
+    "summary": "Challenges comments and removes those judged unnecessary.",
+    "access": "Private"
+  },
+  {
+    "id": "plannotator",
+    "category": "Agent workflows",
+    "summary": "Guides local plan, diff and document reviews in Plannotator.",
+    "access": "Public",
+    "link": "https://github.com/backnotprop/plannotator/blob/main/apps/skills/core/plannotator/SKILL.md"
+  },
+  {
+    "id": "plannotator-annotate",
+    "category": "Agent workflows",
+    "summary": "Opens a file, folder or URL for inline feedback and applies the returned notes.",
+    "access": "Public",
+    "link": "https://github.com/backnotprop/plannotator/blob/main/apps/skills/core/plannotator-annotate/SKILL.md"
+  },
+  {
+    "id": "plannotator-compound",
+    "category": "Agent workflows",
+    "summary": "Analyzes past review feedback and builds a dashboard of recurring objections.",
+    "access": "Public",
+    "link": "https://github.com/backnotprop/plannotator/blob/main/apps/skills/extra/plannotator-compound/SKILL.md"
+  },
+  {
+    "id": "plannotator-inbox",
+    "category": "Agent workflows",
+    "summary": "Opens the review Inbox and works through queued items on request.",
+    "access": "Public",
+    "link": "https://github.com/backnotprop/plannotator/blob/main/apps/skills/core/plannotator-inbox/SKILL.md"
+  },
+  {
+    "id": "plannotator-last",
+    "category": "Agent workflows",
+    "summary": "Makes the last assistant response available for inline revision.",
+    "access": "Public",
+    "link": "https://github.com/backnotprop/plannotator/blob/main/apps/skills/core/plannotator-last/SKILL.md"
+  },
+  {
+    "id": "plannotator-review",
+    "category": "Code quality",
+    "summary": "Opens a worktree or pull request in a browser for code review.",
+    "access": "Public",
+    "link": "https://github.com/backnotprop/plannotator/blob/main/apps/skills/core/plannotator-review/SKILL.md"
+  },
+  {
+    "id": "plannotator-setup-goal",
+    "category": "Planning",
+    "summary": "Refines a broad objective into a reviewed package for a goal session.",
+    "access": "Public",
+    "link": "https://github.com/backnotprop/plannotator/blob/main/apps/skills/extra/plannotator-setup-goal/SKILL.md"
+  },
+  {
+    "id": "plannotator-visual-explainer",
+    "category": "Learning",
+    "summary": "Builds a standalone visual explanation of a plan, PR or technical concept.",
+    "access": "Public",
+    "link": "https://github.com/backnotprop/plannotator/blob/main/apps/skills/extra/plannotator-visual-explainer/SKILL.md"
+  },
+  {
+    "id": "pr",
+    "category": "Version control",
+    "summary": "Provides a visual PR template with evidence and merge risks.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md"
+  },
+  {
+    "id": "pr-brief",
+    "category": "Version control",
+    "summary": "Summarizes one PR with a change map, risks and a verdict.",
+    "access": "Public",
+    "link": "https://skills.kitlangton.com/skills/pr-brief/SKILL.md"
+  },
+  {
+    "id": "ra",
+    "category": "Agent workflows",
+    "summary": "Runs helper agents side by side in Rex and collects their answers.",
+    "access": "Private"
+  },
+  {
+    "id": "react-doctor",
+    "category": "Engineering",
+    "summary": "Scans React changes and helps prioritize concrete fixes.",
+    "access": "Public",
+    "link": "https://github.com/millionco/react-doctor/blob/main/skills/react-doctor/SKILL.md"
+  },
+  {
+    "id": "research",
+    "category": "Learning",
+    "summary": "Collects primary sources in a cited Markdown note.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/research/SKILL.md"
+  },
+  {
+    "id": "retro",
+    "category": "Agent workflows",
+    "summary": "Reviews a coding session to identify what to change next time.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md"
+  },
+  {
+    "id": "rex",
+    "category": "Tools",
+    "summary": "Manages terminal sessions, tabs and panes across devices.",
+    "access": "Public",
+    "link": "https://www.superlogical.com/rex/docs/reference/cli"
+  },
+  {
+    "id": "rexpad",
+    "category": "Tools",
+    "summary": "Displays a live task list beside your work in a Rex pane.",
+    "access": "Public",
+    "link": "https://github.com/almonk/rexpad/blob/main/skills/rexpad/SKILL.md"
+  },
+  {
+    "id": "setup-matt-pocock-skills",
+    "category": "Tools",
+    "summary": "Configures a repo’s tracker, triage labels and documentation layout.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md"
+  },
+  {
+    "id": "shadcn",
+    "category": "Design",
+    "summary": "Finds and composes shadcn components using project conventions.",
+    "access": "Public",
+    "link": "https://github.com/shadcn-ui/ui/blob/main/skills/shadcn/SKILL.md"
+  },
+  {
+    "id": "show-me",
+    "category": "Learning",
+    "summary": "Explains a concept through diagrams, code sketches or a small web page.",
+    "access": "Public",
+    "link": "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
+  },
+  {
+    "id": "simplify",
+    "category": "Code quality",
+    "summary": "Removes unnecessary state and indirection while preserving behavior.",
+    "access": "Public",
+    "link": "https://skills.kitlangton.com/skills/simplify/SKILL.md"
+  },
+  {
+    "id": "stop-slop",
+    "category": "Writing",
+    "summary": "Applies a short checklist for predictable AI writing habits.",
+    "access": "Public",
+    "link": "https://github.com/hardikpandya/stop-slop/blob/main/SKILL.md"
+  },
+  {
+    "id": "superwhisper-meetings",
+    "category": "Tools",
+    "summary": "Finds decisions and follow-ups in Superwhisper meetings.",
+    "access": "Private"
+  },
+  {
+    "id": "swarm",
+    "category": "Agent workflows",
+    "summary": "Combines parallel research tracks into one verified synthesis.",
+    "access": "Public",
+    "link": "https://skills.kitlangton.com/skills/swarm/SKILL.md"
+  },
+  {
+    "id": "tdd",
+    "category": "Code quality",
+    "summary": "Builds one behavior at a time through public interfaces.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md"
+  },
+  {
+    "id": "teach",
+    "category": "Learning",
+    "summary": "Builds practical lessons and exercises in the current workspace.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md"
+  },
+  {
+    "id": "to-questionnaire",
+    "category": "Planning",
+    "summary": "Turns missing information into a focused questionnaire for someone else.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/productivity/to-questionnaire/SKILL.md"
+  },
+  {
+    "id": "to-spec",
+    "category": "Planning",
+    "summary": "Turns an agreed conversation into a structured project spec.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md"
+  },
+  {
+    "id": "to-tickets",
+    "category": "Planning",
+    "summary": "Splits a plan into independently testable tickets with dependencies.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md"
+  },
+  {
+    "id": "triage",
+    "category": "Planning",
+    "summary": "Verifies issues and incoming PRs, then prepares implementation briefs.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/triage/SKILL.md"
+  },
+  {
+    "id": "typesafe-ai",
+    "category": "Engineering",
+    "summary": "Designs typed model judgments and keeps decisions in application code.",
+    "access": "Public",
+    "link": "https://github.com/typesafe-ai/skills/blob/main/skills/typesafe-ai/SKILL.md"
+  },
+  {
+    "id": "ui-sdk",
+    "category": "Engineering",
+    "summary": "Guides component selection and implementation with UI SDK.",
+    "access": "Public",
+    "link": "https://github.com/vercel-labs/ui/blob/main/packages/core/skills/ui-sdk/SKILL.md"
+  },
+  {
+    "id": "vcs-fatality",
+    "category": "Version control",
+    "summary": "Handles commits, pushes and PRs across Git and Jujutsu.",
+    "access": "Public",
+    "link": "https://github.com/exsesx/skills/blob/main/vcs-fatality/SKILL.md"
+  },
+  {
+    "id": "wait-what",
+    "category": "Learning",
+    "summary": "Rephrases a confusing answer with context and simpler language.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/productivity/wait-what/SKILL.md"
+  },
+  {
+    "id": "wayfinder",
+    "category": "Planning",
+    "summary": "Maps unresolved decisions across sessions in an issue tracker.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md"
+  },
+  {
+    "id": "wizard",
+    "category": "Tools",
+    "summary": "Builds a guided Bash script for steps that require a human.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/engineering/wizard/SKILL.md"
+  },
+  {
+    "id": "worktrunk",
+    "category": "Version control",
+    "summary": "Helps agents choose the right Git worktree and troubleshoot wt commands and hooks.",
+    "access": "Public",
+    "link": "https://github.com/max-sixty/worktrunk/blob/main/skills/worktrunk/SKILL.md"
+  },
+  {
+    "id": "writing-for-agents",
+    "category": "Writing",
+    "summary": "Makes skill files and agent instructions easier to follow.",
+    "access": "Public",
+    "link": "https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md"
+  }
+]

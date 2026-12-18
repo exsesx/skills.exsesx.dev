@@ -1,0 +1,87 @@
+.decisions {
+  width: min(100%, 54rem);
+  margin: clamp(1.5rem, 5vw, 4rem) auto;
+  overflow-wrap: anywhere;
+}
+
+.records-intro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin-bottom: 2rem;
+}
+
+.records-intro h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.12;
+  font-weight: 540;
+  letter-spacing: -0.055em;
+}
+
+.records-intro p { margin-top: 0.625rem; font-size: 1.0625rem; color: var(--soft); }
+.records-json, .record a, .record-links button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 44px;
+  width: fit-content;
+}
+
+.records-json {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  gap: 0.45rem;
+  font: 0.8125rem var(--mono);
+  color: var(--secondary);
+}
+
+.record {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 2rem;
+  border-top: 1px solid var(--edge);
+  padding-block: 1.25rem;
+  scroll-margin-block-start: 0.5rem;
+}
+
+.record-date { display: flex; flex-direction: column; }
+.record-date a { font: 500 0.9375rem var(--mono); }
+.record-date time, .record-meta { font-size: 0.875rem; color: var(--secondary); }
+.record-meta, .record-links {
+  display: flex;
+  gap: 0 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.record-meta { min-height: 44px; column-gap: 0.75rem; }
+.record-meta > :first-child { color: var(--accent); font-weight: 550; }
+.record[data-change="Removed"] .record-meta > :first-child { color: light-dark(oklch(0.47 0.15 15), oklch(0.81 0.11 15)); }
+.record[data-change="Added"] .record-meta > :first-child { color: light-dark(oklch(0.43 0.08 173), oklch(0.8 0.1 173)); }
+.record-meta > :nth-child(2) { padding-inline-end: 0.75rem; border-inline-end: 1px solid var(--edge); }
+.record h2 { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 550; line-height: 1.2; letter-spacing: -0.035em; }
+.record-body p { color: var(--soft); line-height: 1.6; margin-block: 0.65rem 0.35rem; text-wrap: pretty; }
+.record-links { min-height: 44px; font: 0.8125rem var(--mono); color: var(--secondary); }
+.record-links :is(a, button), .record:target .record-date a { color: var(--accent); }
+.record-links ui-collapsible { max-width: 100%; }
+.record-links [aria-expanded="true"] svg { rotate: 180deg; }
+.record-links ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1rem; padding: 0; }
+.record:focus:not(:focus-visible) { outline: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .decisions :is(a, button):hover { text-decoration: underline; text-underline-offset: 0.25em; color: var(--accent); }
+}
+
+@media (width <= 700px) {
+  .decisions { padding-inline: 0.375rem; }
+  .records-intro { display: block; margin-bottom: 1rem; }
+  .record { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 0.875rem; }
+  .record-date { flex-direction: row; justify-content: space-between; align-items: center; }
+  .record-meta { font-size: 0.8125rem; min-height: 32px; column-gap: 0.5rem; }
+  .record-meta > :nth-child(2) { padding-inline-end: 0.5rem; }
+  .record h2 { margin-block-start: 0.25rem; }
+}
+
+@media (scripting: none) {
+  .record ui-collapsible-panel[hidden] { display: block !important; }
+}

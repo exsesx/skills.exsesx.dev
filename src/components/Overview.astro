@@ -1,0 +1,57 @@
+---
+import { base, categoryPath } from "../lib/urls";
+import Icon from "./Icon.astro";
+import type { Skill } from "../lib/schema";
+
+interface Props {
+  skills: Skill[];
+  selected: Skill["category"] | undefined;
+}
+
+const { skills, selected } = Astro.props;
+const byCategory = Map.groupBy(skills, (skill) => skill.category);
+const groups = [...byCategory]
+  .sort(([, a], [, b]) => b.length - a.length);
+const maximum = groups[0]![1].length;
+const count = selected ? byCategory.get(selected)?.length ?? 0 : skills.length;
+const label = "Skills by category";
+---
+<div class="overview">
+  <section class="banner">
+    <div class="stack" aria-hidden="true">
+      <img src={`${base}stack.svg`} alt="" width="360" height="292" fetchpriority="high" />
+    </div>
+    <h1>Skills I keep</h1>
+    <p>{skills.length} skills in {groups.length} categories</p>
+    <ui-button id="surprise" class="interactive">
+      <button class="pill" type="button"><Icon name="dice" size={20} /><span>Surprise me</span></button>
+    </ui-button>
+  </section>
+  <section class="chart" aria-label={label}>
+    <div class="chart-heading" data-total={skills.length}>
+      <h2>{selected ?? label}</h2>
+      <span>{count} {count === 1 ? "skill" : "skills"}</span>
+    </div>
+    <div class="bars interactive">
+      {groups.map(([category, items]) => (
+        <ui-button data-category={category}>
+          <button type="button" aria-pressed={selected === category} aria-label={`Filter by ${category}, ${items.length} skills`} style={`--height:${100 * items.length / maximum}%`}>
+            <span class="plot">
+              <span class="strokes"></span>
+              <span class="number">{items.length}</span>
+            </span>
+            <Icon name={category} size={18} />
+          </button>
+        </ui-button>
+      ))}
+    </div>
+    <noscript>
+      <ul>
+        {selected && <li><a href={base}>All categories</a></li>}
+        {groups.map(([category, items]) => (
+          <li><a href={categoryPath(category)} aria-current={selected === category ? "page" : undefined}>{category} · {items.length}</a></li>
+        ))}
+      </ul>
+    </noscript>
+  </section>
+</div>

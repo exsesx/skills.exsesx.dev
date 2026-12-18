@@ -1,0 +1,124 @@
+.page-tools {
+  position: fixed;
+  z-index: 2;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#clear-saved, #saved-tools ui-tooltip, #saved-tools ui-tooltip-trigger { display: contents; }
+
+#saved-tools {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 28px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ink) 14%, transparent),
+    0 2px 6px #09061923, var(--overlay-shadow);
+}
+
+#saved-tools button {
+  --target: 48px;
+  --px: 0px;
+  --py: 0px;
+  --radius: 50%;
+  position: relative;
+  width: var(--target);
+  height: var(--target);
+  box-shadow: none;
+}
+
+#install-saved button { background: var(--accent); }
+#install-saved svg { translate: -1px 1px; }
+#saved-tools ui-alert-dialog-trigger button { color: var(--soft); background: transparent; }
+#saved-tools ui-alert-dialog-trigger svg { inline-size: 20px; block-size: 20px; }
+
+#selection-count {
+  position: absolute;
+  top: -9px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  height: 22px;
+  min-width: 22px;
+  padding-inline: 5px;
+  border-radius: 1rem;
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 0 0 2px var(--panel);
+  font: 600 0.75rem/1 var(--mono);
+  letter-spacing: -0.04em;
+}
+
+#saved-tools ui-tooltip-content {
+  padding: 7px 11px;
+  border-radius: 9px;
+  color: var(--bg);
+  background: var(--ink);
+  box-shadow: var(--overlay-shadow);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.confirm-actions { display: flex; justify-content: flex-end; gap: 0.625rem; margin-top: 1.25rem; }
+.confirm-actions ui-alert-dialog-close:first-child button { background: var(--surface); }
+
+@media (hover: hover) and (pointer: fine) {
+  #install-saved button:hover { background: var(--ink); }
+  #install-saved button:hover #selection-count { background: var(--accent); }
+  #saved-tools ui-alert-dialog-trigger button:hover { background: var(--hover); color: var(--ink); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #selection-count { transition: background-color var(--feedback-time) var(--ease-out); }
+
+  #saved-tools ui-tooltip-content:not([data-instant]) {
+    transition: opacity var(--feedback-time) var(--ease-out);
+
+    &:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+  }
+}
+
+@media (scripting: enabled) {
+  footer.frame { padding-block-end: calc(6rem + env(safe-area-inset-bottom)); }
+  html[data-has-saved] { scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+}
+
+@media (scripting: enabled) and (width >= 1024px) {
+  /* Keep the grid in place when the first bookmark adds the rail. */
+  .frame {
+    --rail-space: 88px;
+    width: min(1320px, 96.5% - var(--rail-space));
+    margin-inline-end: max(var(--rail-space), (100% - 1320px) / 2);
+  }
+
+  .page-tools, #saved-tools { flex-direction: column; }
+}
+
+@media (width < 1024px) {
+  html[data-has-saved] .page-tools::before,
+  html[data-has-saved] .page-tools::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    inset: auto 0 0;
+  }
+
+  html[data-has-saved] .page-tools::before {
+    height: calc(100px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    mask-image: linear-gradient(to top, black calc(100% - 26px), transparent);
+    pointer-events: none;
+  }
+
+  /* Block accidental taps on covered cards while keeping the page scrollable. */
+  html[data-has-saved] .page-tools::after {
+    height: calc(72px + env(safe-area-inset-bottom));
+    touch-action: pan-y pinch-zoom;
+  }
+}

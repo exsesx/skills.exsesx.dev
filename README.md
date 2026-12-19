@@ -56,3 +56,16 @@ SITE_URL=https://skills.exsesx.dev/ bun run deploy:check
 Each command verifies the build and runs a Cloudflare dry run. Neither publishes anything. Use the same `SITE_URL` for the build, preview, browser checks and deployment of a given target.
 
 Cloudflare Workers Static Assets serves `dist/` at the configured path. The Cloudflare CLI needs Node.js 22.18+ to load its TypeScript config. The deployed site needs no server runtime. For a subdirectory deployment, the host controls the origin’s `/robots.txt` and can point it at the mounted sitemap.
+
+## Releases
+
+Cloudflare Workers Builds publishes the site from GitHub. Both build configurations use `BUN_VERSION=1.4.5`.
+
+| Target | Build command | Deploy command |
+| --- | --- | --- |
+| `main` | `bun run verify` | `bun run cf deploy dist` |
+| Branch preview | `bun scripts/branch-preview.ts build` | `bun scripts/branch-preview.ts deploy` |
+
+Production sets `SITE_URL=https://skills.exsesx.dev/`. For previews, set `PREVIEW_HOST` to `<worker>.<account-subdomain>.workers.dev`. The [preview script](scripts/branch-preview.ts) derives a stable name from Cloudflare’s `WORKERS_CI_BRANCH` and uses it for both the generated links and the preview deployment. Treat preview URLs as public.
+
+Each Cloudflare build must pass `bun run verify` before publishing. [GitHub Actions](.github/workflows/checks.yml) independently runs verification and Chromium and WebKit tests on pushes to `main` and pull requests targeting it. Cloudflare can publish before the browser tests finish.

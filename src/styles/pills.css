@@ -83,34 +83,17 @@
   }
 }
 
-@media (width <= 500px) {
-  header nav .pill { --px: 0.12em; }
-}
+@media (width < 560px) {
+  header nav .pill { --px: 0px; }
+  header nav .agents { gap: 0.24em; }
+  header nav .agents > svg:last-child { inline-size: 1.4cap; block-size: 1.4cap; }
 
-@media (width < 460px) {
-  header nav .records-link {
-    width: 44px;
+  .preferences #access .pill {
+    gap: 6px;
+    font-size: 0.875rem;
 
-    > svg { display: block; margin: 0; }
-    > span { display: none; }
-  }
-
-  header nav .agents {
-    position: relative;
-    width: 44px;
-
-    > svg:first-child { display: block; margin: 0; }
-    > span { display: none; }
-    > svg:last-child { position: absolute; top: 5px; right: 3px; margin: 0; }
-  }
-}
-
-@media (width < 380px) {
-  header nav .pill:not(.agents, .records-link) {
-    width: 44px;
-
-    > svg, > .saved-symbol { display: grid; margin: 0; }
-    > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    > ui-select-value { display: block; }
+    > svg:last-child { display: block; inline-size: 1rem; margin-inline-start: 0; }
   }
 }
 

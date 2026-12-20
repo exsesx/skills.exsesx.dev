@@ -3,10 +3,16 @@ import "@ui-sdk/web/field";
 import "@ui-sdk/web/input";
 import "@ui-sdk/web/segmented-control";
 import "@ui-sdk/web/toggle";
+import { rubberBand } from "@ui-sdk/core/gesture";
+import { enableSegments, horizontalDrag, horizontalMotion, isPointer } from "./gestures";
 import { base, categoryPath } from "./lib/urls";
 import { saved, setSaved, store } from "./lib/preferences";
 
 const list = document.querySelector<HTMLUListElement>("#skills")!;
+const toolbar = document.querySelector<HTMLElement>(".toolbar")!;
+const results = document.querySelector<HTMLElement>("#results")!;
+const hint = document.querySelector<HTMLElement>(".swipe-hint")!;
+const resultMotion = horizontalMotion(results);
 const sourceTemplate = document.querySelector<HTMLTemplateElement>("#source-groups");
 const sources = (sourceTemplate?.content ?? document).querySelector<HTMLElement>("#sources")!;
 const accordion = sources.querySelector("ui-accordion")!;
@@ -31,10 +37,9 @@ const chartLabel = document.querySelector(".chart")!.getAttribute("aria-label")!
 const counts = new Map([...bars].map((bar) => [bar.dataset.category!, Number(bar.querySelector(".number")!.textContent)]));
 counts.set("all", Number(chartTitle.parentElement!.dataset.total));
 const mobile = matchMedia("(width <= 760px)");
-
-function isPointer(source: string) {
-  return source === "mouse" || source === "touch" || source === "pen";
-}
+const touch = matchMedia("(pointer: coarse)");
+const hover = matchMedia("(hover: hover) and (pointer: fine)");
+const defaultPlaceholder = input.placeholder;
 
 function readItems() {
   return [...list.querySelectorAll("li")].map((element) => ({
@@ -180,6 +185,14 @@ async function loadLibrary() {
   reorder();
 }
 
+function alignResults(first = results) {
+  const edge = toolbar.getBoundingClientRect().bottom;
+
+  if (results.getBoundingClientRect().top >= edge - 1) return;
+
+  window.scrollBy({ top: first.getBoundingClientRect().top - edge, behavior: "instant" });
+}
+
 function filter() {
   reset.hidden = !search.value && category.value === "all" && access.value === "all";
 
@@ -207,6 +220,7 @@ function filter() {
   const savedCount = list.dataset.category ? saved.size : items.filter(({ id }) => saved.has(id)).length;
   const noBookmarks = onlySaved && !savedCount;
 
+  input.placeholder = onlySaved ? "Search saved skills" : defaultPlaceholder;
   document.querySelector("#count")!.textContent = onlySaved && count !== saved.size
     ? `${count} of ${saved.size} saved`
     : `${count} ${count === 1 ? "skill" : "skills"}`;
@@ -228,6 +242,7 @@ function filter() {
   if (location.pathname + location.search !== url) {
     document.title = category.value === "all" ? list.dataset.title! : `${category.value} skills | Keepfile`;
     history.replaceState(null, "", url);
+    if (touch.matches) alignResults();
   }
 }
 
@@ -250,7 +265,7 @@ search.closest("form")!.addEventListener("submit", (event) => {
   event.preventDefault();
   filter();
 
-  if (matchMedia("(pointer: coarse)").matches) input.blur();
+  if (touch.matches) input.blur();
 });
 
 search.addEventListener("valuechange", (event) => {
@@ -268,13 +283,64 @@ category.addEventListener("valuechange", () => queueMicrotask(() => {
 }));
 access.addEventListener("valuechange", () => queueMicrotask(filter));
 sort.addEventListener("valuechange", () => queueMicrotask(reorder));
-for (const control of [collection, layout]) {
-  control.addEventListener("valuechange", ({ detail }) => {
-    control.toggleAttribute("data-pointer", isPointer(detail.source));
-  });
-}
 
-collection.addEventListener("valuechange", () => queueMicrotask(filter));
+let returnPosition: { url: string; top: number; view: string | undefined } | undefined;
+
+enableSegments(collection, (value, source) => {
+  const from = { url: location.href, top: window.scrollY, view: document.documentElement.dataset.view };
+
+  queueMicrotask(() => {
+    filter();
+
+    if (source !== "touch") return;
+
+    if (returnPosition?.url === location.href && returnPosition.view === from.view) {
+      window.scrollTo({ top: returnPosition.top, behavior: "instant" });
+    }
+
+    returnPosition = from;
+    resultMotion.settle(value === "saved" ? 20 : -20);
+  });
+});
+
+horizontalDrag(results, (down) => {
+  const toSaved = collection.value === "library";
+  const direction = toSaved ? -1 : 1;
+  const target = toSaved ? "saved" : "library";
+  const bounds = results.getBoundingClientRect();
+  const threshold = Math.min(80, bounds.width * 0.22);
+  const origin = bounds.left - results.parentElement!.getBoundingClientRect().left;
+  let distance = 0;
+  let offset = 0;
+
+  resultMotion.grab();
+  hint.dataset.target = target;
+  hint.style.top = `${Math.max(28, Math.min(bounds.height - 28, down.clientY - bounds.top))}px`;
+  hint.hidden = false;
+
+  return {
+    move(dx) {
+      distance = (origin + dx) * direction;
+      offset = distance;
+      if (distance < 0) offset = -rubberBand(-distance, 14);
+      if (distance > threshold) offset = threshold + rubberBand(distance - threshold, 28);
+
+      resultMotion.move(offset * direction);
+      hint.style.opacity = String(Math.max(0, Math.min(1, offset / threshold)));
+      hint.toggleAttribute("data-ready", distance >= threshold);
+    },
+    end(event, velocity, canceled) {
+      hint.hidden = true;
+      const flick = distance > 20 && velocity * direction > 0.5;
+
+      if (!canceled && (distance >= threshold || flick)) {
+        collection.api.setValue(target, { reason: "item-press", event });
+      } else {
+        resultMotion.settle(offset * direction, 0, velocity);
+      }
+    },
+  };
+});
 
 const bookmark = document.querySelector<HTMLTemplateElement>("#bookmark")!;
 const nearby = new IntersectionObserver((entries, observer) => {
@@ -313,9 +379,15 @@ for (const { element } of items) nearby.observe(element);
 for (const bar of bars) {
   const button = bar.querySelector("button")!;
 
-  button.addEventListener("pointerenter", () => showCategory(bar.dataset.category));
-  button.addEventListener("pointerleave", () => showCategory());
-  button.addEventListener("focus", () => showCategory(bar.dataset.category));
+  button.addEventListener("pointerenter", (event) => {
+    if (hover.matches && event.pointerType !== "touch") showCategory(bar.dataset.category);
+  });
+  button.addEventListener("pointerleave", (event) => {
+    if (hover.matches && event.pointerType !== "touch") showCategory();
+  });
+  button.addEventListener("focus", () => {
+    if (button.matches(":focus-visible")) showCategory(bar.dataset.category);
+  });
   button.addEventListener("blur", () => showCategory());
 
   bar.addEventListener("action", () => {
@@ -402,11 +474,24 @@ document.addEventListener("keydown", (event) => {
   }
 }, { capture: true });
 
-layout.addEventListener("valuechange", ({ detail }) => {
-  preferredView = String(detail.value);
+enableSegments(layout, (value, source) => {
+  const previous = document.documentElement.dataset.view;
+  preferredView = value;
   store("atlas.view", preferredView);
 
-  if (layout.hasAttribute("data-pointer") && !reducedMotion.matches && document.startViewTransition) {
+  if (source === "touch") {
+    const edge = toolbar.getBoundingClientRect().bottom;
+    const first = previous !== "tree" && value !== "tree"
+      ? visible.find(({ element }) => element.getBoundingClientRect().bottom > edge)?.element
+      : undefined;
+    const backward = value === "grid" || previous === "tree";
+
+    queueMicrotask(() => {
+      updateView();
+      alignResults(first);
+      resultMotion.settle(backward ? -12 : 12);
+    });
+  } else if (isPointer(source) && !reducedMotion.matches && document.startViewTransition) {
     document.startViewTransition(updateView);
   } else {
     queueMicrotask(updateView);

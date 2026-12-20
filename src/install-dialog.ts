@@ -2,6 +2,7 @@ import "@ui-sdk/web/dialog";
 import "@ui-sdk/web/segmented-control";
 import { createHighlighter, type HighlightDecoration } from "@tanstack/highlight/core";
 import { shell } from "@tanstack/highlight/languages/shell";
+import { enableSegments } from "./gestures";
 import { installPlan, runners, type Listing, type Runner } from "./lib/install";
 import { preference, store } from "./lib/preferences";
 import "./styles/install.css";
@@ -104,7 +105,7 @@ runner.addEventListener("valuechange", ({ detail }) => {
   store("atlas.runner", String(detail.value));
   queueMicrotask(renderCommands);
 });
-scope.addEventListener("valuechange", () => queueMicrotask(renderCommands));
+enableSegments(scope, () => queueMicrotask(renderCommands));
 
 copyRow.querySelector("ui-button")!.addEventListener("action", async () => {
   const code = preview.querySelector("code")!;

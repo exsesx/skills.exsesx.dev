@@ -113,7 +113,7 @@ header { container: site-header / inline-size; justify-content: space-between; m
 header nav { margin-right: auto; gap: 6px; }
 nav, .preferences { color: var(--secondary); font-size: 0.94rem; letter-spacing: -0.01em; }
 header nav, ui-segmented-control { font-weight: 500; }
-ui-segmented-control { position: relative; isolation: isolate; }
+ui-segmented-control { position: relative; isolation: isolate; touch-action: pan-y pinch-zoom; }
 .collection { display: flex; align-items: center; gap: inherit; }
 .collection .pill { flex: 1 1 0; min-width: 0; }
 nav a, .back, ui-segmented-control-item { min-height: 44px; }
@@ -138,6 +138,15 @@ ui-segmented-control:not(:defined) [data-checked] {
 }
 
 header [aria-current="page"] { color: var(--accent); }
+
+@media (any-pointer: coarse) {
+  :is(button.pill, ui-dialog-close button, ui-segmented-control-item, ui-select-item) { -webkit-tap-highlight-color: transparent; }
+  ui-segmented-control-item:active, ui-select-item:active { color: var(--ink); }
+  ui-segmented-control-item:active { background: color-mix(in oklch, var(--accent) 10%, transparent); }
+  ui-segmented-control:has([data-tracking]) ui-segmented-control-item:active { background: transparent; }
+  ui-select-item:active, ui-dialog-close button:active, ui-select-trigger button:active { background: var(--hover); }
+  ui-select-content { overscroll-behavior: contain; }
+}
 
 .saved-symbol { display: grid; place-items: center; }
 .saved-symbol > * { grid-area: 1 / 1; }
@@ -372,6 +381,10 @@ ui-select-item:focus-visible { outline-offset: -2px; }
     --indicator-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
   }
 
+  @media (pointer: coarse) {
+    #collection { --indicator-ease: var(--ease-out); }
+  }
+
   .collection[data-count-pointer] {
     .saved-symbol > *, #saved-count > span { transition: opacity var(--feedback-time) var(--ease-press); }
 
@@ -400,7 +413,7 @@ ui-select-item:focus-visible { outline-offset: -2px; }
     }
   }
 
-  ui-segmented-control[data-pointer]:not(:has(:focus-visible)) ui-segmented-control-indicator:is(
+  ui-segmented-control[data-pointer]:not(:has(:focus-visible)) ui-segmented-control-indicator:not([data-tracking]):is(
     [data-activation-direction="left"], [data-activation-direction="right"]
   ) {
     transition: translate var(--indicator-duration, 160ms) var(--indicator-ease, var(--ease-out));

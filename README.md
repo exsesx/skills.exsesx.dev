@@ -27,6 +27,8 @@ Each record has a unique lowercase ID, category, original one-sentence summary a
 
 Select a card to save it or remove it from Saved. The info link opens its summary. The index and summaries work without JavaScript. UI SDK web components handle search, filters, bookmarks and view selection. Bookmarks, appearance, layout and command runner preferences stay in this browser.
 
+On touch screens, swipe left across the results to see Saved and right to return to the Library. You can also drag the selection across the collection, layout and install scope controls. Taps and arrow keys still work.
+
 Press `/` to focus search. Press Escape or select × in the search field to clear the query, category and access filter. The current collection, sort and layout stay in place. Escape dismisses an open menu or dialog first.
 
 After you save a skill, two buttons appear at the bottom right of every page. The download icon opens **Install saved** and shows the total bookmark count. The trash icon opens **Clear saved**, which asks before removing the entire list, including skills hidden by filters. Installed skills stay in place.

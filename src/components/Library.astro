@@ -85,21 +85,32 @@ const paths = category ? [] : categories.map((name) => [name, categoryPath(name)
   </script>
   <p id="count" aria-live="polite" aria-atomic="true" class="sr-only">{results.length} skills</p>
 
-  <ul id="skills" aria-label="Skills" data-category={category} data-title={title}>
-    {results.map((skill) => <SkillCard skill={skill} />)}
-  </ul>
-  <section id="empty" hidden>
-    <div data-empty="search">
-      <h2>No matching skills</h2>
-      <p>Try a different search or clear your filters.</p>
-      <ui-button><button type="button" class="button pill"><span>Clear filters</span></button></ui-button>
+  <div class="result-window">
+    <div class="swipe-hint" aria-hidden="true" hidden>
+      <span data-target="library"><Icon name="library" size={22} />Library</span>
+      <span data-target="saved"><Icon name="saved" size={22} />Saved</span>
     </div>
-    <div data-empty="saved">
-      <h2>No saved skills</h2>
-      <p>Select a card in the library to save it here.</p>
-      <ui-button><button type="button" class="button pill"><span>Browse library</span></button></ui-button>
+    <div id="results">
+      <ul id="skills" aria-label="Skills" data-category={category} data-title={title}>
+        {results.map((skill) => <SkillCard skill={skill} />)}
+      </ul>
+      <section id="empty" hidden>
+        <div data-empty="search">
+          <h2>No matching skills</h2>
+          <p>Try a different search or clear your filters.</p>
+          <ui-button><button type="button" class="button pill"><span>Clear filters</span></button></ui-button>
+        </div>
+        <div data-empty="saved">
+          <h2>No saved skills</h2>
+          <p>Select a card in the library to save it here.</p>
+          <ui-button><button type="button" class="button pill"><span>Browse library</span></button></ui-button>
+        </div>
+      </section>
+      <template id="source-groups">
+        <Sources skills={results} />
+      </template>
     </div>
-  </section>
+  </div>
   <script is:inline>
     if (document.documentElement.hasAttribute("data-filtering")) {
       const list = document.getElementById("skills");
@@ -147,9 +158,6 @@ const paths = category ? [] : categories.map((name) => [name, categoryPath(name)
     <ui-toggle class="bookmark">
       <button type="button"></button>
     </ui-toggle>
-  </template>
-  <template id="source-groups">
-    <Sources skills={results} />
   </template>
   <script is:inline>
     if (document.documentElement.dataset.view === "tree") {

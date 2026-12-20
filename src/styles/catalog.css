@@ -187,6 +187,26 @@ ui-input-group:has(#clear-filters:not([hidden])) kbd { display: none; }
 #category { flex: 0 0 196px; }
 #sort { flex: 0 0 180px; }
 #layout { padding: 2px; gap: 3px; font-size: 0.94rem; color: var(--secondary); letter-spacing: -0.015em; }
+.result-window { position: relative; isolation: isolate; }
+.result-window:has(#results[data-tracking]) { overflow: clip; }
+#results { display: flow-root; touch-action: pan-y pinch-zoom; }
+.swipe-hint {
+  position: absolute;
+  inset-inline: 0 auto;
+  width: 70px;
+  translate: 0 -50%;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--secondary);
+  pointer-events: none;
+}
+
+.swipe-hint[data-target="saved"] { inset-inline: auto 0; }
+.swipe-hint[data-ready] { color: var(--accent); }
+.swipe-hint span { display: grid; justify-items: center; gap: 4px; }
+.swipe-hint[data-target="saved"] [data-target="library"],
+.swipe-hint[data-target="library"] [data-target="saved"] { display: none; }
+
 #skills { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 :is([data-filtering], [data-view="tree"]) #skills { display: none; }
 .card {
@@ -299,6 +319,17 @@ ui-accordion-trigger button, ui-accordion-panel a {
 ui-accordion-trigger button[aria-expanded="false"] svg { rotate: -90deg; }
 ui-accordion-trigger button span, ui-accordion-panel a span { color: var(--secondary); margin-left: auto; font-size: 0.875rem; font-weight: 400; }
 ui-accordion-panel a { min-height: 44px; padding-left: 2.75rem; }
+@media (any-pointer: coarse) {
+  .summary-link, #to-top, ui-accordion-panel a, .bookmark button, .bars button,
+  ui-accordion-trigger button, #expand button, #clear-filters button { -webkit-tap-highlight-color: transparent; }
+  .summary-link:active, #to-top:active, #clear-filters button:active svg { color: var(--ink); background: var(--surface); }
+  .bars button:active, ui-accordion-trigger button:active { background: var(--hover); }
+  #expand button:active { color: var(--ink); }
+  ui-accordion-panel a:active { color: var(--accent); }
+  .bookmark button:active { transition-delay: 90ms; }
+  #results[data-tracking] .bookmark button:active { background: none; transition: none; }
+}
+
 @media (hover: hover) and (pointer: fine) {
   #clear-filters button:hover svg { color: var(--bg); background: var(--ink); }
   .bars button:not([aria-pressed="true"]):hover, .toolbar ui-select-trigger button:hover,

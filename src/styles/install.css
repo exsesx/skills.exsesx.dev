@@ -85,7 +85,7 @@ ui-dialog-content[data-presentation="sheet"] {
   margin: 0;
   inset: auto;
   border-radius: 22px 22px 0 0;
-  padding: 1.75rem max(var(--inset), env(safe-area-inset-right)) calc(var(--inset) + env(safe-area-inset-bottom)) max(var(--inset), env(safe-area-inset-left));
+  padding: 1.75rem max(var(--inset), env(safe-area-inset-right, 0px)) calc(var(--inset) + env(safe-area-inset-bottom, 0px)) max(var(--inset), env(safe-area-inset-left, 0px));
 }
 
 ui-dialog-content[data-presentation="sheet"]::before {

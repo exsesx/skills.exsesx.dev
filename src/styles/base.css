@@ -45,9 +45,12 @@
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   scrollbar-gutter: stable;
-  --toolbar-inset: calc(5rem + env(safe-area-inset-top));
+  --toolbar-inset: calc(5rem + env(safe-area-inset-top, 0px));
   scroll-padding-top: var(--toolbar-inset);
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-x: none;
+  overscroll-behavior-y: contain;
 }
 
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -66,7 +69,11 @@ a { text-decoration: none; color: inherit; }
 button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
 button, ui-select-item, ui-segmented-control-item { cursor: pointer; }
 button, a, input, ui-select-item, ui-segmented-control-item { touch-action: manipulation; }
-button, ui-select-item, ui-segmented-control-item { -webkit-user-select: none; user-select: none; }
+button, ui-select-item, ui-segmented-control-item, header :is(.brand, nav a), #to-top, .summary-link {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 button:disabled { cursor: default; }
@@ -125,7 +132,7 @@ ui-segmented-control { position: relative; isolation: isolate; touch-action: pan
 .collection { display: flex; align-items: center; gap: inherit; }
 .collection .pill { flex: 1 1 0; min-width: 0; }
 nav a, .back, ui-segmented-control-item { min-height: 44px; }
-header nav a, ui-segmented-control-item { user-select: none; outline-offset: 1px; }
+header nav a, ui-segmented-control-item { outline-offset: 1px; }
 
 ui-segmented-control-item[data-checked] { color: var(--accent); }
 ui-segmented-control-indicator {
@@ -158,11 +165,11 @@ header [aria-current="page"] { color: var(--accent); }
     pointer-events: none;
   }
 
-  :is(button.pill, ui-dialog-close button, ui-segmented-control-item, ui-select-item) { -webkit-tap-highlight-color: transparent; }
   ui-segmented-control-item:active, ui-select-item:active { color: var(--ink); }
   ui-segmented-control:has([data-preview]) ui-segmented-control-item { color: inherit; }
   ui-segmented-control:has([data-preview]) ui-segmented-control-item[data-preview] { color: var(--accent); }
   ui-select-item:active, ui-dialog-close button:active, ui-select-trigger button:active { background: var(--hover); }
+  footer a:active, .back:active, .related:active strong, .hero p a:active { color: var(--accent); }
   ui-select-content { overscroll-behavior: contain; }
 }
 
@@ -191,7 +198,7 @@ header [aria-current="page"] { color: var(--accent); }
   .primary:hover { background: var(--accent); }
 }
 footer {
-  padding-block: 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+  padding-block: 1.5rem max(1.5rem, env(safe-area-inset-bottom, 0px));
   justify-content: center;
   gap: 1rem;
 }
@@ -334,7 +341,7 @@ ui-select-item:focus-visible { outline-offset: -2px; }
 }
 
 @media (width <= 760px) {
-  :root { --radius: 16px; --gap: 10px; --toolbar-inset: calc(7.75rem + env(safe-area-inset-top)); }
+  :root { --radius: 16px; --gap: 10px; --toolbar-inset: calc(7.75rem + env(safe-area-inset-top, 0px)); }
   .frame { width: calc(100% - 24px); }
   header { min-height: 66px; gap: 0; }
   .brand { font-size: 1.25rem; margin-right: auto; }
@@ -373,7 +380,6 @@ ui-select-item:focus-visible { outline-offset: -2px; }
   header .collection { flex: 2; min-width: 0; }
   header .records-link { flex: 0.8; }
   header .agents { flex: 1.05; }
-  header :is(a, button, ui-segmented-control-item) { -webkit-tap-highlight-color: transparent; }
   header nav a:not([aria-current]):active, header .preferences .pill:active { background: var(--hover); }
 }
 

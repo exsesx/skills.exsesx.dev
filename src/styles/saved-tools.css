@@ -85,8 +85,8 @@
 }
 
 @media (scripting: enabled) and (width < 1024px) {
-  footer.frame { padding-block-end: calc(6rem + env(safe-area-inset-bottom)); }
-  html[data-has-saved] { scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  footer.frame { padding-block-end: calc(6rem + env(safe-area-inset-bottom, 0px)); }
+  html[data-has-saved] { scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* Align the results with the snapshot pixel grid so text stays still during capture. */
@@ -106,7 +106,7 @@
 }
 
 @media (width < 1024px) {
-  html[data-has-saved] { --tools-inset: calc(72px + env(safe-area-inset-bottom)); }
+  html[data-has-saved] { --tools-inset: calc(72px + env(safe-area-inset-bottom, 0px)); }
 
   html[data-has-saved] .page-tools::before,
   html[data-has-saved] .page-tools::after {

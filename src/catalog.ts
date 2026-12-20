@@ -158,18 +158,19 @@ function ignoreInterruptedTransition(error: unknown) {
   if (!(error instanceof DOMException && error.name === "AbortError")) throw error;
 }
 
+let resultsAnimation: Animation | undefined;
+
 function changeResults(source: string, update: () => void) {
+  resultsAnimation?.cancel();
+
   if (!isPointer(source) || reducedMotion.matches) return queueMicrotask(update);
-
-  if (source === "touch" && document.startViewTransition) {
-    document.startViewTransition({ update, types: ["results"] }).ready.catch(ignoreInterruptedTransition);
-
-    return;
-  }
 
   queueMicrotask(() => {
     update();
-    results.animate([{ opacity: 0.65 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
+    resultsAnimation = results.animate(
+      [{ opacity: 0.65 }, { opacity: 1 }],
+      { duration: 140, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
   });
 }
 
@@ -451,15 +452,39 @@ document.addEventListener("keydown", (event) => {
   }
 }, { capture: true });
 
+function firstVisibleCard(edge: number) {
+  if (results.getBoundingClientRect().top >= edge - 1) return undefined;
+
+  let low = 0;
+  let high = visible.length;
+
+  while (low < high) {
+    const mid = (low + high) >>> 1;
+
+    if (visible[mid]!.element.getBoundingClientRect().bottom > edge) {
+      high = mid;
+    } else {
+      low = mid + 1;
+    }
+  }
+
+  for (let i = low; i < visible.length; i++) {
+    const element = visible[i]!.element;
+
+    if (element.querySelector("h2")!.getBoundingClientRect().bottom > edge) return element;
+  }
+
+  return undefined;
+}
+
 enableSegments(layout, (value, source) => {
   const previous = document.documentElement.dataset.view;
   preferredView = value;
   store("atlas.view", preferredView);
 
   if (source === "touch") {
-    const edge = toolbar.getBoundingClientRect().bottom;
     const first = previous !== "tree" && value !== "tree"
-      ? visible.find(({ element }) => element.querySelector("h2")!.getBoundingClientRect().bottom > edge)?.element
+      ? firstVisibleCard(toolbar.getBoundingClientRect().bottom)
       : undefined;
 
     changeResults(source, () => {

@@ -68,6 +68,10 @@
 .record-links ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1rem; padding: 0; }
 .record:focus:not(:focus-visible) { outline: 0; }
 
+@media (any-pointer: coarse) {
+  .decisions :is(a, button):active { color: var(--accent); }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .decisions :is(a, button):hover { text-decoration: underline; text-underline-offset: 0.25em; color: var(--accent); }
 }

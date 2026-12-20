@@ -325,8 +325,21 @@ ui-accordion-panel a { min-height: 44px; padding-left: 2.75rem; }
   }
 
   ::view-transition { pointer-events: none; }
-  #results::view-transition-group(root) { animation: none; }
-  #results::view-transition-old(root), #results::view-transition-new(root) {
+
+  /* Keep the scroll height while capturing only the visible rows and a buffer. */
+  #results:active-view-transition {
+    view-transition-name: none;
+    min-block-size: var(--results-height);
+
+    > :is(#skills, #sources, #empty) {
+      view-transition-name: match-element;
+      max-block-size: 150lvh;
+      overflow: clip;
+    }
+  }
+
+  #results::view-transition-group(*) { animation: none; }
+  #results::view-transition-old(*), #results::view-transition-new(*) {
     object-fit: none;
     object-position: top left;
   }
@@ -334,8 +347,8 @@ ui-accordion-panel a { min-height: 44px; padding-left: 2.75rem; }
   @keyframes reveal-results { from { opacity: 0; } }
   @keyframes hide-results { to { opacity: 0; } }
 
-  #results::view-transition-old(root) { animation: hide-results 90ms ease-out both; }
-  #results::view-transition-new(root) { animation: reveal-results var(--menu-time) ease-out both; }
+  #results::view-transition-old(*) { animation: hide-results 75ms ease-in both; }
+  #results::view-transition-new(*) { animation: reveal-results 120ms 50ms ease-out both; }
 
   :root:active-view-transition-type(results) {
     view-transition-name: none;

@@ -159,13 +159,18 @@ function ignoreInterruptedTransition(error: unknown) {
 }
 
 function changeResults(source: string, update: () => void) {
-  if (source === "touch" && !reducedMotion.matches && document.startViewTransition) {
+  if (!isPointer(source) || reducedMotion.matches) return queueMicrotask(update);
+
+  if (source === "touch" && document.startViewTransition) {
     document.startViewTransition({ update, types: ["results"] }).ready.catch(ignoreInterruptedTransition);
 
     return;
   }
 
-  queueMicrotask(update);
+  queueMicrotask(() => {
+    update();
+    results.animate([{ opacity: 0.65 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
+  });
 }
 
 async function loadLibrary() {
@@ -465,22 +470,20 @@ enableSegments(layout, (value, source) => {
     return;
   }
 
-  if (!isPointer(source) || reducedMotion.matches) return queueMicrotask(updateView);
+  if (isPointer(source) && !reducedMotion.matches
+    && "startViewTransition" in results && typeof results.startViewTransition === "function") {
+    const { top, height } = results.getBoundingClientRect();
 
-  // Scroll anchoring can shift the outgoing snapshot when the list starts above the viewport.
-  if ("startViewTransition" in results
-    && typeof results.startViewTransition === "function"
-    && results.getBoundingClientRect().top >= 0) {
-    results.startViewTransition(updateView).ready.catch(ignoreInterruptedTransition);
+    // Scroll anchoring can shift the outgoing snapshot partway down the list.
+    if (top >= 0) {
+      results.style.setProperty("--results-height", `${Math.round(height)}px`);
+      results.startViewTransition(updateView).ready.catch(ignoreInterruptedTransition);
 
-    return;
+      return;
+    }
   }
 
-  // Keep the toolbar clickable even without element-scoped transitions.
-  queueMicrotask(() => {
-    updateView();
-    results.animate([{ opacity: 0.65 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
-  });
+  changeResults(source, updateView);
 });
 
 mobile.addEventListener("change", updateView);

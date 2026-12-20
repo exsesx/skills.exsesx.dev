@@ -89,12 +89,17 @@
   html[data-has-saved] { scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
 }
 
+/* Align the results with the snapshot pixel grid so text stays still during capture. */
+@media (scripting: enabled) and (760px < width < 1024px) {
+  .frame { width: auto; margin-inline: round(3.5%, 1px); }
+}
+
 @media (scripting: enabled) and (width >= 1024px) {
   /* Keep the grid in place when the first bookmark adds the rail. */
   .frame {
     --rail-space: 88px;
-    width: min(1320px, 96.5% - var(--rail-space));
-    margin-inline-end: max(var(--rail-space), (100% - 1320px) / 2);
+    width: round(min(1320px, 96.5% - var(--rail-space)), 1px);
+    margin-inline-end: round(max(var(--rail-space), (100% - 1320px) / 2), 1px);
   }
 
   .page-tools, #saved-tools { flex-direction: column; }

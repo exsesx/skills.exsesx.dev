@@ -153,9 +153,10 @@ ui-input-group, #layout { --radius: 100px; }
 .toolbar form { flex: 1; min-width: 0; }
 .toolbar ui-field { display: block; }
 ui-input-group { display: flex; align-items: center; gap: 0.625rem; padding: 0 0.875rem 0 1.125rem; color: var(--secondary); }
-ui-input-group:focus-within { box-shadow: inset 0 0 0 2px var(--ink); }
+ui-input-group:has(input:focus) { outline: 2px solid var(--ink); outline-offset: -2px; }
 ui-input { display: contents; }
-ui-input input { flex: 1; min-width: 0; height: 46px; color: var(--ink); font-size: 1rem; outline: none; letter-spacing: -0.015em; }
+ui-input input { flex: 1; min-width: 0; height: 46px; color: var(--ink); font-size: 1rem; letter-spacing: -0.015em; }
+ui-input input:focus { outline: none; }
 ui-input input::placeholder { color: var(--secondary); opacity: 1; }
 ui-input input::-webkit-search-cancel-button { display: none; }
 #clear-filters button {

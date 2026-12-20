@@ -400,6 +400,11 @@ ui-select-item:focus-visible { outline-offset: -2px; }
     --indicator-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
   }
 
+  :where(#layout) {
+    --indicator-duration: 180ms;
+    --indicator-ease: ease-in-out;
+  }
+
   @media (pointer: coarse) {
     ui-segmented-control, #collection {
       --indicator-duration: 190ms;
@@ -438,7 +443,7 @@ ui-select-item:focus-visible { outline-offset: -2px; }
   ui-segmented-control[data-pointer]:not(:has(:focus-visible)) ui-segmented-control-indicator:not([data-tracking]):is(
     [data-activation-direction="left"], [data-activation-direction="right"]
   ) {
-    transition: translate var(--indicator-duration, 160ms) var(--indicator-ease, var(--ease-out));
+    transition: var(--indicator-property, translate) var(--indicator-duration, 160ms) var(--indicator-ease, var(--ease-out));
   }
 
   ui-select-content:not([data-modality="keyboard"]) {

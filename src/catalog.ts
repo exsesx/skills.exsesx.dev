@@ -54,6 +54,7 @@ let visible = items;
 let preferredView = document.documentElement.dataset.preferred;
 let loading = false;
 let sourceLoad: Promise<void> | undefined;
+let sourcesDirty = true;
 
 function visibleGroups() {
   return [...accordion.querySelectorAll("ui-accordion-item")].filter((group) => !group.hidden);
@@ -128,7 +129,10 @@ function updateView() {
   list.toggleAttribute("hidden", selected === "tree");
   sources.hidden = selected !== "tree" || visible.length === 0;
 
-  if (!sources.hidden) updateSources();
+  if (!sources.hidden && sourcesDirty) {
+    updateSources();
+    sourcesDirty = false;
+  }
 }
 
 function libraryUrl() {
@@ -150,9 +154,13 @@ function showCategory(name = category.value) {
   chartTotal.textContent = `${count} ${count === 1 ? "skill" : "skills"}`;
 }
 
+function ignoreInterruptedTransition(error: unknown) {
+  if (!(error instanceof DOMException && error.name === "AbortError")) throw error;
+}
+
 function changeResults(source: string, update: () => void) {
   if (source === "touch" && !reducedMotion.matches && document.startViewTransition) {
-    document.startViewTransition({ update, types: ["results"] });
+    document.startViewTransition({ update, types: ["results"] }).ready.catch(ignoreInterruptedTransition);
 
     return;
   }
@@ -236,6 +244,8 @@ function filter() {
 
     return matches;
   });
+
+  sourcesDirty = true;
 
   const count = visible.length;
   const savedCount = list.dataset.category ? saved.size : items.filter(({ id }) => saved.has(id)).length;
@@ -451,11 +461,26 @@ enableSegments(layout, (value, source) => {
       updateView();
       alignResults(first);
     });
-  } else if (isPointer(source) && !reducedMotion.matches && document.startViewTransition) {
-    document.startViewTransition(updateView);
-  } else {
-    queueMicrotask(updateView);
+
+    return;
   }
+
+  if (!isPointer(source) || reducedMotion.matches) return queueMicrotask(updateView);
+
+  // Scroll anchoring can shift the outgoing snapshot when the list starts above the viewport.
+  if ("startViewTransition" in results
+    && typeof results.startViewTransition === "function"
+    && results.getBoundingClientRect().top >= 0) {
+    results.startViewTransition(updateView).ready.catch(ignoreInterruptedTransition);
+
+    return;
+  }
+
+  // Keep the toolbar clickable even without element-scoped transitions.
+  queueMicrotask(() => {
+    updateView();
+    results.animate([{ opacity: 0.65 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
+  });
 });
 
 mobile.addEventListener("change", updateView);

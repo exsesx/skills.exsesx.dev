@@ -177,7 +177,17 @@ ui-input-group:has(#clear-filters:not([hidden])) kbd { display: none; }
 #category { flex: 0 0 196px; }
 #sort { flex: 0 0 180px; }
 #layout { padding: 2px; gap: 3px; font-size: 0.94rem; color: var(--secondary); letter-spacing: -0.015em; }
-#results { display: flow-root; background: var(--bg); }
+
+@media (forced-colors: active) {
+  #layout [data-checked] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    outline-color: CanvasText;
+  }
+}
+
+#results { display: flow-root; isolation: isolate; background: var(--bg); }
 #library-error { margin-bottom: var(--gap); }
 #skills { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 :is([data-filtering], [data-view="tree"]) #skills { display: none; }
@@ -195,7 +205,6 @@ ui-input-group:has(#clear-filters:not([hidden])) kbd { display: none; }
 
 .card-body {
   display: grid;
-  height: 100%;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-rows: min-content auto;
   align-items: center;
@@ -250,7 +259,7 @@ ui-input-group:has(#clear-filters:not([hidden])) kbd { display: none; }
 }
 
 [data-view="compact"] #skills { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-[data-view="compact"] .card { border-radius: 14px; }
+[data-view="compact"] .card { align-content: center; border-radius: 14px; }
 [data-view="compact"] .card-body { grid-template-rows: auto; padding: 16px; gap: 12px; }
 [data-view="compact"] .tile { width: 36px; height: 36px; }
 [data-view="compact"] .tile svg { width: 20px; height: 20px; }
@@ -316,10 +325,17 @@ ui-accordion-panel a { min-height: 44px; padding-left: 2.75rem; }
   }
 
   ::view-transition { pointer-events: none; }
-  ::view-transition-group(root) { animation-duration: var(--feedback-time); animation-timing-function: var(--ease-out); }
+  #results::view-transition-group(root) { animation: none; }
+  #results::view-transition-old(root), #results::view-transition-new(root) {
+    object-fit: none;
+    object-position: top left;
+  }
 
   @keyframes reveal-results { from { opacity: 0; } }
   @keyframes hide-results { to { opacity: 0; } }
+
+  #results::view-transition-old(root) { animation: hide-results 90ms ease-out both; }
+  #results::view-transition-new(root) { animation: reveal-results var(--menu-time) ease-out both; }
 
   :root:active-view-transition-type(results) {
     view-transition-name: none;
@@ -347,6 +363,26 @@ ui-accordion-panel a { min-height: 44px; padding-left: 2.75rem; }
 
   ui-accordion-trigger button:not(:focus-visible) svg {
     transition: rotate var(--menu-time) var(--ease-out);
+  }
+
+  @media (width >= 1190px) and (pointer: fine) and (not (any-pointer: coarse)) {
+    /* The labeled options have different widths. Move both edges of the pill together. */
+    #layout ui-segmented-control-indicator:not([data-tracking]) {
+      --indicator-property: clip-path;
+      width: 100%;
+      translate: 0 var(--segmented-control-indicator-top);
+      clip-path: inset(0 var(--segmented-control-indicator-right) 0 var(--segmented-control-indicator-left) round var(--radius));
+      background: color-mix(in oklch, var(--accent) 38%, var(--selected));
+      box-shadow: none;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 1px;
+        background: var(--selected);
+        clip-path: inherit;
+      }
+    }
   }
 }
 #empty { margin-block: 3rem; text-align: center; }

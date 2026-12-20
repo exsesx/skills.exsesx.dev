@@ -84,7 +84,7 @@
   }
 }
 
-@media (scripting: enabled) {
+@media (scripting: enabled) and (width < 1024px) {
   footer.frame { padding-block-end: calc(6rem + env(safe-area-inset-bottom)); }
   html[data-has-saved] { scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
 }

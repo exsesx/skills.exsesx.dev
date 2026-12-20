@@ -5,7 +5,10 @@ import { site } from "../site.config.ts";
 
 const origin = "http://127.0.0.1:4397";
 const home = new URL(site.pathname, origin).href;
-const widths = [320, 360, 375, 380, 390, 402, 410, 411, 412, 430, 460, 500, 559, 560, 760, 820, 901, 1024, 1031, 1190, 1440];
+const widths = [
+  320, 360, 375, 380, 390, 402, 410, 411, 412, 430, 460, 500, 559, 560,
+  760, 820, 901, 1023, 1024, 1031, 1069, 1070, 1085, 1190, 1440,
+];
 
 async function choose(page: Page, field: string, value: string) {
   const trigger = page.getByRole("combobox", { name: field });
@@ -21,18 +24,21 @@ async function checkLayout(page: Page) {
     await page.setViewportSize({ width, height: 840 });
 
     const metrics = await page.evaluate(() => {
-      const elements = document.querySelectorAll<HTMLElement>(".card, h2, .pill, .toolbar");
+      const elements = document.querySelectorAll<HTMLElement>("header, .card, h2, .pill, .toolbar");
       const button = document.querySelector("#surprise button")!;
       const bounds = button.getBoundingClientRect();
       const icon = button.querySelector("svg")!.getBoundingClientRect();
       const label = button.querySelector("span")!.getBoundingClientRect();
-      const nav = [...document.querySelectorAll("header .brand, header nav .pill, header ui-select-trigger button")]
+      const brand = document.querySelector("header .brand")!.getBoundingClientRect();
+      const boundsOf = (selector: string) => [...document.querySelectorAll(selector)]
         .map((element) => element.getBoundingClientRect());
-      const gaps = nav.slice(1).map((rect, i) => {
-        const previous = nav[i]!;
-
-        return Math.max(rect.left - previous.right, rect.top - previous.bottom, previous.top - rect.bottom);
-      });
+      const links = boundsOf("header nav .pill");
+      const preferences = boundsOf("header ui-select-trigger button");
+      const controls = [brand, ...links, ...preferences];
+      const gaps = links.slice(1).map((rect, i) => rect.left - links[i]!.right);
+      const overlaps = controls.some((rect, i) => controls.slice(i + 1).some((other) =>
+        rect.left < other.right && rect.right > other.left && rect.top < other.bottom && rect.bottom > other.top
+      ));
       const labels = [...document.querySelectorAll("header nav .pill > span:last-of-type")];
       const tabInsets = [...document.querySelectorAll("#collection .pill")].map((item) => {
         const pill = item.getBoundingClientRect();
@@ -44,10 +50,11 @@ async function checkLayout(page: Page) {
         .map((item) => item.getBoundingClientRect().width);
 
       return {
-        width: document.documentElement.scrollWidth,
-        target: Math.min(...nav.map((rect) => Math.min(rect.width, rect.height))),
-        navGap: Math.min(...gaps.slice(0, -2)),
-        preferenceGap: Math.min(...gaps.slice(-2)),
+        clientWidth: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        target: Math.min(...controls.map((rect) => Math.min(rect.width, rect.height))),
+        navGap: Math.min(...gaps),
+        overlaps,
         labels: labels.filter((item) => item.getBoundingClientRect().width > 1).map((item) => item.textContent.trim()),
         tabInset: Math.min(...tabInsets),
         tabDelta: Math.abs(tabs[0]! - tabs[1]!),
@@ -61,9 +68,9 @@ async function checkLayout(page: Page) {
     });
 
     assert.deepEqual(metrics.overflow, [], `Overflow at ${width}px: ${metrics.overflow.join(", ")}`);
-    assert.equal(metrics.width, width);
+    assert.equal(metrics.scrollWidth, metrics.clientWidth, `Horizontal scroll at ${width}px`);
     assert(metrics.target >= 44, `Header target too small at ${width}px`);
-    assert(metrics.navGap >= 2.9 && metrics.preferenceGap >= 0, `Header controls overlap at ${width}px`);
+    assert(!metrics.overlaps && metrics.navGap >= 2.9, `Header controls overlap at ${width}px`);
     assert.deepEqual(metrics.labels, ["Library", "Saved", "ADRs", "Agents"]);
     assert(metrics.tabInset >= 8, `Tab label too close to the edge at ${width}px`);
     assert(metrics.tabDelta < 0.1, `Selection changes width at ${width}px`);

@@ -3,7 +3,7 @@ import { site } from "./site.config.ts";
 
 export default defineConfig({
   worker: {
-    name: "keepfile",
+    name: "skills",
     compatibilityDate: "2026-12-18",
     workersDev: false,
     previewUrls: true,

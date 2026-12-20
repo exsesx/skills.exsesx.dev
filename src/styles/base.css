@@ -99,7 +99,7 @@ ui-select-item, ui-segmented-control {
   gap: 0.5rem;
 }
 
-header { justify-content: space-between; min-height: 82px; }
+header { container: site-header / inline-size; justify-content: space-between; min-height: 82px; }
 .brand {
   transform: skewX(-9deg);
   font-weight: 710;
@@ -291,7 +291,7 @@ ui-select-item:focus-visible { outline-offset: -2px; }
 .related strong { font-weight: 550; }
 .related span { color: var(--soft); }
 
-@media (width <= 1030px) {
+@container site-header (width < 59rem) {
   .brand { margin-right: 1rem; }
   header nav { gap: 3px; }
 
@@ -320,7 +320,7 @@ ui-select-item:focus-visible { outline-offset: -2px; }
     padding-block: 8px 12px;
   }
 
-  .brand { margin-inline-start: 4px; font-size: 1.4375rem; }
+  .brand { margin-inline-start: 4px; font-size: clamp(1.25rem, 6.25vw, 1.4375rem); }
   .preferences { grid-area: 1 / 2; gap: 6px; }
   .preferences #access button { min-width: 8.875rem; }
   .preferences #access button, .preferences #appearance button {

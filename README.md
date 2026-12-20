@@ -4,14 +4,16 @@ A searchable catalog of the agent skills I use. Astro builds the entire site fro
 
 ## Development
 
-Use Bun 1.4.5. The site needs no credentials, API calls or installed agent skills to build.
+Use Bun 1.5.0. The site needs no credentials, API calls or installed agent skills to build.
 
 ```sh
 bun install --frozen-lockfile
 bun run dev
 ```
 
-`bun run verify` checks types, builds the site and tests the generated output. To exercise the interface, start `bun run preview` and run `bun run test:browser` in a second terminal. The browser checks use Playwright’s Chromium and WebKit on port 4397.
+`bun run verify` checks types, builds the site and tests the generated output. Bun’s built-in type checker uses Astro’s [content mapper](https://github.com/withastro/astro/tree/main/packages/language-tools/ts-content-mapper) for `.astro` components. The `--runExternalCode` flag lets the checker run the mapper registered in `tsconfig.json`.
+
+To exercise the interface, start `bun run preview` and run `bun run test:browser` in a second terminal. The browser checks use Playwright’s Chromium and WebKit on port 4397.
 
 ## Content
 
@@ -55,17 +57,17 @@ SITE_URL=https://skills.exsesx.dev/ bun run deploy:check
 
 Each command verifies the build and runs a Cloudflare dry run. Neither publishes anything. Use the same `SITE_URL` for the build, preview, browser checks and deployment of a given target.
 
-Cloudflare Workers Static Assets serves `dist/` at the configured path. The Cloudflare CLI needs Node.js 22.18+ to load its TypeScript config. The deployed site needs no server runtime. For a subdirectory deployment, the host controls the origin’s `/robots.txt` and can point it at the mounted sitemap.
+Cloudflare Workers Static Assets serves `dist/` at the configured path. The Cloudflare CLI and Astro content mapper use Node.js during development and deployment. Use Node.js 24 LTS or newer. The deployed site needs no server runtime. For a subdirectory deployment, the host controls the origin’s `/robots.txt` and can point it at the mounted sitemap.
 
 ## Releases
 
-Cloudflare Workers Builds publishes the site from GitHub. Both build configurations use `BUN_VERSION=1.4.5`.
+Cloudflare Workers Builds publishes the `skills` Worker from GitHub. Both build configurations use `BUN_VERSION=1.5.0`.
 
 | Target | Build command | Deploy command |
 | --- | --- | --- |
 | `main` | `bun run verify` | `bun run cf deploy dist` |
 | Branch preview | `bun scripts/branch-preview.ts build` | `bun scripts/branch-preview.ts deploy` |
 
-Production sets `SITE_URL=https://skills.exsesx.dev/`. For previews, set `PREVIEW_HOST` to `<worker>.<account-subdomain>.workers.dev`. The [preview script](scripts/branch-preview.ts) derives a stable name from Cloudflare’s `WORKERS_CI_BRANCH` and uses it for both the generated links and the preview deployment. Treat preview URLs as public.
+Production sets `SITE_URL=https://skills.exsesx.dev/`. For previews, set `PREVIEW_HOST` to `skills.<account-subdomain>.workers.dev`. The [preview script](scripts/branch-preview.ts) derives a stable name from Cloudflare’s `WORKERS_CI_BRANCH` and uses it for both the generated links and the preview deployment. Treat preview URLs as public.
 
 Each Cloudflare build must pass `bun run verify` before publishing. [GitHub Actions](.github/workflows/checks.yml) independently runs verification and Chromium and WebKit tests on pushes to `main` and pull requests targeting it. Cloudflare can publish before the browser tests finish.

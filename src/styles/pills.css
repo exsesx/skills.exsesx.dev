@@ -28,7 +28,7 @@
   > :last-child { margin-inline-end: var(--edge); }
 }
 
-@media (width <= 1030px) {
+@container site-header (width < 59rem) {
   header nav .pill {
     --px: 0.35em;
 

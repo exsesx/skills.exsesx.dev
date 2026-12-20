@@ -3,16 +3,13 @@ import "@ui-sdk/web/field";
 import "@ui-sdk/web/input";
 import "@ui-sdk/web/segmented-control";
 import "@ui-sdk/web/toggle";
-import { rubberBand } from "@ui-sdk/core/gesture";
-import { enableSegments, horizontalDrag, horizontalMotion, isPointer } from "./gestures";
+import { enableSegments, isPointer } from "./gestures";
 import { base, categoryPath } from "./lib/urls";
 import { saved, setSaved, store } from "./lib/preferences";
 
 const list = document.querySelector<HTMLUListElement>("#skills")!;
 const toolbar = document.querySelector<HTMLElement>(".toolbar")!;
 const results = document.querySelector<HTMLElement>("#results")!;
-const hint = document.querySelector<HTMLElement>(".swipe-hint")!;
-const resultMotion = horizontalMotion(results);
 const sourceTemplate = document.querySelector<HTMLTemplateElement>("#source-groups");
 const sources = (sourceTemplate?.content ?? document).querySelector<HTMLElement>("#sources")!;
 const accordion = sources.querySelector("ui-accordion")!;
@@ -30,7 +27,7 @@ const compact = layout.querySelector('[value="compact"]')!;
 const surprise = document.querySelector<HTMLElementTagNameMap["ui-button"]>("#surprise")!;
 const stack = document.querySelector<HTMLImageElement>(".stack img")!;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const bars = document.querySelectorAll<HTMLElement>(".bars ui-button");
+const bars = document.querySelectorAll<HTMLElementTagNameMap["ui-button"]>(".bars ui-button");
 const chartTitle = document.querySelector(".chart-heading h2")!;
 const chartTotal = document.querySelector(".chart-heading span")!;
 const chartLabel = document.querySelector(".chart")!.getAttribute("aria-label")!;
@@ -127,21 +124,14 @@ function showCategory(name = category.value) {
   chartTotal.textContent = `${count} ${count === 1 ? "skill" : "skills"}`;
 }
 
-function revealCategory() {
-  const bar = [...bars].find((entry) => entry.dataset.category === category.value);
+function changeResults(source: string, update: () => void) {
+  if (source === "touch" && !reducedMotion.matches && document.startViewTransition) {
+    document.startViewTransition({ update, types: ["results"] });
 
-  if (!bar) return;
-
-  const strip = bar.parentElement!;
-
-  if (strip.scrollWidth <= strip.clientWidth) return;
-
-  const bounds = strip.getBoundingClientRect();
-  const button = bar.querySelector("button")!.getBoundingClientRect();
-
-  if (button.left < bounds.left || button.right > bounds.right) {
-    strip.scrollLeft += (button.left + button.right - bounds.left - bounds.right) / 2;
+    return;
   }
+
+  queueMicrotask(update);
 }
 
 async function loadLibrary() {
@@ -186,7 +176,8 @@ async function loadLibrary() {
 }
 
 function alignResults(first = results) {
-  const edge = toolbar.getBoundingClientRect().bottom;
+  // WebKit can report the previous sticky offset while a shorter list clamps the scroll position.
+  const edge = toolbar.offsetHeight + parseFloat(getComputedStyle(toolbar).top);
 
   if (results.getBoundingClientRect().top >= edge - 1) return;
 
@@ -277,70 +268,10 @@ search.addEventListener("valuechange", (event) => {
 
   queueMicrotask(filter);
 });
-category.addEventListener("valuechange", () => queueMicrotask(() => {
-  filter();
-  revealCategory();
-}));
-access.addEventListener("valuechange", () => queueMicrotask(filter));
-sort.addEventListener("valuechange", () => queueMicrotask(reorder));
-
-let returnPosition: { url: string; top: number; view: string | undefined } | undefined;
-
-enableSegments(collection, (value, source) => {
-  const from = { url: location.href, top: window.scrollY, view: document.documentElement.dataset.view };
-
-  queueMicrotask(() => {
-    filter();
-
-    if (source !== "touch") return;
-
-    if (returnPosition?.url === location.href && returnPosition.view === from.view) {
-      window.scrollTo({ top: returnPosition.top, behavior: "instant" });
-    }
-
-    returnPosition = from;
-    resultMotion.settle(value === "saved" ? 20 : -20);
-  });
-});
-
-horizontalDrag(results, (down) => {
-  const toSaved = collection.value === "library";
-  const direction = toSaved ? -1 : 1;
-  const target = toSaved ? "saved" : "library";
-  const bounds = results.getBoundingClientRect();
-  const threshold = Math.min(80, bounds.width * 0.22);
-  const origin = bounds.left - results.parentElement!.getBoundingClientRect().left;
-  let distance = 0;
-  let offset = 0;
-
-  resultMotion.grab();
-  hint.dataset.target = target;
-  hint.style.top = `${Math.max(28, Math.min(bounds.height - 28, down.clientY - bounds.top))}px`;
-  hint.hidden = false;
-
-  return {
-    move(dx) {
-      distance = (origin + dx) * direction;
-      offset = distance;
-      if (distance < 0) offset = -rubberBand(-distance, 14);
-      if (distance > threshold) offset = threshold + rubberBand(distance - threshold, 28);
-
-      resultMotion.move(offset * direction);
-      hint.style.opacity = String(Math.max(0, Math.min(1, offset / threshold)));
-      hint.toggleAttribute("data-ready", distance >= threshold);
-    },
-    end(event, velocity, canceled) {
-      hint.hidden = true;
-      const flick = distance > 20 && velocity * direction > 0.5;
-
-      if (!canceled && (distance >= threshold || flick)) {
-        collection.api.setValue(target, { reason: "item-press", event });
-      } else {
-        resultMotion.settle(offset * direction, 0, velocity);
-      }
-    },
-  };
-});
+category.addEventListener("valuechange", ({ detail }) => changeResults(detail.source, filter));
+access.addEventListener("valuechange", ({ detail }) => changeResults(detail.source, filter));
+sort.addEventListener("valuechange", ({ detail }) => changeResults(detail.source, reorder));
+enableSegments(collection, (_, source) => changeResults(source, filter));
 
 const bookmark = document.querySelector<HTMLTemplateElement>("#bookmark")!;
 const nearby = new IntersectionObserver((entries, observer) => {
@@ -390,10 +321,9 @@ for (const bar of bars) {
   });
   button.addEventListener("blur", () => showCategory());
 
-  bar.addEventListener("action", () => {
+  bar.addEventListener("action", ({ detail }) => {
     category.value = category.value === bar.dataset.category ? "all" : bar.dataset.category!;
-    filter();
-    revealCategory();
+    changeResults(detail.source, filter);
   });
 }
 
@@ -482,14 +412,12 @@ enableSegments(layout, (value, source) => {
   if (source === "touch") {
     const edge = toolbar.getBoundingClientRect().bottom;
     const first = previous !== "tree" && value !== "tree"
-      ? visible.find(({ element }) => element.getBoundingClientRect().bottom > edge)?.element
+      ? visible.find(({ element }) => element.querySelector("h2")!.getBoundingClientRect().bottom > edge)?.element
       : undefined;
-    const backward = value === "grid" || previous === "tree";
 
-    queueMicrotask(() => {
+    changeResults(source, () => {
       updateView();
       alignResults(first);
-      resultMotion.settle(backward ? -12 : 12);
     });
   } else if (isPointer(source) && !reducedMotion.matches && document.startViewTransition) {
     document.startViewTransition(updateView);
@@ -510,4 +438,3 @@ window.addEventListener("scroll", updateTopLink, { passive: true });
 updateTopLink();
 
 filter();
-revealCategory();

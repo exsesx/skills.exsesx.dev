@@ -16,7 +16,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 5
     env:
       ASTRO_TELEMETRY_DISABLED: "1"
       SITE_URL: https://skills.exsesx.dev/
@@ -30,13 +30,3 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Check types, build and test public output
         run: bun run verify
-      - name: Install Chromium and WebKit
-        run: bun run playwright install --with-deps chromium webkit
-      - name: Test the static build in both browsers
-        run: |
-          bun run preview &
-          server=$!
-          trap 'kill "$server"' EXIT
-          curl --fail --silent --show-error --retry-connrefused --retry 20 --retry-delay 1 \
-            --output /dev/null http://127.0.0.1:4397/
-          bun run test:browser

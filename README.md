@@ -13,7 +13,7 @@ bun run dev
 
 `bun run verify` checks types, builds the site and tests the generated output. Bun’s built-in type checker uses Astro’s [content mapper](https://github.com/withastro/astro/tree/main/packages/language-tools/ts-content-mapper) for `.astro` components. The `--runExternalCode` flag lets the checker run the mapper registered in `tsconfig.json`.
 
-To exercise the interface, start `bun run preview` and run `bun run test:browser` in a second terminal. The browser checks use Playwright’s Chromium and WebKit on port 4397.
+For optional local browser checks, start `bun run preview` and run `bun run test:browser` in a second terminal. These checks use Playwright’s Chromium and WebKit on port 4397.
 
 ## Link previews
 
@@ -27,7 +27,7 @@ Each record has a unique lowercase ID, category, original one-sentence summary a
 
 Select a card to save it or remove it from Saved. The info link opens its summary. The index and summaries work without JavaScript. UI SDK web components handle search, filters, bookmarks and view selection. Bookmarks, appearance, layout and command runner preferences stay in this browser.
 
-On touch screens, swipe left across the results to see Saved and right to return to the Library. You can also drag the selection across the collection, layout and install scope controls. Taps and arrow keys still work.
+Tap or drag across Library and Saved to switch collections. The layout and install scope controls work the same way. Use the arrow keys to switch with a keyboard.
 
 Press `/` to focus search. Press Escape or select × in the search field to clear the query, category and access filter. The current collection, sort and layout stay in place. Escape dismisses an open menu or dialog first.
 
@@ -80,4 +80,4 @@ Production sets `SITE_URL=https://skills.exsesx.dev/`. The Cloudflare custom dom
 
 The [preview script](scripts/branch-preview.ts) uses Cloudflare’s `WORKERS_CI_BRANCH` for the deployment name and all generated URLs. A branch named `filters` gets `https://filters.skills.exsesx.dev/`. Names that need shortening or normalization get a short hash suffix. Anyone with the link can open a preview. Both the HTTP headers and HTML request `noindex`.
 
-Each Cloudflare build must pass `bun run verify` before publishing. [GitHub Actions](.github/workflows/checks.yml) independently runs verification and Chromium and WebKit tests on pushes to `main` and pull requests targeting it. Cloudflare can publish before the browser tests finish.
+Each Cloudflare build must pass `bun run verify` before publishing. [GitHub Actions](.github/workflows/checks.yml) runs the same command on pushes to `main` and pull requests targeting it.

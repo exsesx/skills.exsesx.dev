@@ -45,7 +45,8 @@
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   scrollbar-gutter: stable;
-  scroll-padding-top: calc(5rem + env(safe-area-inset-top));
+  --toolbar-inset: calc(5rem + env(safe-area-inset-top));
+  scroll-padding-top: var(--toolbar-inset);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -140,10 +141,20 @@ ui-segmented-control:not(:defined) [data-checked] {
 header [aria-current="page"] { color: var(--accent); }
 
 @media (any-pointer: coarse) {
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 2;
+    background: var(--bg);
+    pointer-events: none;
+  }
+
   :is(button.pill, ui-dialog-close button, ui-segmented-control-item, ui-select-item) { -webkit-tap-highlight-color: transparent; }
   ui-segmented-control-item:active, ui-select-item:active { color: var(--ink); }
-  ui-segmented-control-item:active { background: color-mix(in oklch, var(--accent) 10%, transparent); }
-  ui-segmented-control:has([data-tracking]) ui-segmented-control-item:active { background: transparent; }
+  ui-segmented-control:has([data-preview]) ui-segmented-control-item { color: inherit; }
+  ui-segmented-control:has([data-preview]) ui-segmented-control-item[data-preview] { color: var(--accent); }
   ui-select-item:active, ui-dialog-close button:active, ui-select-trigger button:active { background: var(--hover); }
   ui-select-content { overscroll-behavior: contain; }
 }
@@ -311,7 +322,7 @@ ui-select-item:focus-visible { outline-offset: -2px; }
 }
 
 @media (width <= 760px) {
-  :root { --radius: 16px; --gap: 10px; scroll-padding-top: calc(7.5rem + env(safe-area-inset-top)); }
+  :root { --radius: 16px; --gap: 10px; --toolbar-inset: calc(7.75rem + env(safe-area-inset-top)); }
   .frame { width: calc(100% - 24px); }
   header { min-height: 66px; gap: 0; }
   .brand { font-size: 1.25rem; margin-right: auto; }
@@ -325,8 +336,8 @@ ui-select-item:focus-visible { outline-offset: -2px; }
     display: grid;
     grid-template-columns: 1fr auto;
     reading-flow: grid-rows;
-    row-gap: 6px;
-    padding-block: 8px 12px;
+    row-gap: 4px;
+    padding-block: 8px 10px;
   }
 
   .brand { margin-inline-start: 4px; font-size: clamp(1.25rem, 6.25vw, 1.4375rem); }
@@ -382,7 +393,10 @@ ui-select-item:focus-visible { outline-offset: -2px; }
   }
 
   @media (pointer: coarse) {
-    #collection { --indicator-ease: var(--ease-out); }
+    ui-segmented-control, #collection {
+      --indicator-duration: 190ms;
+      --indicator-ease: cubic-bezier(0.25, 0.85, 0.25, 1);
+    }
   }
 
   .collection[data-count-pointer] {

@@ -2,10 +2,6 @@ import { bindDrag } from "@ui-sdk/core";
 import { createVelocityTracker, projectDistance, rubberBand, solveSpring } from "@ui-sdk/core/gesture";
 
 type Segments = HTMLElementTagNameMap["ui-segmented-control"];
-type Drag = {
-  move: (distance: number) => void;
-  end: (event: PointerEvent, velocity: number, canceled: boolean) => void;
-};
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -17,44 +13,11 @@ export function isPointer(source: string) {
   return source === "mouse" || source === "touch" || source === "pen";
 }
 
-export function horizontalDrag(surface: HTMLElement, start: (down: PointerEvent) => Drag) {
-  surface.addEventListener("pointerdown", (down) => {
-    if (down.pointerType !== "touch" || !down.isPrimary) return;
-    if (Math.min(down.clientX, innerWidth - down.clientX) < 24) return;
-
-    let drag: Drag | undefined;
-    const tracker = createVelocityTracker();
-    tracker.add(down.timeStamp, down.clientX);
-
-    bindDrag(surface, down, {
-      threshold: 9,
-      cancelOnEscape: true,
-      onStart(event) {
-        const dx = Math.abs(event.clientX - down.clientX);
-        const dy = Math.abs(event.clientY - down.clientY);
-
-        if (dx <= dy * 1.5) return false;
-
-        drag = start(down);
-
-        return true;
-      },
-      onMove({ x, event }) {
-        tracker.add(event.timeStamp, x);
-        drag?.move(x - down.clientX);
-      },
-      onEnd(event, canceled) {
-        drag?.end(event, canceled ? 0 : tracker.velocity(event.timeStamp), canceled);
-      },
-    });
-  });
-}
-
-export function horizontalMotion(element: HTMLElement, top = "0px") {
+function indicatorMotion(element: HTMLElement) {
   let frame = 0;
 
   function move(x: number) {
-    element.style.translate = `${x}px ${top}`;
+    element.style.translate = `${x}px var(--segmented-control-indicator-top)`;
   }
 
   function reset() {
@@ -68,7 +31,7 @@ export function horizontalMotion(element: HTMLElement, top = "0px") {
     element.setAttribute("data-tracking", "");
   }
 
-  function settle(from: number, to = 0, velocity = 0) {
+  function settle(from: number, to: number, velocity: number) {
     if (reducedMotion.matches) return reset();
 
     grab();
@@ -96,19 +59,27 @@ export function horizontalMotion(element: HTMLElement, top = "0px") {
 
 export function enableSegments(control: Segments, onChange: (value: string, source: string) => void) {
   const indicator = control.querySelector("ui-segmented-control-indicator")!;
-  const motion = horizontalMotion(indicator, "var(--segmented-control-indicator-top)");
+  const motion = indicatorMotion(indicator);
+  let dragging = false;
 
   control.addEventListener("valuechange", ({ detail }) => {
-    const { event } = detail;
-    const source = event instanceof PointerEvent && event.pointerType === "touch" ? "touch" : detail.source;
+    const source = dragging ? "touch" : detail.source;
 
     control.toggleAttribute("data-pointer", isPointer(source));
-    if (event?.type !== "pointerup") motion.reset();
+    if (!dragging) motion.reset();
 
     onChange(String(detail.value), source);
   });
 
-  horizontalDrag(control, (down) => {
+  // Safari can turn an ongoing horizontal drag into page scroll when the thumb drifts vertically.
+  control.addEventListener("touchmove", (event) => {
+    if (dragging && event.touches.length === 1 && event.cancelable) event.preventDefault();
+  }, { passive: false });
+
+  control.addEventListener("pointerdown", (down) => {
+    if (down.pointerType !== "touch" || !down.isPrimary) return;
+    if (Math.min(down.clientX, innerWidth - down.clientX) < 24) return;
+
     const left = control.getBoundingClientRect().left;
     const stops = [...control.querySelectorAll("ui-segmented-control-item")]
       .filter((item) => item.offsetWidth && !item.hasAttribute("data-disabled"))
@@ -117,32 +88,64 @@ export function enableSegments(control: Segments, onChange: (value: string, sour
     const first = stops[0]!.x;
     const last = stops.at(-1)!.x;
     const maxThrow = current.item.offsetWidth / 4;
-    const touched = stops.find(({ item }) => item.contains(down.target as Node));
-    const origin = touched && touched !== current ? touched.x : indicator.getBoundingClientRect().left - left;
-    let x = origin;
+    const tracker = createVelocityTracker();
+    const nearest = (x: number) => stops.reduce((a, b) => Math.abs(a.x - x) <= Math.abs(b.x - x) ? a : b);
+    let origin = 0;
+    let x = 0;
+    let preview = current;
 
-    motion.grab();
+    tracker.add(down.timeStamp, down.clientX);
+    bindDrag(control, down, {
+      threshold: 7,
+      cancelOnEscape: true,
+      onStart(event) {
+        const dx = Math.abs(event.clientX - down.clientX);
+        const dy = Math.abs(event.clientY - down.clientY);
 
-    return {
-      move(distance) {
-        x = origin + distance;
-        if (x < first) x = first - rubberBand(first - x, 8);
-        if (x > last) x = last + rubberBand(x - last, 8);
+        if (dx <= dy * 1.4) return false;
+
+        origin = current.item.contains(down.target as Node)
+          ? indicator.getBoundingClientRect().left - left
+          : down.clientX - left - current.item.offsetWidth / 2;
+        dragging = true;
+        preview.item.setAttribute("data-preview", "");
+        motion.grab();
+
+        return true;
+      },
+      onMove({ x: clientX, event }) {
+        tracker.add(event.timeStamp, clientX);
+        x = origin + clientX - down.clientX;
+
+        if (x < first) x = first - rubberBand(first - x, 6);
+        if (x > last) x = last + rubberBand(x - last, 6);
+
+        const next = nearest(x);
+
+        if (preview !== next) {
+          preview.item.removeAttribute("data-preview");
+          next.item.setAttribute("data-preview", "");
+          preview = next;
+        }
 
         motion.move(x);
       },
-      end(event, velocity, canceled) {
+      onEnd(event, canceled) {
+        if (!dragging) return;
+
+        const velocity = canceled ? 0 : tracker.velocity(event.timeStamp);
         const projected = x + limit(projectDistance(velocity, 0.985), maxThrow);
-        const distance = (stop: typeof current) => Math.abs(stop.x - projected);
-        const target = canceled ? current : stops.reduce((a, b) => distance(a) <= distance(b) ? a : b);
+        const target = canceled ? current : nearest(projected);
 
         if (target !== current) {
           control.api.setValue(target.item.value!, { reason: "item-press", event });
           if (control.contains(document.activeElement)) target.item.focus({ preventScroll: true });
         }
 
+        dragging = false;
+        preview.item.removeAttribute("data-preview");
         motion.settle(x, target.x, velocity);
       },
-    };
+    });
   });
 }

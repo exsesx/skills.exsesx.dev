@@ -35,7 +35,7 @@ const label = "Skills by category";
     <div class="bars interactive">
       {groups.map(([category, items]) => (
         <ui-button data-category={category}>
-          <button type="button" aria-pressed={selected === category} aria-label={`Filter by ${category}, ${items.length} skills`} style={`--height:${100 * items.length / maximum}%`}>
+          <button type="button" aria-pressed={selected === category} aria-label={`Filter by ${category}, ${items.length} skills`} style={`--share:${100 * items.length / maximum}%`}>
             <span class="plot">
               <span class="strokes"></span>
               <span class="number">{items.length}</span>

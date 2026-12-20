@@ -85,31 +85,25 @@ const paths = category ? [] : categories.map((name) => [name, categoryPath(name)
   </script>
   <p id="count" aria-live="polite" aria-atomic="true" class="sr-only">{results.length} skills</p>
 
-  <div class="result-window">
-    <div class="swipe-hint" aria-hidden="true" hidden>
-      <span data-target="library"><Icon name="library" size={22} />Library</span>
-      <span data-target="saved"><Icon name="saved" size={22} />Saved</span>
-    </div>
-    <div id="results">
-      <ul id="skills" aria-label="Skills" data-category={category} data-title={title}>
-        {results.map((skill) => <SkillCard skill={skill} />)}
-      </ul>
-      <section id="empty" hidden>
-        <div data-empty="search">
-          <h2>No matching skills</h2>
-          <p>Try a different search or clear your filters.</p>
-          <ui-button><button type="button" class="button pill"><span>Clear filters</span></button></ui-button>
-        </div>
-        <div data-empty="saved">
-          <h2>No saved skills</h2>
-          <p>Select a card in the library to save it here.</p>
-          <ui-button><button type="button" class="button pill"><span>Browse library</span></button></ui-button>
-        </div>
-      </section>
-      <template id="source-groups">
-        <Sources skills={results} />
-      </template>
-    </div>
+  <div id="results">
+    <ul id="skills" aria-label="Skills" data-category={category} data-title={title}>
+      {results.map((skill) => <SkillCard skill={skill} />)}
+    </ul>
+    <section id="empty" hidden>
+      <div data-empty="search">
+        <h2>No matching skills</h2>
+        <p>Try a different search or clear your filters.</p>
+        <ui-button><button type="button" class="button pill"><span>Clear filters</span></button></ui-button>
+      </div>
+      <div data-empty="saved">
+        <h2>No saved skills</h2>
+        <p>Select a card in the library to save it here.</p>
+        <ui-button><button type="button" class="button pill"><span>Browse library</span></button></ui-button>
+      </div>
+    </section>
+    <template id="source-groups">
+      <Sources skills={results} />
+    </template>
   </div>
   <script is:inline>
     if (document.documentElement.hasAttribute("data-filtering")) {

@@ -50,8 +50,7 @@ async function checkLayout(page: Page) {
         .map((item) => item.getBoundingClientRect().width);
 
       return {
-        clientWidth: document.documentElement.clientWidth,
-        scrollWidth: document.documentElement.scrollWidth,
+        horizontalOverflow: [document.documentElement, document.body].some((el) => el.scrollWidth > el.clientWidth),
         target: Math.min(...controls.map((rect) => Math.min(rect.width, rect.height))),
         navGap: Math.min(...gaps),
         overlaps,
@@ -68,7 +67,7 @@ async function checkLayout(page: Page) {
     });
 
     assert.deepEqual(metrics.overflow, [], `Overflow at ${width}px: ${metrics.overflow.join(", ")}`);
-    assert.equal(metrics.scrollWidth, metrics.clientWidth, `Horizontal scroll at ${width}px`);
+    assert(!metrics.horizontalOverflow, `Horizontal scroll at ${width}px`);
     assert(metrics.target >= 44, `Header target too small at ${width}px`);
     assert(!metrics.overlaps && metrics.navGap >= 2.9, `Header controls overlap at ${width}px`);
     assert.deepEqual(metrics.labels, ["Library", "Saved", "ADRs", "Agents"]);

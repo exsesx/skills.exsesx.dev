@@ -7,13 +7,13 @@ import "../styles/saved-tools.css";
     <ui-tooltip type="label" delay="320">
       <ui-tooltip-trigger>
         <ui-button id="install-saved" data-install>
-          <button type="button" class="button primary pill" aria-haspopup="dialog" aria-label="Install saved skills" aria-describedby="selection-count">
+          <button type="button" class="button primary pill" aria-haspopup="dialog" aria-labelledby="install-saved-label selection-count">
             <Icon name="download" size={22} />
             <span id="selection-count"></span>
           </button>
         </ui-button>
       </ui-tooltip-trigger>
-      <ui-tooltip-content side-offset="12" hidden>Install saved skills</ui-tooltip-content>
+      <ui-tooltip-content id="install-saved-label" side-offset="12" hidden>Install saved skills</ui-tooltip-content>
     </ui-tooltip>
     <ui-tooltip type="label" delay="320">
       <ui-tooltip-trigger>

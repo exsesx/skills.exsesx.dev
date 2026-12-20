@@ -101,7 +101,7 @@
 .chart-heading, .source-heading { display: flex; align-items: center; justify-content: space-between; }
 .chart h2, .card h2 { font-size: 1.285rem; letter-spacing: -0.03em; font-weight: 550; line-height: 1.25; }
 .chart-heading span { font: 0.875rem var(--mono); color: var(--secondary); }
-.bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; flex: 1; margin-top: 8px; }
+.bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(44px, 1fr); justify-content: center; flex: 1; margin-top: 8px; }
 .bars ui-button { display: contents; }
 .bars button {
   --bar: light-dark(#493bd7, #aba2ff);
@@ -127,7 +127,9 @@
 
 .number { position: absolute; inset: auto 0 calc(var(--share) + 4px); font: 0.875rem var(--mono); color: var(--ink); }
 .bars button:focus-visible, .bars button[aria-pressed="true"] { background: var(--selected); color: var(--accent); }
-.chart ul { list-style: none; columns: 2; padding: 0; }
+.chart ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); padding: 0; }
+.chart a { display: flex; align-items: center; min-height: 44px; color: var(--accent); text-wrap: balance; }
+.chart a[aria-current] { color: var(--ink); text-decoration: underline; }
 
 .toolbar {
   display: flex;
@@ -157,6 +159,7 @@ ui-input-group:has(input:focus) { outline: 2px solid var(--ink); outline-offset:
 ui-input { display: contents; }
 ui-input input { flex: 1; min-width: 0; height: 46px; color: var(--ink); font-size: 1rem; letter-spacing: -0.015em; }
 ui-input input:focus { outline: none; }
+ui-input input:placeholder-shown { text-overflow: ellipsis; }
 ui-input input::placeholder { color: var(--secondary); opacity: 1; }
 ui-input input::-webkit-search-cancel-button { display: none; }
 #clear-filters button {
@@ -175,6 +178,7 @@ ui-input-group:has(#clear-filters:not([hidden])) kbd { display: none; }
 #sort { flex: 0 0 180px; }
 #layout { padding: 2px; gap: 3px; font-size: 0.94rem; color: var(--secondary); letter-spacing: -0.015em; }
 #results { display: flow-root; background: var(--bg); }
+#library-error { margin-bottom: var(--gap); }
 #skills { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 :is([data-filtering], [data-view="tree"]) #skills { display: none; }
 .card {
@@ -285,13 +289,14 @@ ui-accordion-trigger button, ui-accordion-panel a {
 }
 
 ui-accordion-trigger button[aria-expanded="false"] svg { rotate: -90deg; }
+ui-accordion-trigger button:disabled svg { display: none; }
 ui-accordion-trigger button span, ui-accordion-panel a span { color: var(--secondary); margin-left: auto; font-size: 0.875rem; font-weight: 400; }
 ui-accordion-panel a { min-height: 44px; padding-left: 2.75rem; }
 @media (any-pointer: coarse) {
   .summary-link, #to-top, ui-accordion-panel a, .bookmark button, .bars button,
   ui-accordion-trigger button, #expand button, #clear-filters button { -webkit-tap-highlight-color: transparent; }
   .summary-link:active, #to-top:active, #clear-filters button:active svg { color: var(--ink); background: var(--surface); }
-  .bars button:active, ui-accordion-trigger button:active { background: var(--hover); }
+  .bars button:active, ui-accordion-trigger button:enabled:active { background: var(--hover); }
   #expand button:active { color: var(--ink); }
   ui-accordion-panel a:active { color: var(--accent); }
   .bookmark button:active { transition-delay: 90ms; }
@@ -300,7 +305,7 @@ ui-accordion-panel a { min-height: 44px; padding-left: 2.75rem; }
 @media (hover: hover) and (pointer: fine) {
   #clear-filters button:hover svg { color: var(--bg); background: var(--ink); }
   .bars button:not([aria-pressed="true"]):hover, .toolbar ui-select-trigger button:hover,
-  .card:has(.bookmark button:hover), ui-accordion-trigger button:hover { background: var(--hover); }
+  .card:has(.bookmark button:hover), ui-accordion-trigger button:enabled:hover { background: var(--hover); }
   .summary-link:hover, #to-top:hover { color: var(--ink); background: var(--surface); }
   ui-accordion-panel a:hover { color: var(--accent); }
 }
@@ -364,9 +369,13 @@ ui-accordion-panel a { min-height: 44px; padding-left: 2.75rem; }
   .overview { grid-template-columns: minmax(0, 1fr); }
   .chart { min-height: 174px; }
   .banner { min-height: 190px; }
-  #category { flex-basis: 175px; }
-  #sort { flex-basis: 142px; }
-  #category button > svg:first-child, #sort button > svg:first-child, kbd { display: none; }
+  .toolbar ui-select-trigger button { font-size: 0.875rem; }
+  #category { flex-basis: 10rem; }
+  #sort { flex-basis: 5rem; }
+  #sort ui-select-value, kbd { display: none; }
+  #sort button::before { content: "A–Z"; }
+  #sort:has([value="desc"][data-selected]) button::before { content: "Z–A"; }
+  #sort:has([value="category"][data-selected]) button::before { content: "Group"; }
 }
 
 @media (width <= 760px) {
@@ -382,13 +391,9 @@ ui-accordion-panel a { min-height: 44px; padding-left: 2.75rem; }
   .strokes { background-image: repeating-linear-gradient(to right, var(--bar) 0 2px, transparent 2px 3px); }
   #category:has(ui-select-item:first-child[data-selected]) ui-select-value { display: none; }
   #category:has(ui-select-item:first-child[data-selected]) button::before { content: "Category"; }
-  #sort ui-select-value { display: none; }
-  #sort button::before { content: "A–Z"; }
-  #sort:has([value="desc"][data-selected]) button::before { content: "Z–A"; }
-  #sort:has([value="category"][data-selected]) button::before { content: "Group"; }
   .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 5rem) auto; gap: 8px; padding-bottom: 12px; }
   .toolbar form { grid-column: 1 / -1; }
-  .toolbar ui-select-trigger button { min-height: 44px; font-size: 0.875rem; }
+  .toolbar ui-select-trigger button { min-height: 44px; }
   #layout { min-height: 44px; padding-block: 0; }
   #layout [value="compact"] { display: none; }
   #skills { grid-template-columns: minmax(0, 1fr); }
@@ -441,6 +446,8 @@ ui-accordion-panel a { min-height: 44px; padding-left: 2.75rem; }
   .banner p { font-size: 0.875rem; }
   .stack { width: 46%; }
   .toolbar { gap: 5px; grid-template-columns: minmax(0, 1fr) 4rem auto; }
+  #sort button.pill { gap: 0.125rem; padding-inline: 0.5em; }
+  #sort button.pill > svg:last-child { inline-size: 1em; }
   #category:has(ui-select-item:first-child[data-selected]) button::before { content: "All"; }
 }
 

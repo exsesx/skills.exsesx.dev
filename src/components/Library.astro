@@ -86,6 +86,7 @@ const paths = category ? [] : categories.map((name) => [name, categoryPath(name)
   <p id="count" aria-live="polite" aria-atomic="true" class="sr-only">{results.length} skills</p>
 
   <div id="results">
+    <p id="library-error" role="alert" hidden>Couldn’t load skills. Select a category to retry.</p>
     <ul id="skills" aria-label="Skills" data-category={category} data-title={title}>
       {results.map((skill) => <SkillCard skill={skill} />)}
     </ul>

@@ -10,10 +10,11 @@ import { saved, setSaved, store } from "./lib/preferences";
 const list = document.querySelector<HTMLUListElement>("#skills")!;
 const toolbar = document.querySelector<HTMLElement>(".toolbar")!;
 const results = document.querySelector<HTMLElement>("#results")!;
+const libraryError = document.querySelector<HTMLElement>("#library-error")!;
 const sourceTemplate = document.querySelector<HTMLTemplateElement>("#source-groups");
 const sources = (sourceTemplate?.content ?? document).querySelector<HTMLElement>("#sources")!;
 const accordion = sources.querySelector("ui-accordion")!;
-const expand = sources.querySelector("#expand button")!;
+const expand = sources.querySelector<HTMLButtonElement>("#expand button")!;
 const empty = document.querySelector<HTMLElement>("#empty")!;
 const search = document.querySelector("ui-input")!;
 const input = search.querySelector("input")!;
@@ -52,6 +53,7 @@ let items = readItems();
 let visible = items;
 let preferredView = document.documentElement.dataset.preferred;
 let loading = false;
+let sourceLoad: Promise<void> | undefined;
 
 function visibleGroups() {
   return [...accordion.querySelectorAll("ui-accordion-item")].filter((group) => !group.hidden);
@@ -62,22 +64,46 @@ function updateExpand() {
   expand.textContent = expanded ? "Collapse all" : "Expand all";
 }
 
+async function enableSources() {
+  sources.inert = true;
+  const indicator = setTimeout(() => { expand.textContent = "Loading…"; }, 150);
+
+  try {
+    await import("@ui-sdk/web/accordion");
+  } catch {
+    expand.hidden = true;
+    updateSources();
+
+    return;
+  } finally {
+    clearTimeout(indicator);
+    sources.inert = false;
+  }
+
+  updateExpand();
+}
+
 function updateSources() {
   if (!sources.isConnected) sourceTemplate?.replaceWith(sources);
 
-  if (!accordion.matches(":defined")) {
-    void import("@ui-sdk/web/accordion").then(updateExpand);
-  }
+  sourceLoad ??= enableSources();
 
   const positions = new Map(visible.map(({ id }, index) => [id, index]));
 
   for (const group of accordion.querySelectorAll("ui-accordion-item")) {
+    const trigger = group.querySelector("button")!;
     const panel = group.querySelector("ui-accordion-panel")!;
     const links = [...panel.querySelectorAll("a")];
     const shown = links.filter((link) => positions.has(link.dataset.ref!));
 
     group.hidden = !shown.length;
-    group.querySelector("button span")!.textContent = String(shown.length);
+    trigger.querySelector("span")!.textContent = String(shown.length);
+
+    if (expand.hidden) {
+      trigger.disabled = true;
+      trigger.ariaExpanded = "true";
+      panel.hidden = false;
+    }
 
     for (const link of links) link.hidden = !positions.has(link.dataset.ref!);
 
@@ -162,7 +188,10 @@ async function loadLibrary() {
 
     for (const { element } of items) nearby.observe(element);
   } catch {
-    location.replace(libraryUrl());
+    category.value = list.dataset.category!;
+    filter();
+    libraryError.hidden = false;
+    libraryError.scrollIntoView({ block: "nearest" });
 
     return;
   } finally {
@@ -185,6 +214,7 @@ function alignResults(first = results) {
 }
 
 function filter() {
+  libraryError.hidden = true;
   reset.hidden = !search.value && category.value === "all" && access.value === "all";
 
   if (list.dataset.category && list.dataset.category !== category.value) {
@@ -390,12 +420,14 @@ document.addEventListener("keydown", (event) => {
 
   if (event.key === "Escape" && !event.repeat && !event.shiftKey) {
     const searching = document.activeElement === input;
+    const clearing = reset.contains(document.activeElement) || empty.contains(document.activeElement);
 
     if (!searching && (reset.hidden || document.querySelector("ui-tooltip-content[data-open]"))) return;
 
     event.preventDefault();
     if (!reset.hidden) clearFilters();
     if (searching) input.blur();
+    if (clearing) input.focus();
   }
 
   if (event.key === "/" && document.activeElement !== input) {

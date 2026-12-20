@@ -4,9 +4,7 @@ import { siteRoot } from "../../lib/urls";
 import { skillPaths } from "../../lib/catalog";
 import type { Skill } from "../../lib/schema";
 
-export async function getStaticPaths() {
-  return [{ params: { slug: "catalog" } }, ...await skillPaths()];
-}
+export const getStaticPaths = skillPaths;
 
 const font = "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2";
 
@@ -16,7 +14,7 @@ if (!GlobalFonts.registerFromPath(font, "Keepfile")) {
 
 const stack = await loadImage("public/stack.svg");
 
-export const GET: APIRoute<{ skill?: Skill }> = ({ props: { skill }, url }) => {
+export const GET: APIRoute<{ skill: Skill }> = ({ props: { skill }, url }) => {
   const canvas = createCanvas(1200, 630);
   const ctx = canvas.getContext("2d");
   const field = ctx.createRadialGradient(925, 720, 10, 925, 720, 830);
@@ -35,18 +33,18 @@ export const GET: APIRoute<{ skill?: Skill }> = ({ props: { skill }, url }) => {
   ctx.fillText("Keepfile", 84, 109);
   ctx.restore();
 
-  const heading = skill?.id ?? "Skills I keep";
+  const heading = skill.id;
   let size = 97;
 
   do {
     ctx.font = `560 ${size}px Keepfile`;
     size -= 2;
-  } while (ctx.measureText(heading).width > 625);
+  } while (ctx.measureText(heading).width > 555);
 
   ctx.fillText(heading, 66, 316);
   ctx.fillStyle = "#e7e6ff";
   ctx.font = "420 32px Keepfile";
-  ctx.fillText(skill ? `${skill.category}   /   ${skill.access}` : "Oleh Vanin’s agent skills", 70, 382);
+  ctx.fillText(`${skill.category}   /   ${skill.access}`, 70, 382);
   ctx.font = "460 26px Keepfile";
   const root = siteRoot(url);
   ctx.fillText(root.host + root.pathname.slice(0, -1), 70, 560, 600);

@@ -7,13 +7,13 @@ if (!branch || !host) {
 }
 
 // Use the same DNS label for the static site's absolute links and Cloudflare's preview.
-const label = branch.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 22).replace(/^-|-$/g, "");
+const label = branch.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40).replace(/^-|-$/g, "");
 const suffix = Bun.hash.wyhash(branch).toString(16).slice(0, 8);
-const name = `${label || "branch"}-${suffix}`;
+const name = branch === label ? label : `${label || "branch"}-${suffix}`;
 
 switch (Bun.argv[2]) {
   case "build":
-    await $`SITE_URL=https://${name}-${host}/ bun run verify`;
+    await $`SITE_URL=https://${name}.${host}/ bun run verify`;
     break;
 
   case "deploy":

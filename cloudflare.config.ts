@@ -6,7 +6,7 @@ export default defineConfig({
     name: "skills",
     compatibilityDate: "2026-12-18",
     workersDev: false,
-    previewUrls: true,
+    previewUrls: false,
     assets: {
       basePath: site.pathname.replace(/\/$/, "") || "/",
       notFoundHandling: "404-page",

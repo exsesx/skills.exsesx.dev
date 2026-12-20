@@ -11,6 +11,7 @@
     "check": "bun --bun astro sync && bun check --no-script --runExternalCode",
     "verify": "bun run check && bun run build && bun test",
     "test:browser": "bun scripts/browser.ts",
+    "render:share": "bun scripts/render-share.ts",
     "deploy:check": "bun run verify && bun run cf deploy dist --dry-run"
   },
   "dependencies": {

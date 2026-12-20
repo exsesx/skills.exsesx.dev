@@ -33,19 +33,22 @@
       <use xlink:href="#edge" fill="url(#shine)" stroke="#cac9ff" stroke-width=".7"/>
     </g>
     <path id="glyph" transform="skewX(-9)" d="M-39-45H-16V-8L15-45H43L7-4L42 45H14L-9 12L-16 20V45H-39Z"/>
+    <g id="cover">
+      <use xlink:href="#edge" fill="url(#rim)" stroke="#d9d2ff" stroke-width="1"/>
+      <use xlink:href="#edge" fill="url(#shine)"/>
+      <use xlink:href="#plate" fill="url(#cap)" stroke="#f9f7ff" stroke-width="1.6"/>
+      <use xlink:href="#plate" fill="url(#shine)"/>
+      <use xlink:href="#plate" transform="translate(4 2) scale(.978)" stroke="#fff" stroke-opacity=".46"/>
+      <g transform="matrix(.96 .55 -.96 .55 183 104)">
+        <use xlink:href="#glyph" y="2" x="2" fill="#eee9ff" opacity=".45"/>
+        <use xlink:href="#glyph" fill="url(#logo)"/>
+      </g>
+    </g>
   </defs>
   <g transform="rotate(-8 180 145)">
     <use xlink:href="#plate" transform="translate(0 95)" fill="#08051d" opacity=".65" filter="url(#soft)"/>
     <use xlink:href="#layer" y="72"/>
     <use xlink:href="#layer" y="36"/>
-    <use xlink:href="#edge" fill="url(#rim)" stroke="#d9d2ff" stroke-width="1"/>
-    <use xlink:href="#edge" fill="url(#shine)"/>
-    <use xlink:href="#plate" fill="url(#cap)" stroke="#f9f7ff" stroke-width="1.6"/>
-    <use xlink:href="#plate" fill="url(#shine)"/>
-    <use xlink:href="#plate" transform="translate(4 2) scale(.978)" stroke="#fff" stroke-opacity=".46"/>
-    <g transform="matrix(.96 .55 -.96 .55 183 104)">
-      <use xlink:href="#glyph" y="2" x="2" fill="#eee9ff" opacity=".45"/>
-      <use xlink:href="#glyph" fill="url(#logo)"/>
-    </g>
+    <use xlink:href="#cover"/>
   </g>
 </svg>

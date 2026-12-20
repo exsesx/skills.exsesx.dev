@@ -1,5 +1,5 @@
 import { defineConfig } from "astro/config";
-import { site } from "./site.config.ts";
+import { isPreview, site } from "./site.config.ts";
 
 export default defineConfig({
   site: site.origin,
@@ -16,7 +16,7 @@ export default defineConfig({
 
 ${site.pathname}*
   X-Content-Type-Options: nosniff
-  Referrer-Policy: no-referrer
+  Referrer-Policy: no-referrer${isPreview ? "\n  X-Robots-Tag: noindex" : ""}
 `);
       },
     },

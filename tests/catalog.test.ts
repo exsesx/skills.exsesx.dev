@@ -32,7 +32,7 @@ test("the build contains only the approved metadata, pages and assets", async ()
   const files = readdirSync("dist", { recursive: true, withFileTypes: true });
   const expected = new Set([
     "404.html", "_headers", "index.html", "llms-full.txt", "llms.txt", "mark.svg",
-    "og/catalog.jpg", "robots.txt", "sitemap.xml", "skills.json", "stack.svg", "grain.svg",
+    "og/catalog.jpg", "og/keepfile.mp4", "robots.txt", "sitemap.xml", "skills.json", "stack.svg", "grain.svg",
     "apple-touch-icon.png", "decisions/index.html", "decisions.json", "decisions/rss.xml",
     ...categoryPaths.map((path) => `${path}index.html`),
   ]);
@@ -51,7 +51,7 @@ test("the build contains only the approved metadata, pages and assets", async ()
 
     expect(expected.delete(path), path).toBe(true);
 
-    if (path.endsWith(".jpg") || path.endsWith(".png")) continue;
+    if (path.endsWith(".jpg") || path.endsWith(".png") || path === "og/keepfile.mp4") continue;
 
     const content = (await read(path)).replaceAll(/https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/blob\/[\w.-]+\/\.agents\//g, "");
     expect(/(?:~\/|\/Users\/|\/home\/|\.agents\/|\.codex\/|sources\.json|["'](?:origin|frecency|score|command|path|source)["']\s*:)/.test(content), path).toBe(false);
@@ -184,6 +184,34 @@ test("decisions have stable anchors, public metadata and working links for curre
   }
 });
 
+test("the homepage advertises a fast-start MP4 without loading it in the page", async () => {
+  const home = await read("index.html");
+  const video = "og/keepfile.mp4";
+  const bytes = Buffer.from(await Bun.file(`dist/${video}`).arrayBuffer());
+  const metadata = bytes.indexOf("moov");
+
+  expect(bytes.toString("ascii", 4, 8)).toBe("ftyp");
+  expect(metadata).toBeGreaterThan(0);
+  expect(metadata).toBeLessThan(bytes.indexOf("mdat"));
+  expect(bytes.includes("avc1")).toBe(true);
+
+  expect(home).toContain(`property="og:video" content="${site}${video}"`);
+  expect(home.includes(`property="og:video:secure_url" content="${site}${video}"`)).toBe(site.protocol === "https:");
+  expect(home).toContain('property="og:video:type" content="video/mp4"');
+  expect(home).toContain('property="og:video:width" content="1200"');
+  expect(home).toContain('property="og:video:height" content="630"');
+  expect(home).not.toMatch(/<(?:video|source|link)\b[^>]*\.mp4/);
+});
+
+test("only branch previews exclude the entire build from indexing", async () => {
+  const preview = Boolean(process.env.PREVIEW_HOST);
+  const headers = await read("_headers");
+  const home = await read("index.html");
+
+  expect(headers.includes("X-Robots-Tag: noindex")).toBe(preview);
+  expect(home.includes('name="robots" content="noindex"')).toBe(preview);
+});
+
 test("every shared URL has a matching 1200 × 630 image and canonical metadata", async () => {
   const pages = ["", "decisions/", ...categoryPaths, ...skills.map(({ id }) => `skills/${id}/`)];
   const icon = await loadImage("dist/apple-touch-icon.png");
@@ -199,6 +227,7 @@ test("every shared URL has a matching 1200 × 630 image and canonical metadata",
     expect(html).toContain(`rel="canonical" href="${url}"`);
     expect(html).toContain(`rel="apple-touch-icon" sizes="180x180" href="${site.pathname}apple-touch-icon.png"`);
     expect(html).toContain(`property="og:url" content="${url}"`);
+    if (path) expect(html).not.toContain('property="og:video"');
     expect(html).toContain(`name="twitter:image" content="${card}"`);
     expect(JSON.parse(structured)).toMatchObject({ url, image: card, isPartOf: { url: site.href } });
     expect(card).toStartWith(`${site}og/`);

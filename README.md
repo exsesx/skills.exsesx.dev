@@ -15,6 +15,12 @@ bun run dev
 
 To exercise the interface, start `bun run preview` and run `bun run test:browser` in a second terminal. The browser checks use Playwright’s Chromium and WebKit on port 4397.
 
+## Link previews
+
+The homepage advertises a silent 1200 × 630 H.264 video and a matching JPEG poster. Individual skills keep their own images. The browser loads neither social asset during normal navigation.
+
+Run `bun run render:share` with FFmpeg and libx264 installed to regenerate the two files in `public/og/` after artwork changes. The renderer uses the same SVG layers as the homepage. Its decorative wave uses no skill data. Commit the generated files together so regular builds need no video encoder.
+
 ## Content
 
 Each record has a unique lowercase ID, category, original one-sentence summary and access level. Public entries link to the publisher. Paid and Private entries have no external link. The [schema](src/lib/schema.ts) rejects extra fields. Review the wording of each summary before making it public.
@@ -68,6 +74,8 @@ Cloudflare Workers Builds publishes the `skills` Worker from GitHub. Both build 
 | `main` | `bun run verify` | `bun run cf deploy dist` |
 | Branch preview | `bun scripts/branch-preview.ts build` | `bun scripts/branch-preview.ts deploy` |
 
-Production sets `SITE_URL=https://skills.exsesx.dev/`. For previews, set `PREVIEW_HOST` to `skills.<account-subdomain>.workers.dev`. The [preview script](scripts/branch-preview.ts) derives a stable name from Cloudflare’s `WORKERS_CI_BRANCH` and uses it for both the generated links and the preview deployment. Treat preview URLs as public.
+Production sets `SITE_URL=https://skills.exsesx.dev/`. The Cloudflare custom domain serves both production and previews. Only the preview build settings set `PREVIEW_HOST=skills.exsesx.dev`.
+
+The [preview script](scripts/branch-preview.ts) uses Cloudflare’s `WORKERS_CI_BRANCH` for the deployment name and all generated URLs. A branch named `filters` gets `https://filters.skills.exsesx.dev/`. Names that need shortening or normalization get a short hash suffix. Anyone with the link can open a preview. Both the HTTP headers and HTML request `noindex`.
 
 Each Cloudflare build must pass `bun run verify` before publishing. [GitHub Actions](.github/workflows/checks.yml) independently runs verification and Chromium and WebKit tests on pushes to `main` and pull requests targeting it. Cloudflare can publish before the browser tests finish.

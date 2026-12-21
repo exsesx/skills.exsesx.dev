@@ -3,34 +3,63 @@ import Icon from "./Icon.astro";
 import Picker from "./Picker.astro";
 import "../styles/dialog.css";
 ---
+
 <p id="install-error" role="alert" hidden></p>
 <ui-dialog id="install" presentation="auto">
   <ui-dialog-backdrop hidden></ui-dialog-backdrop>
   <ui-dialog-content initial-focus="content" hidden>
     <ui-dialog-title></ui-dialog-title>
     <ui-dialog-close>
-      <button type="button" aria-label="Close"><Icon name="close" /></button>
+      <button type="button" aria-label="Close">
+        <Icon name="close" />
+      </button>
     </ui-dialog-close>
     <ui-dialog-description></ui-dialog-description>
     <div class="install-options">
-      <Picker id="runner" label="Command runner" options={[
-        ["bunx", "bunx"], ["npx", "npx"], ["pnpm", "pnpm dlx"], ["yarn", "yarn dlx"], ["skills", "skills"],
-      ]}>
+      <Picker
+        id="runner"
+        label="Command runner"
+        options={[
+          ["bunx", "bunx"],
+          ["npx", "npx"],
+          ["pnpm", "pnpm dlx"],
+          ["yarn", "yarn dlx"],
+          ["skills", "skills"],
+        ]}
+      >
         <Icon name="terminal" />
       </Picker>
-      <ui-segmented-control id="scope" aria-label="Install scope" default-value="project">
+      <ui-segmented-control
+        id="scope"
+        aria-label="Install scope"
+        default-value="project"
+      >
         <ui-segmented-control-indicator></ui-segmented-control-indicator>
-        <ui-segmented-control-item value="project">Project</ui-segmented-control-item>
-        <ui-segmented-control-item value="global">Global</ui-segmented-control-item>
+        <ui-segmented-control-item value="project">
+          Project
+        </ui-segmented-control-item>
+        <ui-segmented-control-item value="global">
+          Global
+        </ui-segmented-control-item>
       </ui-segmented-control>
     </div>
-    <div class="command-preview" tabindex="0" role="region" aria-label="Install commands"></div>
+    <div
+      class="command-preview"
+      tabindex="0"
+      role="region"
+      aria-label="Install commands"
+    ></div>
     <p id="install-skipped" hidden></p>
-    <p id="install-manual" hidden>Follow the setup guides for <span></span>.</p>
+    <p id="install-manual" hidden>
+      Follow the setup guides for <span></span>.
+    </p>
     <div class="copy-row">
       <span role="status"></span>
       <ui-button data-agent-confirm="Replaces your clipboard with the install commands">
-        <button type="button" class="button primary pill"><Icon name="copy" /><span>Copy commands</span></button>
+        <button type="button" class="button primary pill">
+          <Icon name="copy" />
+          <span>Copy commands</span>
+        </button>
       </ui-button>
     </div>
   </ui-dialog-content>

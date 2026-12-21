@@ -1,16 +1,19 @@
-ui-dialog-backdrop, ui-alert-dialog-backdrop {
+ui-dialog-backdrop,
+ui-alert-dialog-backdrop {
   position: fixed;
   inset: 0;
   background: oklch(0.13 0.024 280 / 0.54);
 }
 
-ui-dialog-content:not([data-presentation="sheet"]), ui-alert-dialog-content {
+ui-dialog-content:not([data-presentation="sheet"]),
+ui-alert-dialog-content {
   position: fixed;
   inset: 0;
   margin: auto;
 }
 
-ui-dialog-content, ui-alert-dialog-content {
+ui-dialog-content,
+ui-alert-dialog-content {
   --inset: clamp(1rem, 4vw, 1.5rem);
   height: fit-content;
   max-height: calc(100dvh - 24px);
@@ -24,10 +27,15 @@ ui-dialog-content, ui-alert-dialog-content {
   box-shadow: var(--panel-shadow), var(--overlay-shadow);
 }
 
-ui-dialog-content { width: min(42rem, 100% - 24px); }
-ui-alert-dialog-content { width: min(26rem, 100% - 24px); }
+ui-dialog-content {
+  width: min(42rem, 100% - 24px);
+}
+ui-alert-dialog-content {
+  width: min(26rem, 100% - 24px);
+}
 
-ui-dialog-title, ui-alert-dialog-title {
+ui-dialog-title,
+ui-alert-dialog-title {
   display: block;
   font-weight: 560;
   font-size: clamp(1.25rem, 5vw, 1.5rem);
@@ -35,8 +43,11 @@ ui-dialog-title, ui-alert-dialog-title {
   overflow-wrap: anywhere;
 }
 
-ui-dialog-title { padding-inline-end: 2.5rem; }
-ui-dialog-description, ui-alert-dialog-description {
+ui-dialog-title {
+  padding-inline-end: 2.5rem;
+}
+ui-dialog-description,
+ui-alert-dialog-description {
   display: block;
   margin-top: 0.35rem;
   color: var(--soft);
@@ -44,14 +55,27 @@ ui-dialog-description, ui-alert-dialog-description {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(ui-dialog-content, ui-dialog-backdrop, ui-alert-dialog-content, ui-alert-dialog-backdrop):not([data-presentation="sheet"]) {
-    transition: opacity var(--menu-time) var(--ease-out), scale 180ms var(--ease-out);
+  :is(
+    ui-dialog-content,
+    ui-dialog-backdrop,
+    ui-alert-dialog-content,
+    ui-alert-dialog-backdrop
+  ):not([data-presentation="sheet"]) {
+    transition:
+      opacity var(--menu-time) var(--ease-out),
+      scale 180ms var(--ease-out);
 
-    &:is([data-starting-style], [data-ending-style]) { opacity: 0; }
-    &[data-ending-style] { transition-duration: var(--feedback-time); }
+    &:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+    }
+    &[data-ending-style] {
+      transition-duration: var(--feedback-time);
+    }
   }
 
-  :is(ui-dialog-content, ui-alert-dialog-content):not([data-presentation="sheet"]):is([data-starting-style], [data-ending-style]) {
+  :is(ui-dialog-content, ui-alert-dialog-content):not(
+      [data-presentation="sheet"]
+    ):is([data-starting-style], [data-ending-style]) {
     scale: 0.98;
   }
 }

@@ -2,18 +2,26 @@
 import Icon from "./Icon.astro";
 import "../styles/saved-tools.css";
 ---
+
 <ui-alert-dialog id="clear-saved">
   <div id="saved-tools" hidden>
     <ui-tooltip type="label" delay="320">
       <ui-tooltip-trigger>
         <ui-button id="install-saved" data-install>
-          <button type="button" class="button primary pill" aria-haspopup="dialog" aria-labelledby="install-saved-label selection-count">
+          <button
+            type="button"
+            class="button primary pill"
+            aria-haspopup="dialog"
+            aria-labelledby="install-saved-label selection-count"
+          >
             <Icon name="download" size={22} />
             <span id="selection-count"></span>
           </button>
         </ui-button>
       </ui-tooltip-trigger>
-      <ui-tooltip-content id="install-saved-label" side-offset="12" hidden>Install saved skills</ui-tooltip-content>
+      <ui-tooltip-content id="install-saved-label" side-offset="12" hidden>
+        Install saved skills
+      </ui-tooltip-content>
     </ui-tooltip>
     <ui-tooltip type="label" delay="320">
       <ui-tooltip-trigger>
@@ -23,21 +31,31 @@ import "../styles/saved-tools.css";
           </button>
         </ui-alert-dialog-trigger>
       </ui-tooltip-trigger>
-      <ui-tooltip-content side-offset="12" hidden>Clear saved</ui-tooltip-content>
+      <ui-tooltip-content side-offset="12" hidden>
+        Clear saved
+      </ui-tooltip-content>
     </ui-tooltip>
   </div>
   <ui-alert-dialog-backdrop hidden></ui-alert-dialog-backdrop>
   <ui-alert-dialog-content hidden>
     <ui-alert-dialog-title>Clear saved skills?</ui-alert-dialog-title>
     <ui-alert-dialog-description>
-      This clears the entire Saved list in this browser. Installed skills stay in place.
+      This clears the entire Saved list in this browser. Installed skills stay
+      in place.
     </ui-alert-dialog-description>
     <div class="confirm-actions">
       <ui-alert-dialog-close>
-        <button type="button" class="button pill"><span>Cancel</span></button>
+        <button type="button" class="button pill">
+          <span>Cancel</span>
+        </button>
       </ui-alert-dialog-close>
-      <ui-alert-dialog-close value="confirm" data-agent-confirm="Removes every saved skill from this browser">
-        <button type="button" class="button primary pill"><span>Clear all</span></button>
+      <ui-alert-dialog-close
+        value="confirm"
+        data-agent-confirm="Removes every saved skill from this browser"
+      >
+        <button type="button" class="button primary pill">
+          <span>Clear all</span>
+        </button>
       </ui-alert-dialog-close>
     </div>
   </ui-alert-dialog-content>

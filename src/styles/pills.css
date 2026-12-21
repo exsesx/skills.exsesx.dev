@@ -24,22 +24,33 @@
     flex: none;
   }
 
-  > :first-child { margin-inline-start: var(--edge); }
-  > :last-child { margin-inline-end: var(--edge); }
+  > :first-child {
+    margin-inline-start: var(--edge);
+  }
+  > :last-child {
+    margin-inline-end: var(--edge);
+  }
 }
 
 @container site-header (width < 59rem) {
   header nav .pill {
     --px: 0.35em;
 
-    > svg, > .saved-symbol { display: none; }
-    > span { margin-inline: var(--edge); }
+    > svg,
+    > .saved-symbol {
+      display: none;
+    }
+    > span {
+      margin-inline: var(--edge);
+    }
   }
 
   header nav .agents {
     gap: 0.12em;
 
-    > span { margin-inline-end: 0; }
+    > span {
+      margin-inline-end: 0;
+    }
     > svg:last-child {
       display: block;
       inline-size: 1.2cap;
@@ -52,8 +63,15 @@
   .preferences .pill {
     --px: var(--py);
 
-    > ui-select-value { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
-    > svg:last-child { display: none; }
+    > ui-select-value {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+    > svg:last-child {
+      display: none;
+    }
   }
 }
 
@@ -61,7 +79,13 @@
   #layout .pill {
     --px: var(--py);
 
-    > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
 }
 
@@ -71,29 +95,54 @@
     padding-inline-end: var(--py);
     gap: 0.2em;
 
-    > svg:first-child { display: none; }
-    > svg:last-child { margin-inline-end: 0; inline-size: 1rem; }
+    > svg:first-child {
+      display: none;
+    }
+    > svg:last-child {
+      margin-inline-end: 0;
+      inline-size: 1rem;
+    }
   }
 }
 
 @media (width <= 760px) {
-  .toolbar ui-select-trigger .pill { --target: 44px; }
+  .toolbar ui-select-trigger .pill {
+    --target: 44px;
+  }
 }
 
 @media (width < 560px) {
-  header nav .pill { --px: 0px; }
-  header nav .agents { gap: 0.24em; }
-  header nav .agents > svg:last-child { inline-size: 1.4cap; block-size: 1.4cap; }
+  header nav .pill {
+    --px: 0px;
+  }
+  header nav .agents {
+    gap: 0.24em;
+  }
+  header nav .agents > svg:last-child {
+    inline-size: 1.4cap;
+    block-size: 1.4cap;
+  }
 
   .preferences #access .pill {
     gap: 6px;
     font-size: 0.875rem;
 
-    > ui-select-value { position: static; width: auto; height: auto; clip-path: none; }
-    > svg:last-child { display: block; inline-size: 1rem; margin-inline-start: 0; }
+    > ui-select-value {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
+    > svg:last-child {
+      display: block;
+      inline-size: 1rem;
+      margin-inline-start: 0;
+    }
   }
 }
 
 @media (width < 350px) {
-  .toolbar ui-select-trigger .pill { --px: 0.5em; }
+  .toolbar ui-select-trigger .pill {
+    --px: 0.5em;
+  }
 }

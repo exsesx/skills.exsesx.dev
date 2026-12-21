@@ -18,16 +18,24 @@ export type Runner = keyof typeof runners;
 export type Scope = "project" | "global";
 
 export function installSource(name: string, link: string) {
-  const repo = link.match(/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/blob\/[\w.-]+\/(?:[\w.-]+\/)*SKILL\.md$/);
+  const repo = link.match(
+    /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/blob\/[\w.-]+\/(?:[\w.-]+\/)*SKILL\.md$/,
+  );
 
   if (repo) return repo[1];
-  if (link === `https://skills.kitlangton.com/skills/${name}/SKILL.md`) return link;
+  if (link === `https://skills.kitlangton.com/skills/${name}/SKILL.md`)
+    return link;
   if (link === "https://anoma.ly/hex/skill.md" && name === "hex") return link;
 
   return undefined;
 }
 
-export function installPlan(listings: Listing[], saved: Set<string>, runner: Runner = "bunx", scope: Scope = "project") {
+export function installPlan(
+  listings: Listing[],
+  saved: Set<string>,
+  runner: Runner = "bunx",
+  scope: Scope = "project",
+) {
   const sources = new Map<string, string[]>();
   const manual: { name: string; link: string }[] = [];
   let count = 0;
@@ -56,8 +64,9 @@ export function installPlan(listings: Listing[], saved: Set<string>, runner: Run
     count++;
   }
 
-  const commands = [...sources].map(([source, names]) =>
-    `${runners[runner]} add ${source} --skill ${names.join(" ")} --${scope}`
+  const commands = [...sources].map(
+    ([source, names]) =>
+      `${runners[runner]} add ${source} --skill ${names.join(" ")} --${scope}`,
   );
 
   return { commands: commands.join(" &&\n"), count, manual, restricted };

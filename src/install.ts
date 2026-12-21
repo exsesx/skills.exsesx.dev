@@ -42,27 +42,39 @@ function syncSelection() {
 
 clearSaved.addEventListener("openchange", ({ detail }) => {
   if (detail.value) {
-    confirmation.querySelector("ui-alert-dialog-title")!.textContent = saved.size === 1
-      ? "Remove this bookmark?"
-      : `Remove all ${saved.size} bookmarks?`;
-    confirmation.finalFocus = savedTools.querySelector<HTMLButtonElement>("ui-alert-dialog-trigger button")!;
+    confirmation.querySelector("ui-alert-dialog-title")!.textContent =
+      saved.size === 1
+        ? "Remove this bookmark?"
+        : `Remove all ${saved.size} bookmarks?`;
+    confirmation.finalFocus = savedTools.querySelector<HTMLButtonElement>(
+      "ui-alert-dialog-trigger button",
+    )!;
 
     return;
   }
 
   if (detail.returnValue !== "confirm") return;
 
-  collection.toggleAttribute("data-count-pointer", ["mouse", "touch", "pen"].includes(detail.source));
+  collection.toggleAttribute(
+    "data-count-pointer",
+    ["mouse", "touch", "pen"].includes(detail.source),
+  );
   clearBookmarks();
 
-  confirmation.finalFocus = document.querySelector<HTMLButtonElement>('#empty[data-state="saved"]:not([hidden]) [data-empty="saved"] button')
-    ?? collection.querySelector<HTMLElement>("[data-checked], a:last-child")!;
+  confirmation.finalFocus =
+    document.querySelector<HTMLButtonElement>(
+      '#empty[data-state="saved"]:not([hidden]) [data-empty="saved"] button',
+    ) ?? collection.querySelector<HTMLElement>("[data-checked], a:last-child")!;
 });
 
 async function prepareInstaller() {
-  const [dialog, response] = await Promise.all([import("./install-dialog"), fetch(`${base}skills.json`)]);
+  const [dialog, response] = await Promise.all([
+    import("./install-dialog"),
+    fetch(`${base}skills.json`),
+  ]);
 
-  if (!response.ok) throw new Error(`Catalog request failed: ${response.status}`);
+  if (!response.ok)
+    throw new Error(`Catalog request failed: ${response.status}`);
 
   const listings: Listing[] = await response.json();
 
@@ -87,7 +99,9 @@ async function openInstaller(button: HTMLButtonElement, id?: string) {
   }
 }
 
-for (const trigger of document.querySelectorAll<HTMLElementTagNameMap["ui-button"]>("ui-button[data-install]")) {
+for (const trigger of document.querySelectorAll<
+  HTMLElementTagNameMap["ui-button"]
+>("ui-button[data-install]")) {
   const button = trigger.querySelector("button")!;
   const skillId = trigger === selection ? undefined : trigger.dataset.install;
 

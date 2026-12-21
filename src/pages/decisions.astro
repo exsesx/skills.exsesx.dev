@@ -7,30 +7,55 @@ import { base } from "../lib/urls";
 import "../styles/decisions.css";
 
 const active = new Set((await catalog()).map(({ id }) => id));
-const dates = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
+const dates = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "medium",
+  timeZone: "UTC",
+});
 ---
-<Layout title="Decision records | Keepfile" description="Why Oleh Vanin added, replaced, or removed skills from his agent library.">
+
+<Layout
+  title="Decision records | Keepfile"
+  description="Why Oleh Vanin added, replaced, or removed skills from his agent library."
+>
   <section class="decisions" aria-labelledby="decisions-title">
     <div class="records-intro">
       <h1 id="decisions-title">Decision records</h1>
       <p>What changed in my skill library and why.</p>
       <a href={`${base}decisions.json`} class="records-json">
-        <Icon name="agent" size={17} />{decisions.length} records in JSON
+        <Icon name="agent" size={17} />
+        {decisions.length} records in JSON
       </a>
     </div>
     {decisions.map((record) => (
-      <article class="record" id={record.id.toLowerCase()} tabindex="-1" data-change={record.change}>
+      <article
+        class="record"
+        id={record.id.toLowerCase()}
+        tabindex="-1"
+        data-change={record.change}
+      >
         <div class="record-date">
-          <a href={`#${record.id.toLowerCase()}`} aria-label={`Link to ${record.id}`}>{record.id}</a>
-          <time datetime={record.date}>{dates.format(new Date(record.date))}</time>
+          <a
+            href={`#${record.id.toLowerCase()}`}
+            aria-label={`Link to ${record.id}`}
+          >
+            {record.id}
+          </a>
+          <time datetime={record.date}>
+            {dates.format(new Date(record.date))}
+          </time>
         </div>
         <div class="record-body">
           <div class="record-meta">
             <span>{record.change}</span>
             <span>{record.scope}</span>
-            {record.publisher.includes("/")
-              ? <a href={`https://github.com/${record.publisher}`}>{record.publisher}<Icon name="northeast" size={14} /></a>
-              : <span>{record.publisher}</span>}
+            {record.publisher.includes("/") ? (
+              <a href={`https://github.com/${record.publisher}`}>
+                {record.publisher}
+                <Icon name="northeast" size={14} />
+              </a>
+            ) : (
+              <span>{record.publisher}</span>
+            )}
           </div>
           <h2>{record.title}</h2>
           <p>{record.reason}</p>
@@ -38,20 +63,36 @@ const dates = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: 
             {record.skills.length > 3 ? (
               <ui-collapsible>
                 <ui-collapsible-trigger class="interactive">
-                  <button type="button">{record.skills.length} skills <Icon name="down" size={16} /></button>
+                  <button type="button">
+                    {record.skills.length} skills <Icon name="down" size={16} />
+                  </button>
                 </ui-collapsible-trigger>
                 <ui-collapsible-panel hidden>
                   <ul aria-label="Affected skills">
                     {record.skills.map((id) => (
-                      <li>{active.has(id) ? <a href={`${base}skills/${id}/`}>{id}</a> : id}</li>
+                      <li>
+                        {active.has(id) ? (
+                          <a href={`${base}skills/${id}/`}>{id}</a>
+                        ) : (
+                          id
+                        )}
+                      </li>
                     ))}
                   </ul>
                 </ui-collapsible-panel>
               </ui-collapsible>
-            ) : record.skills.map((id) => (
-              active.has(id) ? <a href={`${base}skills/${id}/`}>{id}</a> : <span>{id}</span>
-            ))}
-            {record.related && <a href={`#${record.related.toLowerCase()}`}>{record.related}</a>}
+            ) : (
+              record.skills.map((id) =>
+                active.has(id) ? (
+                  <a href={`${base}skills/${id}/`}>{id}</a>
+                ) : (
+                  <span>{id}</span>
+                ),
+              )
+            )}
+            {record.related && (
+              <a href={`#${record.related.toLowerCase()}`}>{record.related}</a>
+            )}
           </div>
         </div>
       </article>

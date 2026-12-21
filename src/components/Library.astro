@@ -16,13 +16,26 @@ interface Props {
 
 const { category } = Astro.props;
 const skills = await catalog();
-const results = category ? skills.filter((skill) => skill.category === category) : skills;
+const results = category
+  ? skills.filter((skill) => skill.category === category)
+  : skills;
 const heading = category ? `${category} skills | Keepfile` : title;
-const summary = category ? `Browse Oleh Vanin’s agent skills for ${category.toLowerCase()}.` : description;
-const paths = category ? [] : categories.map((name) => [name, categoryPath(name)]);
+const summary = category
+  ? `Browse Oleh Vanin’s agent skills for ${category.toLowerCase()}.`
+  : description;
+const paths = category
+  ? []
+  : categories.map((name) => [name, categoryPath(name)]);
 ---
+
 <Layout title={heading} description={summary}>
-  <link slot="head" rel="preload" href={`${base}stack.svg`} as="image" fetchpriority="high" />
+  <link
+    slot="head"
+    rel="preload"
+    href={`${base}stack.svg`}
+    as="image"
+    fetchpriority="high"
+  />
   <script slot="head" define:vars={{ base, paths }}>
     const url = new URL(location.href);
     const params = url.searchParams;
@@ -30,9 +43,12 @@ const paths = category ? [] : categories.map((name) => [name, categoryPath(name)
 
     function followDecisionLink() {
       const record = location.hash.toLowerCase();
-      if (location.pathname !== base || !/^#(decisions|adr-\d+)$/.test(record)) return false;
+      if (location.pathname !== base || !/^#(decisions|adr-\d+)$/.test(record))
+        return false;
 
-      location.replace(`${base}decisions/${record === "#decisions" ? "" : record}`);
+      location.replace(
+        `${base}decisions/${record === "#decisions" ? "" : record}`,
+      );
 
       return true;
     }
@@ -57,10 +73,15 @@ const paths = category ? [] : categories.map((name) => [name, categoryPath(name)
       const view = document.documentElement.dataset.view;
       const collection = params.has("saved") ? "saved" : "library";
 
-      for (const [id, value] of [["layout", view], ["collection", collection]]) {
+      for (const [id, value] of [
+        ["layout", view],
+        ["collection", collection],
+      ]) {
         const control = document.getElementById(id);
         control.setAttribute("default-value", value);
-        control.querySelector(`[value="${value}"]`).setAttribute("data-checked", "");
+        control
+          .querySelector(`[value="${value}"]`)
+          .setAttribute("data-checked", "");
       }
 
       for (const id of ["access", "category", "sort"]) {
@@ -68,38 +89,61 @@ const paths = category ? [] : categories.map((name) => [name, categoryPath(name)
         const items = [...picker.querySelectorAll("ui-select-item")];
         const param = id === "category" ? null : params.get(id);
         const value = id === "access" && param === "Local" ? "Private" : param;
-        const find = (option) => items.find((item) => item.getAttribute("value") === option);
+        const find = (option) =>
+          items.find((item) => item.getAttribute("value") === option);
         const item = find(value) ?? find(picker.getAttribute("default-value"));
 
         item.setAttribute("data-selected", "");
         picker.setAttribute("default-value", item.getAttribute("value"));
-        picker.querySelector("ui-select-value").dataset.initial = item.textContent.trim();
+        picker.querySelector("ui-select-value").dataset.initial =
+          item.textContent.trim();
       }
 
       const query = params.get("q") ?? "";
       document.querySelector("ui-input").setAttribute("default-value", query);
       document.querySelector("ui-input input").value = query;
-      const filtered = document.querySelector(':is(#access, #category):not([default-value="all"])');
+      const filtered = document.querySelector(
+        ':is(#access, #category):not([default-value="all"])',
+      );
       document.getElementById("clear-filters").hidden = !query && !filtered;
     }
   </script>
-  <p id="count" aria-live="polite" aria-atomic="true" class="sr-only">{results.length} skills</p>
+  <p id="count" aria-live="polite" aria-atomic="true" class="sr-only">
+    {results.length} skills
+  </p>
 
   <div id="results">
-    <p id="library-error" role="alert" hidden>Couldn’t load skills. Select a category to retry.</p>
-    <ul id="skills" aria-label="Skills" data-category={category} data-title={title}>
-      {results.map((skill) => <SkillCard skill={skill} />)}
+    <p id="library-error" role="alert" hidden>
+      Couldn’t load skills. Select a category to retry.
+    </p>
+    <ul
+      id="skills"
+      aria-label="Skills"
+      data-category={category}
+      data-title={title}
+    >
+      {results.map((skill) => (
+        <SkillCard skill={skill} />
+      ))}
     </ul>
     <section id="empty" hidden>
       <div data-empty="search">
         <h2>No matching skills</h2>
         <p>Try a different search or clear your filters.</p>
-        <ui-button><button type="button" class="button pill"><span>Clear filters</span></button></ui-button>
+        <ui-button>
+          <button type="button" class="button pill">
+            <span>Clear filters</span>
+          </button>
+        </ui-button>
       </div>
       <div data-empty="saved">
         <h2>No saved skills</h2>
         <p>Select a card in the library to save it here.</p>
-        <ui-button><button type="button" class="button pill"><span>Browse library</span></button></ui-button>
+        <ui-button>
+          <button type="button" class="button pill">
+            <span>Browse library</span>
+          </button>
+        </ui-button>
       </div>
     </section>
     <template id="source-groups">
@@ -111,10 +155,19 @@ const paths = category ? [] : categories.map((name) => [name, categoryPath(name)
       const list = document.getElementById("skills");
       const cards = [...list.children];
       const query = document.querySelector("ui-input input").value;
-      const terms = query.trim().toLowerCase().split(/[\s-]+/);
-      const onlySaved = document.getElementById("collection").getAttribute("default-value") === "saved";
-      const access = document.getElementById("access").getAttribute("default-value");
-      const order = document.getElementById("sort").getAttribute("default-value");
+      const terms = query
+        .trim()
+        .toLowerCase()
+        .split(/[\s-]+/);
+      const onlySaved =
+        document.getElementById("collection").getAttribute("default-value") ===
+        "saved";
+      const access = document
+        .getElementById("access")
+        .getAttribute("default-value");
+      const order = document
+        .getElementById("sort")
+        .getAttribute("default-value");
       let saved = [];
 
       if (onlySaved) {
@@ -127,17 +180,24 @@ const paths = category ? [] : categories.map((name) => [name, categoryPath(name)
       let count = 0;
       for (const card of cards) {
         const text = card.textContent.toLowerCase().replaceAll("-", " ");
-        card.hidden = (onlySaved && !saved.includes(card.dataset.id))
-          || (access !== "all" && access !== card.dataset.access)
-          || !terms.every((term) => text.includes(term));
+        card.hidden =
+          (onlySaved && !saved.includes(card.dataset.id)) ||
+          (access !== "all" && access !== card.dataset.access) ||
+          !terms.every((term) => text.includes(term));
 
         if (!card.hidden) count++;
       }
 
       if (order === "desc") list.append(...cards.reverse());
-      if (order === "category") list.append(...cards.sort((a, b) => a.dataset.category.localeCompare(b.dataset.category, "en")));
+      if (order === "category")
+        list.append(
+          ...cards.sort((a, b) =>
+            a.dataset.category.localeCompare(b.dataset.category, "en"),
+          ),
+        );
 
-      document.getElementById("count").textContent = count === 1 ? "1 skill" : `${count} skills`;
+      document.getElementById("count").textContent =
+        count === 1 ? "1 skill" : `${count} skills`;
 
       if (!count) {
         const empty = document.getElementById("empty");
@@ -163,7 +223,9 @@ const paths = category ? [] : categories.map((name) => [name, categoryPath(name)
       let count = 0;
 
       for (const group of sources.querySelectorAll("ui-accordion-item")) {
-        const matches = [...group.querySelectorAll("a")].filter((link) => visible.has(link.dataset.ref));
+        const matches = [...group.querySelectorAll("a")].filter((link) =>
+          visible.has(link.dataset.ref),
+        );
 
         group.hidden = !matches.length;
         group.querySelector("button span").textContent = String(matches.length);
@@ -171,12 +233,15 @@ const paths = category ? [] : categories.map((name) => [name, categoryPath(name)
       }
 
       sources.hidden = !count;
-      sources.querySelector("h2").textContent = count === 1 ? "1 source" : `${count} sources`;
+      sources.querySelector("h2").textContent =
+        count === 1 ? "1 source" : `${count} sources`;
       template.replaceWith(sources);
     }
   </script>
 
-  <a slot="tools" id="to-top" href="#top" aria-label="Back to top" hidden><Icon name="up" /></a>
+  <a slot="tools" id="to-top" href="#top" aria-label="Back to top" hidden>
+    <Icon name="up" />
+  </a>
 </Layout>
 <script>
   import "../catalog";

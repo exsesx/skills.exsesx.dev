@@ -1,5 +1,10 @@
 import { bindDrag } from "@ui-sdk/core";
-import { createVelocityTracker, projectDistance, rubberBand, solveSpring } from "@ui-sdk/core/gesture";
+import {
+  createVelocityTracker,
+  projectDistance,
+  rubberBand,
+  solveSpring,
+} from "@ui-sdk/core/gesture";
 
 type Segments = HTMLElementTagNameMap["ui-segmented-control"];
 
@@ -45,7 +50,8 @@ function indicatorMotion(element: HTMLElement) {
       const time = Math.max(0, now - start);
       const offset = spring.position(time);
 
-      if (Math.abs(offset) < 0.25 && Math.abs(spring.velocity(time)) < 0.01) return reset();
+      if (Math.abs(offset) < 0.25 && Math.abs(spring.velocity(time)) < 0.01)
+        return reset();
 
       move(to + offset);
       frame = requestAnimationFrame(tick);
@@ -57,7 +63,10 @@ function indicatorMotion(element: HTMLElement) {
   return { grab, move, reset, settle };
 }
 
-export function enableSegments(control: Segments, onChange: (value: string, source: string) => void) {
+export function enableSegments(
+  control: Segments,
+  onChange: (value: string, source: string) => void,
+) {
   const indicator = control.querySelector("ui-segmented-control-indicator")!;
   const motion = indicatorMotion(indicator);
   let dragging = false;
@@ -72,9 +81,14 @@ export function enableSegments(control: Segments, onChange: (value: string, sour
   });
 
   // Safari can turn an ongoing horizontal drag into page scroll when the thumb drifts vertically.
-  control.addEventListener("touchmove", (event) => {
-    if (dragging && event.touches.length === 1 && event.cancelable) event.preventDefault();
-  }, { passive: false });
+  control.addEventListener(
+    "touchmove",
+    (event) => {
+      if (dragging && event.touches.length === 1 && event.cancelable)
+        event.preventDefault();
+    },
+    { passive: false },
+  );
 
   control.addEventListener("pointerdown", (down) => {
     if (down.pointerType !== "touch" || !down.isPrimary) return;
@@ -84,12 +98,15 @@ export function enableSegments(control: Segments, onChange: (value: string, sour
     const stops = [...control.querySelectorAll("ui-segmented-control-item")]
       .filter((item) => item.offsetWidth && !item.hasAttribute("data-disabled"))
       .map((item) => ({ item, x: item.getBoundingClientRect().left - left }));
-    const current = stops.find(({ item }) => item.hasAttribute("data-checked"))!;
+    const current = stops.find(({ item }) =>
+      item.hasAttribute("data-checked"),
+    )!;
     const first = stops[0]!.x;
     const last = stops.at(-1)!.x;
     const maxThrow = current.item.offsetWidth / 4;
     const tracker = createVelocityTracker();
-    const nearest = (x: number) => stops.reduce((a, b) => Math.abs(a.x - x) <= Math.abs(b.x - x) ? a : b);
+    const nearest = (x: number) =>
+      stops.reduce((a, b) => (Math.abs(a.x - x) <= Math.abs(b.x - x) ? a : b));
     let origin = 0;
     let x = 0;
     let preview = current;
@@ -138,8 +155,12 @@ export function enableSegments(control: Segments, onChange: (value: string, sour
         const target = canceled ? current : nearest(projected);
 
         if (target !== current) {
-          control.api.setValue(target.item.value!, { reason: "item-press", event });
-          if (control.contains(document.activeElement)) target.item.focus({ preventScroll: true });
+          control.api.setValue(target.item.value!, {
+            reason: "item-press",
+            event,
+          });
+          if (control.contains(document.activeElement))
+            target.item.focus({ preventScroll: true });
         }
 
         dragging = false;

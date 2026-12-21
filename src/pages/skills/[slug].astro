@@ -15,31 +15,66 @@ interface Props {
 }
 
 const { skill } = Astro.props;
-const installable = skill.access === "Public" && installSource(skill.id, skill.link);
-const group = (await catalog()).filter((item) => item.category === skill.category);
+const installable =
+  skill.access === "Public" && installSource(skill.id, skill.link);
+const group = (await catalog()).filter(
+  (item) => item.category === skill.category,
+);
 const position = group.findIndex(({ id }) => id === skill.id);
-const related = [...group.slice(position + 1), ...group.slice(0, position)].slice(0, 3);
+const related = [
+  ...group.slice(position + 1),
+  ...group.slice(0, position),
+].slice(0, 3);
 ---
-<Layout title={`${skill.id} | Keepfile`} description={skill.summary} slug={skill.id}>
+
+<Layout
+  title={`${skill.id} | Keepfile`}
+  description={skill.summary}
+  slug={skill.id}
+>
   <article class="detail">
-    <a class="back" href={base}><Icon name="back" /> All skills</a>
+    <a class="back" href={base}>
+      <Icon name="back" /> All skills
+    </a>
     <div class="hero">
-      <div class="category"><SkillTile skill={skill} />{skill.category}</div>
+      <div class="category">
+        <SkillTile skill={skill} />
+        {skill.category}
+      </div>
       <h1>{skill.id}</h1>
       <p>{skill.summary}</p>
     </div>
     <div class="actions">
       {installable && (
         <ui-button class="interactive" data-install={skill.id}>
-          <button type="button" class="button primary pill" aria-haspopup="dialog">
-            <Icon name="download" /><span>Install</span>
+          <button
+            type="button"
+            class="button primary pill"
+            aria-haspopup="dialog"
+          >
+            <Icon name="download" />
+            <span>Install</span>
           </button>
         </ui-button>
       )}
-      {skill.access === "Public"
-        ? <a class:list={["button pill", { primary: !installable }]} href={skill.link} aria-label="View original source"><span>Source</span><Icon name="northeast" size={16} /></a>
-        : <span class="summary-only"><AccessIcon access={skill.access} size={19} />Summary only</span>}
-      <a class="button pill" href={`${base}skills/${skill.id}.md`}><span>Markdown</span></a>
+      {skill.access === "Public" ? (
+        <a
+          class:list={["button pill", { primary: !installable }]}
+          href={skill.link}
+          aria-label="View original source"
+        >
+          <span>Source</span>
+          <Icon name="northeast" size={16} />
+        </a>
+      ) : (
+        <span class="summary-only">
+          <AccessIcon access={skill.access} size={19} />
+          Summary only
+        </span>
+      )}
+      <a class="button pill" href={`${base}skills/${skill.id}.md`}>
+        <span>Markdown</span>
+      </a>
     </div>
     {related.length > 0 && (
       <section>

@@ -10,14 +10,17 @@ const takeoff = 0.1;
 const landing = 0.84;
 const flight = landing - takeoff;
 const launchSpeed = 4 / flight;
-const font = "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2";
+const font =
+  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2";
 
 if (!GlobalFonts.registerFromPath(font, "Keepfile")) {
   throw new Error("Could not load Inter for the share card");
 }
 
 const svg = await Bun.file("public/stack.svg").text();
-const defs = svg.split("</defs>")[0]!.replace("<svg ", '<svg width="1440" height="1168" ');
+const defs = svg
+  .split("</defs>")[0]!
+  .replace("<svg ", '<svg width="1440" height="1168" ');
 
 async function plate(id: string) {
   const layer = `${defs}</defs><use xlink:href="#${id}"/></svg>`;
@@ -47,7 +50,10 @@ art.fillRect(0, 0, width, height);
 
 art.save();
 art.globalCompositeOperation = "soft-light";
-art.fillStyle = art.createPattern(await loadImage("public/grain.svg"), "repeat")!;
+art.fillStyle = art.createPattern(
+  await loadImage("public/grain.svg"),
+  "repeat",
+)!;
 art.fillRect(0, 0, width, height);
 art.restore();
 
@@ -72,7 +78,7 @@ const colors = ctx.createLinearGradient(0, 0, width, 0);
 colors.addColorStop(0, "#bbaaff");
 colors.addColorStop(0.27, "#9f97ff");
 colors.addColorStop(0.49, "#72d3ff");
-colors.addColorStop(0.70, "#96e7ff");
+colors.addColorStop(0.7, "#96e7ff");
 colors.addColorStop(0.86, "#ffcb91");
 colors.addColorStop(1, "#ffb479");
 
@@ -86,11 +92,11 @@ function lift(t: number) {
     return launchSpeed * (t - takeoff) * progress ** 2;
   }
 
-  if (t <= landing) return 1 - (2 * (t - takeoff) / flight - 1) ** 2;
+  if (t <= landing) return 1 - ((2 * (t - takeoff)) / flight - 1) ** 2;
 
   const elapsed = t - landing;
 
-  return -launchSpeed / 24 * Math.sin(24 * elapsed) * Math.exp(-8 * elapsed);
+  return (-launchSpeed / 24) * Math.sin(24 * elapsed) * Math.exp(-8 * elapsed);
 }
 
 function frame(seconds: number) {
@@ -111,7 +117,7 @@ function frame(seconds: number) {
 
   ctx.save();
   ctx.translate(900, 296);
-  ctx.rotate((-8 + 5 * strength * lift(t)) * Math.PI / 180);
+  ctx.rotate(((-8 + 5 * strength * lift(t)) * Math.PI) / 180);
   ctx.scale(1.63, 1.63);
 
   for (const { image, offset, travel, delay } of plates) {
@@ -138,15 +144,52 @@ function frame(seconds: number) {
 }
 
 await mkdir("public/og", { recursive: true });
-const encoder = Bun.spawn([
-  "ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pixel_format", "rgba",
-  "-video_size", `${canvas.width}x${canvas.height}`, "-framerate", String(fps), "-i", "pipe:0",
-  "-vf", `scale=${width}:${height}:flags=lanczos:out_color_matrix=bt709`,
-  "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "slow", "-crf", "17",
-  "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-  "-movflags", "+faststart", "-an", "public/og/keepfile.mp4",
-  "-vf", `scale=${width}:${height}:flags=lanczos`, "-frames:v", "1", "-q:v", "2", "public/og/catalog.jpg",
-], { stdin: "pipe", stderr: "inherit" });
+const encoder = Bun.spawn(
+  [
+    "ffmpeg",
+    "-loglevel",
+    "error",
+    "-y",
+    "-f",
+    "rawvideo",
+    "-pixel_format",
+    "rgba",
+    "-video_size",
+    `${canvas.width}x${canvas.height}`,
+    "-framerate",
+    String(fps),
+    "-i",
+    "pipe:0",
+    "-vf",
+    `scale=${width}:${height}:flags=lanczos:out_color_matrix=bt709`,
+    "-c:v",
+    "libx264",
+    "-pix_fmt",
+    "yuv420p",
+    "-preset",
+    "slow",
+    "-crf",
+    "17",
+    "-colorspace",
+    "bt709",
+    "-color_primaries",
+    "bt709",
+    "-color_trc",
+    "bt709",
+    "-movflags",
+    "+faststart",
+    "-an",
+    "public/og/keepfile.mp4",
+    "-vf",
+    `scale=${width}:${height}:flags=lanczos`,
+    "-frames:v",
+    "1",
+    "-q:v",
+    "2",
+    "public/og/catalog.jpg",
+  ],
+  { stdin: "pipe", stderr: "inherit" },
+);
 
 for (let i = 0; i < fps * duration; i++) {
   frame(i / fps);
@@ -156,4 +199,5 @@ for (let i = 0; i < fps * duration; i++) {
 
 await encoder.stdin.end();
 
-if (await encoder.exited !== 0) throw new Error("FFmpeg could not encode the share card");
+if ((await encoder.exited) !== 0)
+  throw new Error("FFmpeg could not encode the share card");

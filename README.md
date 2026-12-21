@@ -41,18 +41,18 @@ Skills from the same repository share a command. Paid and Private listings are e
 
 The [decision records](src/data/decisions.ts) preserve dated changes to the library. Add a record for a new decision and keep past skill lists intact when the catalog changes. Old `#decisions` and `#adr-010` links open the corresponding history page or record.
 
-| Path | Contents |
-| --- | --- |
-| `/category/{slug}/` | Static category page |
-| `/decisions/` | History of additions, trials, replacements and removals |
-| `/decisions.json` | Public records with dates, sources, reasons and affected skills |
-| `/decisions/rss.xml` | RSS feed of decision records |
-| `/skills/{id}/` | Individual skill |
-| `/skills/{id}.md` | Markdown summary |
-| `/llms.txt` | Links grouped by category |
-| `/llms-full.txt` | All public summaries |
-| `/skills.json` | Catalog with canonical and Markdown URLs |
-| `/sitemap.xml` | Indexable HTML pages |
+| Path                 | Contents                                                        |
+| -------------------- | --------------------------------------------------------------- |
+| `/category/{slug}/`  | Static category page                                            |
+| `/decisions/`        | History of additions, trials, replacements and removals         |
+| `/decisions.json`    | Public records with dates, sources, reasons and affected skills |
+| `/decisions/rss.xml` | RSS feed of decision records                                    |
+| `/skills/{id}/`      | Individual skill                                                |
+| `/skills/{id}.md`    | Markdown summary                                                |
+| `/llms.txt`          | Links grouped by category                                       |
+| `/llms-full.txt`     | All public summaries                                            |
+| `/skills.json`       | Catalog with canonical and Markdown URLs                        |
+| `/sitemap.xml`       | Indexable HTML pages                                            |
 
 ## URLs and hosting
 
@@ -71,9 +71,9 @@ Cloudflare Workers Static Assets serves `dist/` at the configured path. The Clou
 
 Cloudflare Workers Builds publishes the `skills` Worker from GitHub. Both build configurations use `BUN_VERSION=1.5.0`.
 
-| Target | Build command | Deploy command |
-| --- | --- | --- |
-| `main` | `bun run verify` | `bun run cf deploy dist` |
+| Target         | Build command                         | Deploy command                         |
+| -------------- | ------------------------------------- | -------------------------------------- |
+| `main`         | `bun run verify`                      | `bun run cf deploy dist`               |
 | Branch preview | `bun scripts/branch-preview.ts build` | `bun scripts/branch-preview.ts deploy` |
 
 Production sets `SITE_URL=https://skills.exsesx.dev/`. The Cloudflare custom domain serves both production and previews. Only the preview build settings set `PREVIEW_HOST=skills.exsesx.dev`.

@@ -11,17 +11,23 @@ function publisher(skill: Skill) {
   if (skill.access !== "Public") return `${skill.access} skills`;
 
   const url = new URL(skill.link);
-  if (url.hostname === "github.com") return url.pathname.split("/").slice(1, 3).join("/");
+  if (url.hostname === "github.com")
+    return url.pathname.split("/").slice(1, 3).join("/");
 
   return url.hostname.replace(/^www\./, "");
 }
 
-const groups = Object.entries(Object.groupBy(Astro.props.skills, publisher)).sort(([a], [b]) => a.localeCompare(b));
+const groups = Object.entries(
+  Object.groupBy(Astro.props.skills, publisher),
+).sort(([a], [b]) => a.localeCompare(b));
 ---
+
 <section id="sources">
   <div class="source-heading">
     <h2></h2>
-    <ui-button id="expand"><button type="button">Expand all</button></ui-button>
+    <ui-button id="expand">
+      <button type="button">Expand all</button>
+    </ui-button>
   </div>
   <ui-accordion multiple aria-label="Skill sources">
     {groups.map(([name, skills]) => (
@@ -30,14 +36,19 @@ const groups = Object.entries(Object.groupBy(Astro.props.skills, publisher)).sor
           <h3>
             <ui-accordion-trigger>
               <button type="button" aria-expanded="false">
-                <Icon name="down" />{name}<span>{skills!.length}</span>
+                <Icon name="down" />
+                {name}
+                <span>{skills!.length}</span>
               </button>
             </ui-accordion-trigger>
           </h3>
         </ui-accordion-header>
         <ui-accordion-panel hidden>
           {skills!.map(({ id, category }) => (
-            <a href={`${base}skills/${id}/`} data-ref={id}>{id}<span>{category}</span></a>
+            <a href={`${base}skills/${id}/`} data-ref={id}>
+              {id}
+              <span>{category}</span>
+            </a>
           ))}
         </ui-accordion-panel>
       </ui-accordion-item>

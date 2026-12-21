@@ -10,9 +10,16 @@ interface Props {
 }
 
 const { id, label, options, selected } = Astro.props;
-const [initial, caption] = options.find(([value]) => value === selected) ?? options[0]!;
+const [initial, caption] =
+  options.find(([value]) => value === selected) ?? options[0]!;
 ---
-<ui-select modal="false" id={id} default-value={initial} class="picker interactive">
+
+<ui-select
+  modal="false"
+  id={id}
+  default-value={initial}
+  class="picker interactive"
+>
   <ui-select-label class="sr-only">{label}</ui-select-label>
   <ui-select-trigger>
     <button class="pill" type="button" aria-label={label}>

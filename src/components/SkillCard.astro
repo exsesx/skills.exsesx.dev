@@ -12,6 +12,7 @@ interface Props {
 const { skill } = Astro.props;
 const { id, category, access, summary } = skill;
 ---
+
 <li class="card" data-id={id} data-access={access} data-category={category}>
   <div class="card-body">
     <SkillTile skill={skill} />
@@ -20,12 +21,19 @@ const { id, category, access, summary } = skill;
       <span class="category">
         {category}
         {access !== "Public" && <AccessIcon access={access} />}
-        <span class="saved-check" aria-hidden="true"><Icon name="check" size={16} /></span>
+        <span class="saved-check" aria-hidden="true">
+          <Icon name="check" size={16} />
+        </span>
       </span>
     </div>
     <p>{summary}</p>
   </div>
-  <a class="summary-link" href={`${base}skills/${id}/`} aria-label={`Summary for ${id}`} title="View summary">
+  <a
+    class="summary-link"
+    href={`${base}skills/${id}/`}
+    aria-label={`Summary for ${id}`}
+    title="View summary"
+  >
     <Icon name="info" size={18} />
   </a>
 </li>

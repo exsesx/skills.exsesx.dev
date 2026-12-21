@@ -6,7 +6,8 @@ import type { Skill } from "../../lib/schema";
 
 export const getStaticPaths = skillPaths;
 
-const font = "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2";
+const font =
+  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2";
 
 if (!GlobalFonts.registerFromPath(font, "Keepfile")) {
   throw new Error("Could not load Inter for social images");

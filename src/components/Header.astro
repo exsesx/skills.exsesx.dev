@@ -10,31 +10,63 @@ interface Props {
 
 const { library, records } = Astro.props;
 ---
+
 <header class="frame">
-  <a class="brand" id="top" href={base}>Keepfile</a>
+  <a class="brand" id="top" href={base}>
+    Keepfile
+  </a>
   <nav aria-label="Keepfile">
     {library ? (
-      <ui-segmented-control id="collection" class="collection interactive" default-value="library" aria-label="Collection">
+      <ui-segmented-control
+        id="collection"
+        class="collection interactive"
+        default-value="library"
+        aria-label="Collection"
+      >
         <ui-segmented-control-indicator></ui-segmented-control-indicator>
-        <ui-segmented-control-item class="pill" value="library"><Icon name="library" /><span>Library</span></ui-segmented-control-item>
+        <ui-segmented-control-item class="pill" value="library">
+          <Icon name="library" />
+          <span>Library</span>
+        </ui-segmented-control-item>
         <ui-segmented-control-item class="pill" value="saved">
-          <span class="saved-symbol"><Icon name="saved" /><span id="saved-count"></span></span>
+          <span class="saved-symbol">
+            <Icon name="saved" />
+            <span id="saved-count"></span>
+          </span>
           <span>Saved</span>
         </ui-segmented-control-item>
       </ui-segmented-control>
     ) : (
       <div class="collection">
-        <a class="pill" href={base}><Icon name="library" /><span>Library</span></a>
+        <a class="pill" href={base}>
+          <Icon name="library" />
+          <span>Library</span>
+        </a>
         <a class="interactive pill" href={`${base}?saved=1`}>
-          <span class="saved-symbol"><Icon name="saved" /><span id="saved-count"></span></span>
+          <span class="saved-symbol">
+            <Icon name="saved" />
+            <span id="saved-count"></span>
+          </span>
           <span>Saved</span>
         </a>
       </div>
     )}
-    <a href={`${base}decisions/`} class="records-link pill" aria-label="ADRs, decision records" aria-current={records ? "page" : undefined}>
-      <Icon name="history" /><span>ADRs</span>
+    <a
+      href={`${base}decisions/`}
+      class="records-link pill"
+      aria-label="ADRs, decision records"
+      aria-current={records ? "page" : undefined}
+    >
+      <Icon name="history" />
+      <span>ADRs</span>
     </a>
-    <a href={`${base}llms.txt`} class="agents pill" target="_blank" rel="noopener" aria-label="Agents (opens in a new tab)">
+    <a
+      href={`${base}llms.txt`}
+      class="agents pill"
+      target="_blank"
+      rel="noopener"
+      aria-label="Agents (opens in a new tab)"
+    >
       <Icon name="Learning" />
       <span>Agents</span>
       <Icon name="northeast" />
@@ -42,19 +74,38 @@ const { library, records } = Astro.props;
   </nav>
   <div class="preferences">
     {library && (
-      <Picker id="access" label="Access" options={[
-        ["all", "All access", "key"],
-        ["Public", "Public", "globe"],
-        ["Paid", "Paid", "gem"],
-        ["Private", "Private", "lock"],
-      ]}>
+      <Picker
+        id="access"
+        label="Access"
+        options={[
+          ["all", "All access", "key"],
+          ["Public", "Public", "globe"],
+          ["Paid", "Paid", "gem"],
+          ["Private", "Private", "lock"],
+        ]}
+      >
         <span class="access-symbol">
-          <Icon name="key" /><Icon name="globe" /><Icon name="gem" /><Icon name="lock" />
+          <Icon name="key" />
+          <Icon name="globe" />
+          <Icon name="gem" />
+          <Icon name="lock" />
         </span>
       </Picker>
     )}
-    <Picker id="appearance" label="Appearance" options={[["device", "Device"], ["light", "Light"], ["dark", "Dark"]]}>
-      <span class="theme-icon"><Icon name="device" /><Icon name="sun" /><Icon name="moon" /></span>
+    <Picker
+      id="appearance"
+      label="Appearance"
+      options={[
+        ["device", "Device"],
+        ["light", "Light"],
+        ["dark", "Dark"],
+      ]}
+    >
+      <span class="theme-icon">
+        <Icon name="device" />
+        <Icon name="sun" />
+        <Icon name="moon" />
+      </span>
     </Picker>
   </div>
 </header>
@@ -67,7 +118,8 @@ const { library, records } = Astro.props;
       const item = appearance.querySelector(`[value="${theme}"]`);
 
       appearance.setAttribute("default-value", theme);
-      appearance.querySelector("ui-select-value").dataset.initial = item.textContent.trim();
+      appearance.querySelector("ui-select-value").dataset.initial =
+        item.textContent.trim();
     }
 
     try {
@@ -75,7 +127,9 @@ const { library, records } = Astro.props;
 
       if (Array.isArray(saved) && saved.length) {
         document.documentElement.dataset.hasSaved = "";
-        document.getElementById("saved-count").textContent = String(saved.length);
+        document.getElementById("saved-count").textContent = String(
+          saved.length,
+        );
       }
     } catch {}
   }

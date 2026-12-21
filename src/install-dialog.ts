@@ -1,6 +1,9 @@
 import "@ui-sdk/web/dialog";
 import "@ui-sdk/web/segmented-control";
-import { createHighlighter, type HighlightDecoration } from "@tanstack/highlight/core";
+import {
+  createHighlighter,
+  type HighlightDecoration,
+} from "@tanstack/highlight/core";
 import { shell } from "@tanstack/highlight/languages/shell";
 import { enableSegments } from "./gestures";
 import { installPlan, runners, type Listing, type Runner } from "./lib/install";
@@ -53,9 +56,15 @@ function showPublishers(publishers: { name: string; link: string }[]) {
 
 let renderCommands: () => void;
 
-export function openInstall(trigger: HTMLButtonElement, listings: Listing[], selected: Set<string>, id?: string) {
+export function openInstall(
+  trigger: HTMLButtonElement,
+  listings: Listing[],
+  selected: Set<string>,
+  id?: string,
+) {
   const lastRunner = preference("atlas.runner");
-  runner.value = lastRunner && Object.hasOwn(runners, lastRunner) ? lastRunner : "bunx";
+  runner.value =
+    lastRunner && Object.hasOwn(runners, lastRunner) ? lastRunner : "bunx";
   scope.value = "project";
   content.finalFocus = trigger;
 
@@ -63,9 +72,10 @@ export function openInstall(trigger: HTMLButtonElement, listings: Listing[], sel
   const label = count === 1 ? "1 skill" : `${count} skills`;
   title.textContent = id ? `Install ${id}` : `Install ${label}`;
   skipped.hidden = !restricted || !count;
-  skipped.textContent = restricted === 1
-    ? "1 paid or private skill excluded."
-    : `${restricted} paid or private skills excluded.`;
+  skipped.textContent =
+    restricted === 1
+      ? "1 paid or private skill excluded."
+      : `${restricted} paid or private skills excluded.`;
   showPublishers(manual);
   options.hidden = !count;
   preview.hidden = !count;
@@ -85,16 +95,23 @@ export function openInstall(trigger: HTMLButtonElement, listings: Listing[], sel
     }
 
     const target = scope.value === "global" ? "global" : "project";
-    const { commands } = installPlan(listings, selected, runner.value as Runner, target);
+    const { commands } = installPlan(
+      listings,
+      selected,
+      runner.value as Runner,
+      target,
+    );
     const commandCount = commands.split("\n").length;
 
-    description.textContent = target === "project"
-      ? "Run in your project folder."
-      : "Install for all your projects.";
+    description.textContent =
+      target === "project"
+        ? "Run in your project folder."
+        : "Install for all your projects.";
     preview.style.setProperty("--commands", String(commandCount));
     preview.innerHTML = highlight(commands);
     preview.scrollTop = 0;
-    copyLabel.textContent = commandCount === 1 ? "Copy command" : "Copy commands";
+    copyLabel.textContent =
+      commandCount === 1 ? "Copy command" : "Copy commands";
   };
 
   renderCommands();

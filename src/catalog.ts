@@ -11,28 +11,52 @@ const list = document.querySelector<HTMLUListElement>("#skills")!;
 const toolbar = document.querySelector<HTMLElement>(".toolbar")!;
 const results = document.querySelector<HTMLElement>("#results")!;
 const libraryError = document.querySelector<HTMLElement>("#library-error")!;
-const sourceTemplate = document.querySelector<HTMLTemplateElement>("#source-groups");
-const sources = (sourceTemplate?.content ?? document).querySelector<HTMLElement>("#sources")!;
+const sourceTemplate =
+  document.querySelector<HTMLTemplateElement>("#source-groups");
+const sources = (
+  sourceTemplate?.content ?? document
+).querySelector<HTMLElement>("#sources")!;
 const accordion = sources.querySelector("ui-accordion")!;
 const expand = sources.querySelector<HTMLButtonElement>("#expand button")!;
 const empty = document.querySelector<HTMLElement>("#empty")!;
 const search = document.querySelector("ui-input")!;
 const input = search.querySelector("input")!;
-const reset = document.querySelector<HTMLElementTagNameMap["ui-button"]>("#clear-filters")!;
-const category = document.querySelector<HTMLElementTagNameMap["ui-select"]>("#category")!;
-const access = document.querySelector<HTMLElementTagNameMap["ui-select"]>("#access")!;
-const sort = document.querySelector<HTMLElementTagNameMap["ui-select"]>("#sort")!;
-const collection = document.querySelector<HTMLElementTagNameMap["ui-segmented-control"]>("#collection")!;
-const layout = document.querySelector<HTMLElementTagNameMap["ui-segmented-control"]>("#layout")!;
+const reset =
+  document.querySelector<HTMLElementTagNameMap["ui-button"]>("#clear-filters")!;
+const category =
+  document.querySelector<HTMLElementTagNameMap["ui-select"]>("#category")!;
+const access =
+  document.querySelector<HTMLElementTagNameMap["ui-select"]>("#access")!;
+const sort =
+  document.querySelector<HTMLElementTagNameMap["ui-select"]>("#sort")!;
+const collection =
+  document.querySelector<HTMLElementTagNameMap["ui-segmented-control"]>(
+    "#collection",
+  )!;
+const layout =
+  document.querySelector<HTMLElementTagNameMap["ui-segmented-control"]>(
+    "#layout",
+  )!;
 const compact = layout.querySelector('[value="compact"]')!;
-const surprise = document.querySelector<HTMLElementTagNameMap["ui-button"]>("#surprise")!;
+const surprise =
+  document.querySelector<HTMLElementTagNameMap["ui-button"]>("#surprise")!;
 const stack = document.querySelector<HTMLImageElement>(".stack img")!;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const bars = document.querySelectorAll<HTMLElementTagNameMap["ui-button"]>(".bars ui-button");
+const bars =
+  document.querySelectorAll<HTMLElementTagNameMap["ui-button"]>(
+    ".bars ui-button",
+  );
 const chartTitle = document.querySelector(".chart-heading h2")!;
 const chartTotal = document.querySelector(".chart-heading span")!;
-const chartLabel = document.querySelector(".chart")!.getAttribute("aria-label")!;
-const counts = new Map([...bars].map((bar) => [bar.dataset.category!, Number(bar.querySelector(".number")!.textContent)]));
+const chartLabel = document
+  .querySelector(".chart")!
+  .getAttribute("aria-label")!;
+const counts = new Map(
+  [...bars].map((bar) => [
+    bar.dataset.category!,
+    Number(bar.querySelector(".number")!.textContent),
+  ]),
+);
 counts.set("all", Number(chartTitle.parentElement!.dataset.total));
 const mobile = matchMedia("(width <= 760px)");
 const touch = matchMedia("(pointer: coarse)");
@@ -57,17 +81,23 @@ let sourceLoad: Promise<void> | undefined;
 let sourcesDirty = true;
 
 function visibleGroups() {
-  return [...accordion.querySelectorAll("ui-accordion-item")].filter((group) => !group.hidden);
+  return [...accordion.querySelectorAll("ui-accordion-item")].filter(
+    (group) => !group.hidden,
+  );
 }
 
 function updateExpand() {
-  const expanded = visibleGroups().every((group) => accordion.value.includes(group.value!));
+  const expanded = visibleGroups().every((group) =>
+    accordion.value.includes(group.value!),
+  );
   expand.textContent = expanded ? "Collapse all" : "Expand all";
 }
 
 async function enableSources() {
   sources.inert = true;
-  const indicator = setTimeout(() => { expand.textContent = "Loading…"; }, 150);
+  const indicator = setTimeout(() => {
+    expand.textContent = "Loading…";
+  }, 150);
 
   try {
     await import("@ui-sdk/web/accordion");
@@ -108,12 +138,15 @@ function updateSources() {
 
     for (const link of links) link.hidden = !positions.has(link.dataset.ref!);
 
-    shown.sort((a, b) => positions.get(a.dataset.ref!)! - positions.get(b.dataset.ref!)!);
+    shown.sort(
+      (a, b) => positions.get(a.dataset.ref!)! - positions.get(b.dataset.ref!)!,
+    );
     panel.append(...shown);
   }
 
   const count = visibleGroups().length;
-  sources.querySelector("h2")!.textContent = count === 1 ? "1 source" : `${count} sources`;
+  sources.querySelector("h2")!.textContent =
+    count === 1 ? "1 source" : `${count} sources`;
   if (accordion.matches(":defined")) updateExpand();
 }
 
@@ -137,7 +170,8 @@ function updateView() {
 
 function libraryUrl() {
   const query = new URLSearchParams();
-  const path = category.value === "all" ? base : categoryPath(String(category.value));
+  const path =
+    category.value === "all" ? base : categoryPath(String(category.value));
 
   if (search.value) query.set("q", search.value);
   if (access.value !== "all") query.set("access", String(access.value));
@@ -159,14 +193,15 @@ let resultsAnimation: Animation | undefined;
 function changeResults(source: string, update: () => void) {
   resultsAnimation?.cancel();
 
-  if (!isPointer(source) || reducedMotion.matches) return queueMicrotask(update);
+  if (!isPointer(source) || reducedMotion.matches)
+    return queueMicrotask(update);
 
   queueMicrotask(() => {
     update();
-    resultsAnimation = results.animate(
-      [{ opacity: 0.65 }, { opacity: 1 }],
-      { duration: 140, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-    );
+    resultsAnimation = results.animate([{ opacity: 0.65 }, { opacity: 1 }], {
+      duration: 140,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+    });
   });
 }
 
@@ -184,15 +219,22 @@ async function loadLibrary() {
   try {
     const response = await fetch(base);
 
-    if (!response.ok) throw new Error(`Library request failed: ${response.status}`);
+    if (!response.ok)
+      throw new Error(`Library request failed: ${response.status}`);
 
-    const page = new DOMParser().parseFromString(await response.text(), "text/html");
+    const page = new DOMParser().parseFromString(
+      await response.text(),
+      "text/html",
+    );
     const cards = page.querySelector("#skills")!;
-    const groups = page.querySelector<HTMLTemplateElement>("#source-groups")!.content;
+    const groups =
+      page.querySelector<HTMLTemplateElement>("#source-groups")!.content;
 
     nearby.disconnect();
     list.replaceChildren(...cards.children);
-    accordion.replaceChildren(...groups.querySelector("ui-accordion")!.children);
+    accordion.replaceChildren(
+      ...groups.querySelector("ui-accordion")!.children,
+    );
     delete list.dataset.category;
     items = readItems();
 
@@ -220,12 +262,16 @@ function alignResults(first = results) {
 
   if (results.getBoundingClientRect().top >= edge - 1) return;
 
-  window.scrollBy({ top: first.getBoundingClientRect().top - edge, behavior: "instant" });
+  window.scrollBy({
+    top: first.getBoundingClientRect().top - edge,
+    behavior: "instant",
+  });
 }
 
 function filter() {
   libraryError.hidden = true;
-  reset.hidden = !search.value && category.value === "all" && access.value === "all";
+  reset.hidden =
+    !search.value && category.value === "all" && access.value === "all";
 
   if (list.dataset.category && list.dataset.category !== category.value) {
     void loadLibrary();
@@ -234,13 +280,17 @@ function filter() {
   }
 
   const onlySaved = collection.value === "saved";
-  const terms = search.value.trim().toLowerCase().split(/[\s-]+/);
+  const terms = search.value
+    .trim()
+    .toLowerCase()
+    .split(/[\s-]+/);
 
   visible = items.filter((item) => {
-    const matches = (!onlySaved || saved.has(item.id))
-      && (category.value === "all" || item.category === category.value)
-      && (access.value === "all" || item.access === access.value)
-      && terms.every((term) => item.text.includes(term));
+    const matches =
+      (!onlySaved || saved.has(item.id)) &&
+      (category.value === "all" || item.category === category.value) &&
+      (access.value === "all" || item.access === access.value) &&
+      terms.every((term) => item.text.includes(term));
 
     item.element.hidden = !matches;
 
@@ -250,13 +300,16 @@ function filter() {
   sourcesDirty = true;
 
   const count = visible.length;
-  const savedCount = list.dataset.category ? saved.size : items.filter(({ id }) => saved.has(id)).length;
+  const savedCount = list.dataset.category
+    ? saved.size
+    : items.filter(({ id }) => saved.has(id)).length;
   const noBookmarks = onlySaved && !savedCount;
 
   input.placeholder = onlySaved ? "Search saved skills" : defaultPlaceholder;
-  document.querySelector("#count")!.textContent = onlySaved && count !== saved.size
-    ? `${count} of ${saved.size} saved`
-    : `${count} ${count === 1 ? "skill" : "skills"}`;
+  document.querySelector("#count")!.textContent =
+    onlySaved && count !== saved.size
+      ? `${count} of ${saved.size} saved`
+      : `${count} ${count === 1 ? "skill" : "skills"}`;
   surprise.disabled = !count;
   showCategory();
 
@@ -273,7 +326,10 @@ function filter() {
   const url = libraryUrl();
 
   if (location.pathname + location.search !== url) {
-    document.title = category.value === "all" ? list.dataset.title! : `${category.value} skills | Keepfile`;
+    document.title =
+      category.value === "all"
+        ? list.dataset.title!
+        : `${category.value} skills | Keepfile`;
     history.replaceState(null, "", url);
     if (touch.matches) alignResults();
   }
@@ -302,7 +358,10 @@ search.closest("form")!.addEventListener("submit", (event) => {
 });
 
 search.addEventListener("valuechange", (event) => {
-  if (event.detail.event instanceof KeyboardEvent && event.detail.event.key === "Escape") {
+  if (
+    event.detail.event instanceof KeyboardEvent &&
+    event.detail.event.key === "Escape"
+  ) {
     event.preventDefault();
 
     return;
@@ -310,42 +369,62 @@ search.addEventListener("valuechange", (event) => {
 
   queueMicrotask(filter);
 });
-category.addEventListener("valuechange", ({ detail }) => changeResults(detail.source, filter));
-access.addEventListener("valuechange", ({ detail }) => changeResults(detail.source, filter));
-sort.addEventListener("valuechange", ({ detail }) => changeResults(detail.source, reorder));
+category.addEventListener("valuechange", ({ detail }) =>
+  changeResults(detail.source, filter),
+);
+access.addEventListener("valuechange", ({ detail }) =>
+  changeResults(detail.source, filter),
+);
+sort.addEventListener("valuechange", ({ detail }) =>
+  changeResults(detail.source, reorder),
+);
 enableSegments(collection, (_, source) => changeResults(source, filter));
 
 const bookmark = document.querySelector<HTMLTemplateElement>("#bookmark")!;
-const nearby = new IntersectionObserver((entries, observer) => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
+const nearby = new IntersectionObserver(
+  (entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
 
-    const card = entry.target;
-    const id = card.getAttribute("data-id")!;
-    const content = document.importNode(bookmark.content, true);
-    const toggle = content.querySelector("ui-toggle")!;
+      const card = entry.target;
+      const id = card.getAttribute("data-id")!;
+      const content = document.importNode(bookmark.content, true);
+      const toggle = content.querySelector("ui-toggle")!;
 
-    toggle.querySelector("button")!.setAttribute("aria-label", `Save ${id}`);
-    toggle.toggleAttribute("default-pressed", saved.has(id));
-    toggle.addEventListener("pressedchange", ({ detail }) => {
-      const moveFocus = !detail.value && collection.value === "saved" && toggle.contains(document.activeElement);
-      const index = visible.findIndex((item) => item.id === id);
+      toggle.querySelector("button")!.setAttribute("aria-label", `Save ${id}`);
+      toggle.toggleAttribute("default-pressed", saved.has(id));
+      toggle.addEventListener("pressedchange", ({ detail }) => {
+        const moveFocus =
+          !detail.value &&
+          collection.value === "saved" &&
+          toggle.contains(document.activeElement);
+        const index = visible.findIndex((item) => item.id === id);
 
-      collection.toggleAttribute("data-count-pointer", isPointer(detail.source));
-      setSaved(id, detail.value);
+        collection.toggleAttribute(
+          "data-count-pointer",
+          isPointer(detail.source),
+        );
+        setSaved(id, detail.value);
 
-      if (moveFocus) {
-        const next = visible[index] ?? visible[index - 1];
-        const focus = next?.element.querySelector<HTMLButtonElement>(".bookmark button")
-          ?? empty.querySelector<HTMLButtonElement>(`[data-empty="${empty.dataset.state}"] button`);
-        focus?.focus();
-      }
-    });
+        if (moveFocus) {
+          const next = visible[index] ?? visible[index - 1];
+          const focus =
+            next?.element.querySelector<HTMLButtonElement>(
+              ".bookmark button",
+            ) ??
+            empty.querySelector<HTMLButtonElement>(
+              `[data-empty="${empty.dataset.state}"] button`,
+            );
+          focus?.focus();
+        }
+      });
 
-    card.prepend(content);
-    observer.unobserve(card);
-  }
-}, { rootMargin: "600px" });
+      card.prepend(content);
+      observer.unobserve(card);
+    }
+  },
+  { rootMargin: "600px" },
+);
 
 for (const { element } of items) nearby.observe(element);
 
@@ -353,7 +432,8 @@ for (const bar of bars) {
   const button = bar.querySelector("button")!;
 
   button.addEventListener("pointerenter", (event) => {
-    if (hover.matches && event.pointerType !== "touch") showCategory(bar.dataset.category);
+    if (hover.matches && event.pointerType !== "touch")
+      showCategory(bar.dataset.category);
   });
   button.addEventListener("pointerleave", (event) => {
     if (hover.matches && event.pointerType !== "touch") showCategory();
@@ -364,7 +444,8 @@ for (const bar of bars) {
   button.addEventListener("blur", () => showCategory());
 
   bar.addEventListener("action", ({ detail }) => {
-    category.value = category.value === bar.dataset.category ? "all" : bar.dataset.category!;
+    category.value =
+      category.value === bar.dataset.category ? "all" : bar.dataset.category!;
     changeResults(detail.source, filter);
   });
 }
@@ -372,7 +453,9 @@ for (const bar of bars) {
 accordion.addEventListener("valuechange", () => queueMicrotask(updateExpand));
 sources.querySelector("#expand")!.addEventListener("action", () => {
   const groups = visibleGroups();
-  const expanded = groups.every((group) => accordion.value.includes(group.value!));
+  const expanded = groups.every((group) =>
+    accordion.value.includes(group.value!),
+  );
 
   accordion.value = expanded ? [] : groups.map((group) => group.value!);
   updateExpand();
@@ -384,13 +467,18 @@ surprise.addEventListener("action", ({ detail }) => {
   if (!pick) return;
 
   if (!reducedMotion.matches && isPointer(detail.source)) {
-    stack.animate([
-      { transform: "translateY(-4%) rotate(3deg)", offset: 0.36 },
-      { transform: "translateY(-1%) rotate(1deg)", offset: 0.72 },
-    ], { duration: 210, easing: "cubic-bezier(0.25, 0.46, 0.45, 0.94)" });
+    stack.animate(
+      [
+        { transform: "translateY(-4%) rotate(3deg)", offset: 0.36 },
+        { transform: "translateY(-1%) rotate(1deg)", offset: 0.72 },
+      ],
+      { duration: 210, easing: "cubic-bezier(0.25, 0.46, 0.45, 0.94)" },
+    );
   }
 
-  location.assign(pick.element.querySelector<HTMLAnchorElement>(".summary-link")!.href);
+  location.assign(
+    pick.element.querySelector<HTMLAnchorElement>(".summary-link")!.href,
+  );
 });
 
 function clearFilters() {
@@ -426,27 +514,50 @@ document.addEventListener("bookmarkschange", () => {
   filter();
 });
 
-document.addEventListener("keydown", (event) => {
-  if (event.defaultPrevented || event.isComposing || event.metaKey || event.ctrlKey || event.altKey) return;
-  if (document.querySelector("ui-dialog-content[data-open], ui-alert-dialog-content[data-open], ui-select-content[data-open]")) return;
+document.addEventListener(
+  "keydown",
+  (event) => {
+    if (
+      event.defaultPrevented ||
+      event.isComposing ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.altKey
+    )
+      return;
+    if (
+      document.querySelector(
+        "ui-dialog-content[data-open], ui-alert-dialog-content[data-open], ui-select-content[data-open]",
+      )
+    )
+      return;
 
-  if (event.key === "Escape" && !event.repeat && !event.shiftKey) {
-    const searching = document.activeElement === input;
-    const clearing = reset.contains(document.activeElement) || empty.contains(document.activeElement);
+    if (event.key === "Escape" && !event.repeat && !event.shiftKey) {
+      const searching = document.activeElement === input;
+      const clearing =
+        reset.contains(document.activeElement) ||
+        empty.contains(document.activeElement);
 
-    if (!searching && (reset.hidden || document.querySelector("ui-tooltip-content[data-open]"))) return;
+      if (
+        !searching &&
+        (reset.hidden ||
+          document.querySelector("ui-tooltip-content[data-open]"))
+      )
+        return;
 
-    event.preventDefault();
-    if (!reset.hidden) clearFilters();
-    if (searching) input.blur();
-    if (clearing) input.focus();
-  }
+      event.preventDefault();
+      if (!reset.hidden) clearFilters();
+      if (searching) input.blur();
+      if (clearing) input.focus();
+    }
 
-  if (event.key === "/" && document.activeElement !== input) {
-    event.preventDefault();
-    input.focus();
-  }
-}, { capture: true });
+    if (event.key === "/" && document.activeElement !== input) {
+      event.preventDefault();
+      input.focus();
+    }
+  },
+  { capture: true },
+);
 
 function firstVisibleCard(edge: number) {
   if (results.getBoundingClientRect().top >= edge - 1) return undefined;
@@ -467,7 +578,8 @@ function firstVisibleCard(edge: number) {
   for (let i = low; i < visible.length; i++) {
     const element = visible[i]!.element;
 
-    if (element.querySelector("h2")!.getBoundingClientRect().bottom > edge) return element;
+    if (element.querySelector("h2")!.getBoundingClientRect().bottom > edge)
+      return element;
   }
 
   return undefined;
@@ -479,9 +591,10 @@ enableSegments(layout, (value, source) => {
   store("atlas.view", preferredView);
 
   if (source === "touch") {
-    const first = previous !== "tree" && value !== "tree"
-      ? firstVisibleCard(toolbar.getBoundingClientRect().bottom)
-      : undefined;
+    const first =
+      previous !== "tree" && value !== "tree"
+        ? firstVisibleCard(toolbar.getBoundingClientRect().bottom)
+        : undefined;
 
     changeResults(source, () => {
       updateView();

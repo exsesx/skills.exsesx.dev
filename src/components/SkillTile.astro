@@ -9,4 +9,7 @@ interface Props {
 const { skill } = Astro.props;
 const icon = skill.id === "rex" ? "terminal" : skill.category;
 ---
-<span class="tile" data-icon={icon}><Icon name={icon} size={23} /></span>
+
+<span class="tile" data-icon={icon}>
+  <Icon name={icon} size={23} />
+</span>

@@ -14,6 +14,7 @@ const views = [
   ["tree", "Sources", "sources"],
 ] as const;
 ---
+
 <section class="toolbar interactive" aria-label="Library controls">
   <form role="search" aria-label="Skills">
     <ui-field>
@@ -21,22 +22,51 @@ const views = [
       <ui-input-group>
         <Icon name="search" size={19} />
         <ui-input>
-          <input type="search" name="q" placeholder="Search skills and summaries" aria-keyshortcuts="/"
-            autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+          <input
+            type="search"
+            name="q"
+            placeholder="Search skills and summaries"
+            aria-keyshortcuts="/"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="search"
+          />
         </ui-input>
         <kbd>/</kbd>
         <ui-button id="clear-filters" hidden={!Astro.props.category}>
-          <button type="button" aria-label="Clear search and filters" aria-keyshortcuts="Escape" title="Clear search and filters (Esc)">
+          <button
+            type="button"
+            aria-label="Clear search and filters"
+            aria-keyshortcuts="Escape"
+            title="Clear search and filters (Esc)"
+          >
             <Icon name="close" size={18} />
           </button>
         </ui-button>
       </ui-input-group>
     </ui-field>
   </form>
-  <Picker id="category" label="Category" selected={Astro.props.category} options={[["all", "All categories"], ...categories.map((c): [string, string] => [c, c])]}>
+  <Picker
+    id="category"
+    label="Category"
+    selected={Astro.props.category}
+    options={[
+      ["all", "All categories"],
+      ...categories.map((c): [string, string] => [c, c]),
+    ]}
+  >
     <Icon name="filter" />
   </Picker>
-  <Picker id="sort" label="Sort skills" options={[["asc", "Name A–Z"], ["desc", "Name Z–A"], ["category", "Category"]]}>
+  <Picker
+    id="sort"
+    label="Sort skills"
+    options={[
+      ["asc", "Name A–Z"],
+      ["desc", "Name Z–A"],
+      ["category", "Category"],
+    ]}
+  >
     <Icon name="sort" />
   </Picker>
   <ui-segmented-control id="layout" aria-label="View" default-value="grid">

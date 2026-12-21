@@ -1,13 +1,17 @@
 import "@ui-sdk/web/select";
 
-const appearance = document.querySelector("ui-select#appearance") as HTMLElementTagNameMap["ui-select"];
+const appearance = document.querySelector(
+  "ui-select#appearance",
+) as HTMLElementTagNameMap["ui-select"];
 
 appearance.addEventListener("valuechange", ({ detail }) => {
   const theme = String(detail.value);
   const root = document.documentElement;
   root.toggleAttribute("data-switching-theme", true);
   root.dataset.theme = theme;
-  requestAnimationFrame(() => requestAnimationFrame(() => root.removeAttribute("data-switching-theme")));
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => root.removeAttribute("data-switching-theme")),
+  );
 
   try {
     localStorage.setItem("atlas.theme", theme);

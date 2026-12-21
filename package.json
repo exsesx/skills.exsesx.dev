@@ -9,7 +9,10 @@
     "build": "bun --bun astro build",
     "preview": "bun --bun astro preview --host 127.0.0.1 --port 4397",
     "check": "bun --bun astro sync && bun check --no-script --runExternalCode",
-    "verify": "bun run check && bun run build && bun test",
+    "lint": "bun lint --no-script",
+    "fmt": "bun fmt --no-script",
+    "fmt:check": "bun fmt --no-script --check",
+    "verify": "bun run fmt:check && bun run lint && bun run check && bun run build && bun test",
     "test:browser": "bun scripts/browser.ts",
     "render:share": "bun scripts/render-share.ts",
     "deploy:check": "bun run verify && bun run cf deploy dist --dry-run"
@@ -27,6 +30,9 @@
     "@astrojs/ts-content-mapper": "0.2.1",
     "@types/bun": "1.5.0",
     "cf": "1.2.0",
-    "playwright": "1.66.1"
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "7.1.2"
   }
 }

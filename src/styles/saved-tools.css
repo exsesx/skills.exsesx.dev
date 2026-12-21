@@ -8,7 +8,11 @@
   gap: 10px;
 }
 
-#clear-saved, #saved-tools ui-tooltip, #saved-tools ui-tooltip-trigger { display: contents; }
+#clear-saved,
+#saved-tools ui-tooltip,
+#saved-tools ui-tooltip-trigger {
+  display: contents;
+}
 
 #saved-tools {
   display: flex;
@@ -16,8 +20,10 @@
   padding: 4px;
   border-radius: 28px;
   background: var(--panel);
-  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ink) 14%, transparent),
-    0 2px 6px #09061923, var(--overlay-shadow);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklch, var(--ink) 14%, transparent),
+    0 2px 6px #09061923,
+    var(--overlay-shadow);
 }
 
 #saved-tools button {
@@ -31,10 +37,20 @@
   box-shadow: none;
 }
 
-#install-saved button { background: var(--accent); }
-#install-saved svg { translate: -1px 1px; }
-#saved-tools ui-alert-dialog-trigger button { color: var(--soft); background: transparent; }
-#saved-tools ui-alert-dialog-trigger svg { inline-size: 20px; block-size: 20px; }
+#install-saved button {
+  background: var(--accent);
+}
+#install-saved svg {
+  translate: -1px 1px;
+}
+#saved-tools ui-alert-dialog-trigger button {
+  color: var(--soft);
+  background: transparent;
+}
+#saved-tools ui-alert-dialog-trigger svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
 
 #selection-count {
   position: absolute;
@@ -65,33 +81,58 @@
   letter-spacing: -0.01em;
 }
 
-.confirm-actions { display: flex; justify-content: flex-end; gap: 0.625rem; margin-top: 1.25rem; }
-.confirm-actions ui-alert-dialog-close:first-child button { background: var(--surface); }
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+}
+.confirm-actions ui-alert-dialog-close:first-child button {
+  background: var(--surface);
+}
 
 @media (hover: hover) and (pointer: fine) {
-  #install-saved button:hover { background: var(--ink); }
-  #install-saved button:hover #selection-count { background: var(--accent); }
-  #saved-tools ui-alert-dialog-trigger button:hover { background: var(--hover); color: var(--ink); }
+  #install-saved button:hover {
+    background: var(--ink);
+  }
+  #install-saved button:hover #selection-count {
+    background: var(--accent);
+  }
+  #saved-tools ui-alert-dialog-trigger button:hover {
+    background: var(--hover);
+    color: var(--ink);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #selection-count { transition: background-color var(--feedback-time) var(--ease-out); }
+  #selection-count {
+    transition: background-color var(--feedback-time) var(--ease-out);
+  }
 
   #saved-tools ui-tooltip-content:not([data-instant]) {
     transition: opacity var(--feedback-time) var(--ease-out);
 
-    &:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+    &:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+    }
   }
 }
 
 @media (scripting: enabled) and (width < 1024px) {
-  footer.frame { padding-block-end: calc(6rem + env(safe-area-inset-bottom, 0px)); }
-  html[data-has-saved] { scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
+  footer.frame {
+    padding-block-end: calc(6rem + env(safe-area-inset-bottom, 0px));
+  }
+  html[data-has-saved] {
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 /* Align the results with the snapshot pixel grid so text stays still during capture. */
 @media (scripting: enabled) and (760px < width < 1024px) {
-  .frame { width: auto; margin-inline: round(3.5%, 1px); }
+  .frame {
+    width: auto;
+    margin-inline: round(3.5%, 1px);
+  }
 }
 
 @media (scripting: enabled) and (width >= 1024px) {
@@ -102,11 +143,16 @@
     margin-inline-end: round(max(var(--rail-space), (100% - 1320px) / 2), 1px);
   }
 
-  .page-tools, #saved-tools { flex-direction: column; }
+  .page-tools,
+  #saved-tools {
+    flex-direction: column;
+  }
 }
 
 @media (width < 1024px) {
-  html[data-has-saved] { --tools-inset: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  html[data-has-saved] {
+    --tools-inset: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
 
   html[data-has-saved] .page-tools::before,
   html[data-has-saved] .page-tools::after {

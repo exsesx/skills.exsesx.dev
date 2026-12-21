@@ -1,0 +1,17 @@
+{
+  "env": {
+    "astro": true
+  },
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": [
+    ".agents/**",
+    ".astro/**",
+    ".cloudflare/**",
+    ".codex/**",
+    ".private/**",
+    "dist/**",
+    "node_modules/**"
+  ]
+}

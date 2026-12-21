@@ -3,7 +3,10 @@ import { decisions } from "../../data/decisions";
 import { siteRoot } from "../../lib/urls";
 
 function escapeXml(value: string) {
-  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
 }
 
 export const GET: APIRoute = ({ url }) => {
@@ -20,7 +23,8 @@ export const GET: APIRoute = ({ url }) => {
     </item>`;
   });
 
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?>
+  return new Response(
+    `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
     <title>Decision records | Keepfile</title>
@@ -29,5 +33,7 @@ export const GET: APIRoute = ({ url }) => {
 ${items.join("\n")}
   </channel>
 </rss>
-`, { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } });
+`,
+    { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } },
+  );
 };

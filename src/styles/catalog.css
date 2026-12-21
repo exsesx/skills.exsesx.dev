@@ -214,6 +214,12 @@ ui-input-group:has(#clear-filters:not([hidden])) kbd { display: none; }
   border-radius: inherit;
 }
 
+@media (width > 760px) {
+  .card-body { content-visibility: auto; contain-intrinsic-block-size: 112px; }
+  [data-view="compact"] .card-body { contain-intrinsic-block-size: 58px; }
+  [data-view="list"] .card-body { contain-intrinsic-block-size: 0; }
+}
+
 .identity { min-width: 0; padding-inline-end: 2rem; }
 .card h2, .card p { text-wrap: wrap; }
 .card h2, .related, ui-accordion-panel a { overflow-wrap: anywhere; }
@@ -230,6 +236,7 @@ ui-input-group:has(#clear-filters:not([hidden])) kbd { display: none; }
 
 .bookmark button {
   position: absolute;
+  z-index: 1;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -323,32 +330,6 @@ ui-accordion-panel a { min-height: 44px; padding-left: 2.75rem; }
   #clear-filters button:not(:focus-visible) svg {
     transition: background-color var(--feedback-time) var(--ease-press), color var(--feedback-time) var(--ease-press);
   }
-
-  ::view-transition { pointer-events: none; }
-
-  /* Keep the scroll height while capturing only the visible rows and a buffer. */
-  #results:active-view-transition {
-    view-transition-name: none;
-    min-block-size: var(--results-height);
-
-    > :is(#skills, #sources, #empty) {
-      view-transition-name: match-element;
-      max-block-size: 150lvh;
-      overflow: clip;
-    }
-  }
-
-  #results::view-transition-group(*) { animation: none; }
-  #results::view-transition-old(*), #results::view-transition-new(*) {
-    object-fit: none;
-    object-position: top left;
-  }
-
-  @keyframes reveal-results { from { opacity: 0; } }
-  @keyframes hide-results { to { opacity: 0; } }
-
-  #results::view-transition-old(*) { animation: hide-results 75ms ease-in both; }
-  #results::view-transition-new(*) { animation: reveal-results 120ms 50ms ease-out both; }
 
   ui-accordion-trigger button:not(:focus-visible) svg {
     transition: rotate var(--menu-time) var(--ease-out);

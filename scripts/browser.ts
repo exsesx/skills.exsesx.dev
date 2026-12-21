@@ -726,6 +726,19 @@ for (const engine of [chromium, webkit]) {
     await checkLayout(page);
     await checkHeader(page);
 
+    for (const view of ["compact", "list", "grid"]) {
+      const [firstFrame] = await Promise.all([
+        page.evaluate(() => new Promise((resolve) => {
+          document.querySelector("#layout")!.addEventListener("valuechange", () => {
+            requestAnimationFrame(() => resolve(document.documentElement.dataset.view));
+          }, { once: true });
+        })),
+        page.locator(`#layout [value="${view}"]`).click(),
+      ]);
+
+      assert.equal(firstFrame, view, "Results lagged behind the selected view");
+    }
+
     await page.locator("#category button").click();
     await page.locator("#sort button").click();
     await page.getByRole("option", { name: "Name Z–A" }).waitFor();

@@ -154,10 +154,6 @@ function showCategory(name = category.value) {
   chartTotal.textContent = `${count} ${count === 1 ? "skill" : "skills"}`;
 }
 
-function ignoreInterruptedTransition(error: unknown) {
-  if (!(error instanceof DOMException && error.name === "AbortError")) throw error;
-}
-
 let resultsAnimation: Animation | undefined;
 
 function changeResults(source: string, update: () => void) {
@@ -493,19 +489,6 @@ enableSegments(layout, (value, source) => {
     });
 
     return;
-  }
-
-  if (isPointer(source) && !reducedMotion.matches
-    && "startViewTransition" in results && typeof results.startViewTransition === "function") {
-    const { top, height } = results.getBoundingClientRect();
-
-    // Scroll anchoring can shift the outgoing snapshot partway down the list.
-    if (top >= 0) {
-      results.style.setProperty("--results-height", `${Math.round(height)}px`);
-      results.startViewTransition(updateView).ready.catch(ignoreInterruptedTransition);
-
-      return;
-    }
   }
 
   changeResults(source, updateView);
